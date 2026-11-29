@@ -30,7 +30,7 @@ public class Comanda {
     private long enviadaCozinhaEm;
     //para o painel da cozinha preciso salvar no banco de dados o status do pedido e o horario com que ele foi criado
     
-    private ArrayList<ItemSolicitado> itens;
+    private ArrayList<ItemSolicitado> itens = new ArrayList<>();
 
     public Comanda(){};
 

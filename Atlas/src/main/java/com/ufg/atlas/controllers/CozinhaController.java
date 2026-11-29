@@ -40,6 +40,7 @@ public class CozinhaController {
             throw new IllegalArgumentException("PedidoService nao pode ser nulo.");
         }
         this.pedidoService = pedidoService;
+        iniciarAtualizacao();
     }
 
     public void iniciarAtualizacao(){

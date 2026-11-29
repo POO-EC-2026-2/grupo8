@@ -129,7 +129,7 @@ public class ComandaService {
             throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
 
-        ItemSolicitado item = new ItemSolicitado(produto, quantidade);
+        ItemSolicitado item = new ItemSolicitado(produto, comanda, quantidade, null);
         comanda.adicionarItem(item);
 
         if (itemSolicitadoDao != null) {

@@ -13,7 +13,6 @@ import com.ufg.atlas.modelos.StatusPedidoCozinha;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class PedidoService{
@@ -40,28 +39,29 @@ public class PedidoService{
     public synchronized List<PedidoCozinha> buscarPedidosRecentes() throws SQLException{
         List<PedidoCozinha> pedidos = new ArrayList<>();
 
-        for (Comanda comanda : comandaDao.listLatest(QUANTIDADE_PEDIDOS_TELA)){
+        List<Comanda> comandasEnviadas = new ArrayList<>();
+        for (Comanda comanda : comandaDao.listAll()) {
             if (comanda.obterEnviadaCozinhaEm() <= 0) {
                 continue;
             }
+            comandasEnviadas.add(comanda);
+        }
+        comandasEnviadas.sort((a, b) -> Integer.compare(b.obterId(), a.obterId()));
 
+        int limite = Math.min(QUANTIDADE_PEDIDOS_TELA, comandasEnviadas.size());
+        for (Comanda comanda : comandasEnviadas.subList(0, limite)) {
             List<ItemSolicitado> itens = itemSolicitadoDao.listByComanda(comanda.obterId());
             pedidos.add(new PedidoCozinha(comanda, itens));
             ultimoIdVisto = Math.max(ultimoIdVisto, comanda.obterId());
         }
-    return pedidos;
+        return pedidos;
     }
 
     public synchronized void enviarParaCozinha(int idComanda) throws SQLException{
         Comanda comanda = exigirComanda(idComanda);
 
-        if (comanda.obterEnviadaCozinhaEm() <= 0){
-            comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
-        }
-        if (comanda.obterStatusCozinha() == null){
-            comanda.definirStatusCozinha(StatusPedidoCozinha.PEDIDO);
-        }
-
+        comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
+        comanda.definirStatusCozinha(StatusPedidoCozinha.PEDIDO);
         comandaDao.update(comanda);
     }
 

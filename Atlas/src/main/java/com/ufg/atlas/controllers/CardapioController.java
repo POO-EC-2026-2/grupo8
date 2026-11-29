@@ -2,10 +2,18 @@ package com.ufg.atlas.controllers;
 
 import com.ufg.atlas.dao.AlimentoDao;
 import com.ufg.atlas.dao.BebidaDao;
+import com.ufg.atlas.dao.ComandaDao;
+import com.ufg.atlas.dao.ItemSolicitadoDao;
+import com.ufg.atlas.dao.MesaDao;
 import com.ufg.atlas.database.ConexaoBanco;
+import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.Garcom;
+import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.services.CardapioService;
+import com.ufg.atlas.services.ComandaService;
+import com.ufg.atlas.services.PedidoService;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -34,6 +42,8 @@ public class CardapioController {
 
     private Funcionario funcionario;
     private CardapioService cardapioService;
+    private ComandaService comandaService;
+    private PedidoService pedidoService;
     private List<Produto> itensEscolhidos = new ArrayList<>();
     private int numeroMesa;
 
@@ -43,7 +53,12 @@ public class CardapioController {
         try {
             AlimentoDao alimentoDao = new AlimentoDao(ConexaoBanco.getConexao());
             BebidaDao bebidaDao = new BebidaDao(ConexaoBanco.getConexao());
+            ComandaDao comandaDao = new ComandaDao(ConexaoBanco.getConexao());
+            ItemSolicitadoDao itemSolicitadoDao = new ItemSolicitadoDao(ConexaoBanco.getConexao());
+            MesaDao mesaDao = new MesaDao(ConexaoBanco.getConexao());
             cardapioService = new CardapioService(alimentoDao, bebidaDao);
+            comandaService = new ComandaService(comandaDao, mesaDao, itemSolicitadoDao);
+            pedidoService = new PedidoService(comandaDao, itemSolicitadoDao);
 
             List<Produto> comidas = cardapioService.listarTodasComidas(funcionario);
             List<Produto> bebidas = cardapioService.listarTodasBebidas(funcionario);
@@ -104,6 +119,44 @@ public class CardapioController {
         }
         quantidadeItens.setText(String.valueOf(itensEscolhidos.size()));
         valorParcial.setText("R$ " + String.format("%.2f", soma));
+    }
+
+    @FXML
+    private void confirmarPedido() {
+        if (itensEscolhidos.isEmpty()) {
+            mostrarErro("Selecione pelo menos um item antes de confirmar.");
+            return;
+        }
+        try {
+            Comanda comanda = comandaService.buscarComandaAbertaPorMesa(funcionario, numeroMesa);
+            if (comanda == null) {
+                if (!(funcionario instanceof Garcom garcom)) {
+                    mostrarErro("Somente um garçom pode abrir a comanda desta mesa.");
+                    return;
+                }
+                Mesa mesa = null;
+                for (Mesa mesaCadastrada : new MesaDao(ConexaoBanco.getConexao()).listAll()) {
+                    if (mesaCadastrada.obterNumero() == numeroMesa) {
+                        mesa = mesaCadastrada;
+                        break;
+                    }
+                }
+                if (mesa == null) {
+                    mostrarErro("Mesa " + numeroMesa + " não encontrada.");
+                    return;
+                }
+                comanda = comandaService.abrirComanda(garcom, mesa);
+            }
+
+            for (Produto produto : itensEscolhidos) {
+                comandaService.adicionarItem(funcionario, comanda, produto, 1);
+            }
+            pedidoService.enviarParaCozinha(comanda.obterId());
+            itensEscolhidos.clear();
+            atualizarResumo();
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage() == null ? "Não foi possível enviar o pedido." : erro.getMessage());
+        }
     }
 
 

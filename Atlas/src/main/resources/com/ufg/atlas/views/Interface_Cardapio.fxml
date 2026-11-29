@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardapioController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardapioController">
    <top>
       <HBox prefHeight="80.0" prefWidth="200.0" spacing="20.0" BorderPane.alignment="CENTER_LEFT">
          <padding>
@@ -84,7 +84,7 @@
                         <Label fx:id="valorParcial" text="--" />
                      </children>
                   </VBox>
-                  <Button mnemonicParsing="false" text="Confirmar pedido" />
+                  <Button mnemonicParsing="false" onAction="#confirmarPedido" text="Confirmar pedido" />
                </children>
             </HBox>
          </children>
