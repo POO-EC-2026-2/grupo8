@@ -20,6 +20,7 @@ com/ufg/atlas/controllers/CardapioController.class
 com/ufg/atlas/dao/ComandaDao.class
 com/ufg/atlas/services/ComandaService$1.class
 com/ufg/atlas/controllers/CozinhaController$1.class
+com/ufg/atlas/controllers/LoginGarcomController$1.class
 com/ufg/atlas/services/PedidoService$1.class
 com/ufg/atlas/dao/ItemSolicitadoDao.class
 com/ufg/atlas/modelos/Comanda.class
@@ -54,3 +55,4 @@ com/ufg/atlas/dao/MesaDao.class
 com/ufg/atlas/controllers/CozinhaController.class
 com/ufg/atlas/controllers/TecladoVirtualController.class
 com/ufg/atlas/modelos/Produto.class
+com/ufg/atlas/services/AutenticacaoService.class

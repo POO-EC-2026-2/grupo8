@@ -23,6 +23,13 @@ public class FuncionarioDao {
         return dao.queryForAll();
     }
 
+    public Funcionario findByEmail(String email) throws SQLException {
+        return dao.queryBuilder()
+                .where()
+                .eq("email", email)
+                .queryForFirst();
+    }
+
 
     public Funcionario findOneByName(String nome) throws SQLException {
         return dao.queryBuilder()

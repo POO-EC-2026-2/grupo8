@@ -17,10 +17,23 @@ public class Funcionario
     @DatabaseField(canBeNull = false, dataType = DataType.STRING)
     protected String nome;
 
+    @DatabaseField(dataType = DataType.STRING)
+    protected String email;
+
+    @DatabaseField(dataType = DataType.STRING)
+    protected String senhaHash;
+
     public Funcionario(){}
 
     public Funcionario( String nome) {
         this.nome = nome;
+    }
+
+    public Funcionario(String nome, String email, String senhaHash, NivelAcesso nivel) {
+        this.nome = nome;
+        this.email = email;
+        this.senhaHash = senhaHash;
+        this.nivel = nivel;
     }
 
     public String obterNome() {
@@ -33,5 +46,21 @@ public class Funcionario
 
     public NivelAcesso obterNivel() {
         return nivel;
+    }
+
+    public String obterEmail() {
+        return email;
+    }
+
+    public void definirEmail(String email) {
+        this.email = email;
+    }
+
+    public String obterSenhaHash() {
+        return senhaHash;
+    }
+
+    public void definirSenhaHash(String senhaHash) {
+        this.senhaHash = senhaHash;
     }
 }
