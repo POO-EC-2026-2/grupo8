@@ -71,7 +71,7 @@
             <HBox alignment="CENTER" prefHeight="52.0" prefWidth="348.0" spacing="20.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;">
                <children>
                   <Button mnemonicParsing="false" onAction="#abrirMesa" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Abrir mesa" />
-                  <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Adicionar pedido" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#adicionarPedido" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Adicionar pedido" HBox.hgrow="ALWAYS" />
                </children>
                <VBox.margin>
                   <Insets />

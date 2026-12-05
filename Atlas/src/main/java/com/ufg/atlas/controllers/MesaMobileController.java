@@ -101,6 +101,25 @@ public class MesaMobileController {
 
 
     @FXML
+    private void adicionarPedido() {
+        if (numeroMesa == 0) {
+            mostrarErro("Nenhuma mesa foi carregada.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio_Garcom.fxml"));
+            Parent tela = loader.load();
+            CardapioGarcomController cardapioController = loader.getController();
+            cardapioController.definirFuncionario(funcionario);
+            cardapioController.definirMesa(numeroMesa);
+            nMesa.getScene().setRoot(tela);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+
+    @FXML
     private void solicitarPreConta() {
         if (comandaService == null || numeroMesa == 0) {
             mostrarErro("Nenhuma mesa foi carregada.");
