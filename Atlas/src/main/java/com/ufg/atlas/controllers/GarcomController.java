@@ -18,6 +18,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -220,6 +221,27 @@ public class GarcomController {
             return;
         }
         carregarTabela();
+    }
+
+
+    @FXML
+    private void abrirCelular() {
+        if (funcionario == null) {
+            mostrarErro("A tela ainda não recebeu o funcionário.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mobile_Garcom.fxml"));
+            Parent tela = loader.load();
+            GarcomMobileController mobileController = loader.getController();
+            mobileController.definirFuncionario(funcionario);
+            Stage janela = new Stage();
+            janela.setTitle("Atlas — Celular");
+            janela.setScene(new Scene(tela, 360, 650));
+            janela.show();
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
     }
 
 
