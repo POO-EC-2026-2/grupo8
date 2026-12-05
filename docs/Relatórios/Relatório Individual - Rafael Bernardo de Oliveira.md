@@ -65,50 +65,10 @@ Por fim, os diagramas presentes no `README_INTRODUCAO.md` foram de minha respons
 
 ### Todos os commits feitos por mim
 
-![Captura de tela do histórico de commits - Parte 1](imagens/historico-commits-1.png)
+![Captura de tela dos arquivos do pacote DAO no GitHub](<Captura de tela 2026-12-05 200303 (1).png>)
+![Captura de tela dos arquivos do pacote DAO no GitHub](<Captura de tela 2026-12-05 200326 (2).png>)
+![Captura de tela dos arquivos do pacote DAO no GitHub](<Captura de tela 2026-12-05 200436 (3).png>)
 
-* **remove pastas antigas** — `rafaoliveira-developer` committed 9 hours ago (`5c050df`)
-* **Merge pull request #22 from POO-EC-2026-2/Integracao** — `rafaoliveira-developer` authored 9 hours ago (`915fb52`) [Verified]
-* **Merge pull request #20 from POO-EC-2026-2/Feature-Joao** — `rafaoliveira-developer` authored 5 days ago (`d6072e2`) [Verified]
-* **Merge pull request #16 from POO-EC-2026-2/interfaces_lucas** — `rafaoliveira-developer` authored 5 days ago (`fa5afae`) [Verified]
-* **arruma o service de Itens Solicitados** — `rafaoliveira-developer` committed 6 hours ago (`8a62e37`)
-* **tira a divisão de services de bebida e comida** — `rafaoliveira-developer` committed 6 hours ago (`2eda6b3`)
-* **resolve erros nos daos e services** — `rafaoliveira-developer` committed 6 hours ago (`0d16fad`)
-* **Delete docs/UML directory** — `rafaoliveira-developer` authored 7 hours ago (`f4be945`) [Verified]
-* **Update README_INTRO.md** — `rafaoliveira-developer` authored 7 hours ago (`3eada72`) [Verified]
-* **Merge pull request #26 from POO-EC-2026-2/Feature-Gabriel** — `rafaoliveira-developer` authored 7 hours ago (`f8225c7`) [Verified]
-* **Testes e mudanças em DAOs (metodo listarUm)** — `rafaoliveira-developer` committed last week (`96175f6`)
-* **Retira a herança de classes e configura ids, retoma funcionarioDao** — `rafaoliveira-developer` committed last week (`e13e27a`)
-* **Interfaces Gerente** — `Povoakk` authored last week (`ddbd44a`) [Verified]
-* **Renomeia o projeto, arruma o banco para classes abstratas e cria construtores sem parametro** — `rafaoliveira-developer` committed last week (`e32cff4`)
-* **Merge pull request #15 from POO-EC-2026-2/Backend-Gabriel** — `rafaoliveira-developer` authored last week (`e25cd89`) [Verified][cite: 5]
-
-![Captura de tela do histórico de commits - Parte 2](imagens/historico-commits-2.png)
-
-* **Merge pull request #12 from POO-EC-2026-2/Backend-Exp** — `rafaoliveira-developer` authored last week (`31859...`)
-* **Merge pull request #11 from POO-EC-2026-2/main** — `rafaoliveira-developer` authored last week
-* **Excluir Teclado_Virtual.fxml** — `rafaoliveira-developer` (`5601711`) [Verified]
-* **Excluir Interface Principal Gerente.fxml** — `rafaoliveira-developer` authored last week (`225a5fe`) [Verified]
-* **Excluir Interface_Principal.fxml** — `rafaoliveira-developer` (`b1d5376`) [Verified]
-* **Excluir Interface Mesas.fxml** — `rafaoliveira-developer` authored (`5c40d35`) [Verified]
-* **Excluir Interface_Login.fxml** — `rafaoliveira-developer` (`1777199`)
-* **Excluir Interface_Cardapio.fxml** — `rafaoliveira-developer` authored last week (`246d4d3`)
-* **Merge pull request #8 from POO-EC-2026-2/Backend-Exp-(Persistencia)** — `rafaoliveira-developer` authored last week (`964930...`)
-* **CRUD funcional para bebidas e comidas** — `rafaoliveira-developer` committed 2 weeks ago (`c10d9c7`)
-* **Persiste objetos instanciados em alimentos e bebidas por meio das classes de DAO** — `rafaoliveira-developer` committed 2 weeks ago (`9695191`)
-* **Cria tabela de alimentos e de bebidas usando o ORMLite** — `rafaoliveira-developer` committed 2 weeks ago (`afaabda`)
-* **Mapeia atributos de Alimento e Bebida** — `rafaoliveira-developer` committed 2 weeks ago (`726819...`)
-* **Mapeia atributos de Produto com ORMLite** — `rafaoliveira-developer` committed 2 weeks ago (`279a4d1`)
-* **Adiciona conexão com SQLite usando o ORMLite** — `rafaoliveira-developer` committed 2 weeks ago (`b7cad89`)
-* **Adiciona o Maven no projeto** — `rafaoliveira-developer` committed 2 weeks ago (`3252674`)
-* **Add files via upload** — `rafaoliveira-developer` authored 2 weeks ago (`71d408f`) [Verified]
-* **Delete javafx-crud-restaurante-master directory** — `rafaoliveira-developer` authored 2 weeks ago (`796059...`) [Verified]
-* **Add files via upload** — `rafaoliveira-developer` authored 2 weeks ago (`d9d7558`) [Verified]
-* **Atualiza interfaces JavaFX com identidade visual** — `Povoakk` authored 2 weeks ago (`55089c3`)
-* **Merge pull request #6 from POO-EC-2026-2/interfaces_lucas** — `rafaoliveira-developer` authored 2 weeks ago (`5449272`) [Verified]
-* **Delete initial/Atlas directory** — `rafaoliveira-developer` authored 2 weeks ago (`f5cc03c`) [Verified]
-* **Create UML-ATIVIDADE-RAFAEL** — `rafaoliveira-developer` authored 2 weeks ago (`7544cde`) [Verified]
-* **Add files via upload** — `rafaoliveira-developer` authored 2 weeks ago (`c91d387`)[cite: 6]
 
 ### Mais relevantes:
 
