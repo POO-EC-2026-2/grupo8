@@ -2,11 +2,11 @@
 # Atlas
 Sistema de gerenciamento de pedidos
 
-## participantes:
+## Participantes:
 
 Rafael Bernardo de Oliveira - líder, backend, DAO
 
-Pither Mikhael - integração, controllers
+Pither Mikael Gonçalves Duarte - integração, controllers
 
 João Gabriel Borges Uchoa - backend, services
 
@@ -63,10 +63,10 @@ relatórios individuais.
 Gabriel Gonçalves: criação dos services, alguns DAOs e
 ajuda na modelagem.
 
-João Borges Gabriel Uchoa: criação de services,
+João Gabriel Uchoa: criação de services,
 interfaces de front end.
 
-Pither Mikael: criação dos controllers e integração entre
+Pither Duarte: criação dos controllers e integração entre
 as partes.
 
 Lucas Póvoa: criação da grande maioria das interfaces

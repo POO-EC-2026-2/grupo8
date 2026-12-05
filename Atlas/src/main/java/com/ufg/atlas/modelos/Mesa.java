@@ -13,15 +13,26 @@ public class Mesa {
     @DatabaseField(canBeNull = false, dataType = DataType.ENUM_STRING)
     private StatusMesa status;
 
+    @DatabaseField(canBeNull = false, dataType = DataType.ENUM_STRING, defaultValue = "INTERNA")
+    private LocalizacaoMesa localizacao;
+
     public Mesa() {
     }
 
     public Mesa(int numero) {
+        this(numero, LocalizacaoMesa.INTERNA);
+    }
+
+    public Mesa(int numero, LocalizacaoMesa localizacao) {
         if (numero <= 0) {
             throw new IllegalArgumentException("O número da mesa deve ser maior que zero.");
         }
+        if (localizacao == null) {
+            throw new IllegalArgumentException("A localização da mesa não pode ser nula.");
+        }
         this.numero = numero;
         this.status = StatusMesa.LIVRE;
+        this.localizacao = localizacao;
     }
 
     public StatusMesa obterStatus() {
@@ -48,5 +59,16 @@ public class Mesa {
 
     public int obterId() {
         return numero;
+    }
+
+    public LocalizacaoMesa obterLocalizacao() {
+        return localizacao;
+    }
+
+    public void definirLocalizacao(LocalizacaoMesa localizacao) {
+        if (localizacao == null) {
+            throw new IllegalArgumentException("A localização da mesa não pode ser nula.");
+        }
+        this.localizacao = localizacao;
     }
 }

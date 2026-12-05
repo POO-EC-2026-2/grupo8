@@ -2,6 +2,7 @@ package com.ufg.atlas.services;
 
 import com.ufg.atlas.dao.MesaDao;
 import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.NivelAcesso;
 import com.ufg.atlas.modelos.StatusMesa;
@@ -70,16 +71,19 @@ public class MesaService {
     
     //Verifica se o funcionário pode cadastrar uma mesa
     //Cadastra uma nova mesa no banco de dados a partir do número identificador da mesa
-    public Mesa cadastrarMesa(Funcionario operador, int numero) throws SQLException {
+    public Mesa cadastrarMesa(Funcionario operador, int numero, LocalizacaoMesa localizacao) throws SQLException {
         validarNivelMinimo(operador, 3, "cadastrar mesas");
         if (numero <= 0) {
             throw new IllegalArgumentException("O número da mesa deve ser maior que zero.");
+        }
+        if (localizacao == null) {
+            throw new IllegalArgumentException("Escolha a localização da mesa.");
         }
         if (buscarPorNumeroInterno(numero) != null) {
             throw new IllegalStateException("Já existe uma mesa cadastrada com o número " + numero + ".");
         }
 
-        Mesa novaMesa = new Mesa(numero);
+        Mesa novaMesa = new Mesa(numero, localizacao);
         mesaDao.create(novaMesa);
         return novaMesa;
     }
@@ -137,6 +141,22 @@ public class MesaService {
     }
 
     
+    //Verifica se o funcionário pode visualizar as mesas
+    public List<Mesa> listarComFiltros(Funcionario funcionario, StatusMesa status, LocalizacaoMesa localizacao)
+            throws SQLException {
+        validarNivelMinimo(funcionario, 1, "visualizar mesas");
+        List<Mesa> resultado = new ArrayList<>();
+        for (Mesa mesa : mesaDao.listAll()) {
+            boolean estadoConfere = status == null || mesa.obterStatus() == status;
+            boolean localizacaoConfere = localizacao == null || mesa.obterLocalizacao() == localizacao;
+            if (estadoConfere && localizacaoConfere) {
+                resultado.add(mesa);
+            }
+        }
+        return resultado;
+    }
+
+
     //Verifica se o funcionário pode visualizar as mesas
     //Listar mesas livre
     public List<Mesa> listarMesasLivres(Funcionario funcionario) throws SQLException {

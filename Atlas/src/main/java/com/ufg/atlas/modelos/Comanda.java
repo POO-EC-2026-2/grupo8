@@ -23,6 +23,12 @@ public class Comanda {
     @DatabaseField(canBeNull = false, dataType = DataType.ENUM_STRING)
     private StatusComanda status;
 
+    @DatabaseField(canBeNull = false, defaultValue = "0")
+    private long enviadaCozinhaEm;
+
+    @DatabaseField(dataType = DataType.ENUM_STRING)
+    private StatusPedidoCozinha statusCozinha;
+
     private ArrayList<ItemSolicitado> itens;
 
     public Comanda() {
@@ -46,6 +52,7 @@ public class Comanda {
         this.funcionario = funcionario;
         this.itens = new ArrayList<>();
         this.status = StatusComanda.ABERTA;
+        this.statusCozinha = StatusPedidoCozinha.AGUARDANDO;
     }
 
     public void adicionarItem(ItemSolicitado item) {
@@ -115,17 +122,25 @@ public class Comanda {
         return id;
     }
 
-    public int obterEnviadaCozinhaEm() {
-        return 0;
+    public long obterEnviadaCozinhaEm() {
+        return enviadaCozinhaEm;
     }
 
-    public void definirEnviadaCozinhaEm(long l) {
+    public void definirEnviadaCozinhaEm(long enviadaCozinhaEm) {
+        if (enviadaCozinhaEm < 0) {
+            throw new IllegalArgumentException("O horário de envio para a cozinha não pode ser negativo.");
+        }
+        this.enviadaCozinhaEm = enviadaCozinhaEm;
     }
 
     public void definirStatusCozinha(StatusPedidoCozinha statusPedidoCozinha) {
+        if (statusPedidoCozinha == null) {
+            throw new IllegalArgumentException("O status da cozinha não pode ser nulo.");
+        }
+        this.statusCozinha = statusPedidoCozinha;
     }
 
     public StatusPedidoCozinha obterStatusCozinha() {
-        return null;
+        return statusCozinha;
     }
 }

@@ -6,6 +6,7 @@ package com.ufg.atlas.services;
 
 import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.ItemSolicitadoDao;
+import com.ufg.atlas.modelos.Alimento;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.PedidoCozinha;
@@ -44,14 +45,27 @@ public class PedidoService{
             if (comanda.obterEnviadaCozinhaEm() <= 0) {
                 continue;
             }
+            if (comanda.obterStatusCozinha() == StatusPedidoCozinha.CANCELADO) {
+                continue;
+            }
             comandasEnviadas.add(comanda);
         }
         comandasEnviadas.sort((a, b) -> Integer.compare(b.obterId(), a.obterId()));
 
-        int limite = Math.min(QUANTIDADE_PEDIDOS_TELA, comandasEnviadas.size());
-        for (Comanda comanda : comandasEnviadas.subList(0, limite)) {
-            List<ItemSolicitado> itens = itemSolicitadoDao.listByComanda(comanda.obterId());
-            pedidos.add(new PedidoCozinha(comanda, itens));
+        for (Comanda comanda : comandasEnviadas) {
+            if (pedidos.size() == QUANTIDADE_PEDIDOS_TELA) {
+                break;
+            }
+            List<ItemSolicitado> alimentos = new ArrayList<>();
+            for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
+                if (item.obterProduto() instanceof Alimento) {
+                    alimentos.add(item);
+                }
+            }
+            if (alimentos.isEmpty()) {
+                continue;
+            }
+            pedidos.add(new PedidoCozinha(comanda, alimentos));
             ultimoIdVisto = Math.max(ultimoIdVisto, comanda.obterId());
         }
         return pedidos;
@@ -71,8 +85,8 @@ public class PedidoService{
 
         StatusPedidoCozinha proximo;
         switch (atual){
-            case PEDIDO -> proximo = StatusPedidoCozinha.EM_PRODUCAO;
-            case EM_PRODUCAO -> proximo = StatusPedidoCozinha.PRONTO;
+            case PEDIDO, AGUARDANDO -> proximo = StatusPedidoCozinha.EM_PRODUCAO;
+            case EM_PRODUCAO, EM_PREPARO -> proximo = StatusPedidoCozinha.PRONTO;
             case PRONTO, CANCELADO -> {
                 return atual;
             }

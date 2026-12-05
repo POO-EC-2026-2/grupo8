@@ -10,8 +10,14 @@ public class ItemSolicitado {
     @DatabaseField(generatedId = true)
     private int id;
 
-    @DatabaseField(foreign = true, foreignAutoRefresh = true, canBeNull = false)
-    private Produto produto;
+    @DatabaseField(foreign = true, foreignAutoRefresh = true)
+    private Alimento alimento;
+
+    @DatabaseField(foreign = true, foreignAutoRefresh = true)
+    private Bebida bebida;
+
+    @DatabaseField(columnName = "produto_id", canBeNull = false)
+    private int idProduto;
 
     @DatabaseField(foreign = true, foreignAutoRefresh = false, canBeNull = false)
     private Comanda comanda;
@@ -23,13 +29,10 @@ public class ItemSolicitado {
     }
 
     public ItemSolicitado(Produto produto, int quantidade) {
-        if (produto == null) {
-            throw new IllegalArgumentException("O produto solicitado não pode ser nulo.");
-        }
         if (quantidade <= 0) {
             throw new IllegalArgumentException("A quantidade solicitada deve ser maior que zero.");
         }
-        this.produto = produto;
+        definirProduto(produto);
         this.quantidade = quantidade;
     }
 
@@ -50,14 +53,26 @@ public class ItemSolicitado {
     }
 
     public Produto obterProduto() {
-        return produto;
+        if (alimento != null) {
+            return alimento;
+        }
+        return bebida;
     }
 
     public void definirProduto(Produto produto) {
         if (produto == null) {
             throw new IllegalArgumentException("O produto solicitado não pode ser nulo.");
         }
-        this.produto = produto;
+        if (produto instanceof Alimento) {
+            this.alimento = (Alimento) produto;
+            this.bebida = null;
+        } else if (produto instanceof Bebida) {
+            this.bebida = (Bebida) produto;
+            this.alimento = null;
+        } else {
+            throw new IllegalArgumentException("O produto solicitado deve ser uma comida ou uma bebida.");
+        }
+        this.idProduto = produto.getId();
     }
 
     public Comanda obterComanda() {
@@ -80,6 +95,7 @@ public class ItemSolicitado {
     }
 
     public double calcularTotal() {
+        Produto produto = obterProduto();
         if (produto == null) {
             return 0.0;
         }

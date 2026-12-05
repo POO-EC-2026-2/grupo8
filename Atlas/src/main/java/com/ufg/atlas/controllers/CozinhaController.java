@@ -2,14 +2,20 @@
 
 package com.ufg.atlas.controllers;
 
+import com.ufg.atlas.dao.FuncionarioDao;
+import com.ufg.atlas.database.ConexaoBanco;
 import com.ufg.atlas.modelos.PedidoCozinha;
+import com.ufg.atlas.services.AutenticacaoService;
 import com.ufg.atlas.services.PedidoService;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -110,7 +116,7 @@ public class CozinhaController {
                 continue;
             }
 
-            int id = pedido.();
+            int id = pedido.getId();
             if (id > ultimoIdMostrado){
                 ultimoIdMostrado = id;
             }
@@ -239,5 +245,28 @@ public class CozinhaController {
 
     public int getUltimoIdMostrado(){
         return ultimoIdMostrado;
+    }
+
+    @FXML
+    private void sair(){
+        pararAtualizacao();
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
+            Parent tela = loader.load();
+            LoginGarcomController loginController = loader.getController();
+            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
+            ((Stage) lblUltimoPedido.getScene().getWindow()).setTitle("Atlas — Login");
+            lblUltimoPedido.getScene().setRoot(tela);
+        }catch (Exception erro){
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+    private void mostrarErro(String mensagem){
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setTitle("Erro");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensagem);
+        alerta.showAndWait();
     }
 }
