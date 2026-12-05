@@ -5,11 +5,10 @@ Durante esta fase inicial do projeto atuei em algumas frentes do projeto
 * Idealizei a interface da cozinha, 
 * trata-se de uma tela que ficará na cozinha do restaurante mostrando os pedidos na ordem com que eles foram efetuados, além de mostrar detalhes do pedido e um timer de quanto tempo ele esta na cozinha.
 
-![Tela da Cozinha 1](Imagens/cozinha1.jpg)
+<img src="Imagens/cozinha2.jpg" alt="Tela da Cozinha 2" width="250" />
 
 * O pedido chega como `ENVIADO`, ao ser clicado, o status dele muda para `EM_PREPARO` e depois clicando novamente muda para `PRONTO`
-
-![Tela da Cozinha 2](Imagens/cozinha2.jpg)
+<img src="Imagens/cozinha1.jpg" alt="Tela da Cozinha 1" width="250" />
 
 ### Sobre a infraestrutura dessa feature
 
