@@ -5,11 +5,11 @@ Durante esta fase inicial do projeto atuei em algumas frentes do projeto
 * Idealizei a interface da cozinha, 
 * trata-se de uma tela que ficará na cozinha do restaurante mostrando os pedidos na ordem com que eles foram efetuados, além de mostrar detalhes do pedido e um timer de quanto tempo ele esta na cozinha.
 
-print 1
+![Tela da Cozinha 1](docs/Relatórios/Imagens/cozinha1.jpg)
 
 * O pedido chega como `ENVIADO`, ao ser clicado, o status dele muda para `EM_PREPARO` e depois clicando novamente muda para `PRONTO`
 
-print 2
+![Tela da Cozinha 2](docs/Relatórios/Imagens/cozinha2.jpg)
 
 ### Sobre a infraestrutura dessa feature
 
@@ -18,6 +18,7 @@ print 2
 * O controlador principal é o `CozinhaController`. Ele recebe um objeto `PedidoService` pelo método `setPedidoService` e usa esse serviço para buscar e atualizar os pedidos. Essa separação ajuda a manter cada classe responsável por uma parte do trabalho, já o controlador trata a interação com a tela e o serviço concentra as operações relacionadas aos pedidos.
 * Cada cartão tem seu próprio `CardPedidoController`. O método `exibirPedido` preenche os dados do cartão, `mostrarItens` apresenta os produtos e suas quantidades e `clicarCard` encaminha o clique para o controlador principal. O método `atualizarTempo` calcula há quanto tempo o pedido foi enviado à cozinha. Para manter esse tempo atualizado, `iniciarRelogio` executa uma atualização a cada segundo, e `pararRelogio` encerra o relógio quando o pedido é finalizado ou quando a tela é fechada.
 
+
 ### Fluxo principal da tela
 
 * Quando um funcionário de cozinha acessa o sistema, o `LoginGarcomController` abre `Interface_Cozinha.fxml` e configura o `CozinhaController` com um `PedidoService`. Esse serviço recebe os DAOs necessários para consultar as comandas e os itens no banco.
@@ -25,7 +26,7 @@ print 2
 * Com os dados recebidos do banco, o `CozinhaController` chama `mostrarPedidos`. Para cada pedido, ele verifica se já existe um cartão correspondente. Se for um pedido novo, carrega o `CardPedido.fxml` e cria o objeto `CardPedidoController` daquele cartão. Se o cartão já existir, reutiliza os objetos já criados e atualiza seus dados. Depois, organiza os cartões no `FlowPane` e atualiza o texto que informa a quantidade de pedidos.
 * Enquanto a tela espera a próxima consulta, o funcionário pode clicar em um cartão. O clique chega ao método `tratarCliqueNoCard`, que chama `avancarStatus`, do `PedidoService`. Depois de atualizar o status, o controlador consulta os pedidos novamente para refletir a mudança na tela. O serviço também atualiza a comanda pelo `ComandaDao`. Assim, o clique do usuário altera os dados e a atualização seguinte mostra o novo estado do pedido.
 
-uml cozinha
+![UML da Cozinha](docs/Relatórios/Imagens/UMLcozinha1.png)
 
 ## Sistema de autenticação via hash
 
@@ -38,7 +39,7 @@ uml cozinha
 * A separação das responsabilidades também aparece nesse fluxo. O arquivo FXML define a tela; o `LoginGarcomController` recebe os dados e controla a resposta visual; o `AutenticacaoService` concentra as regras de cadastro, hash e validação; o `FuncionarioDao` consulta e grava os dados; e o modelo `Funcionario` representa o cadastro do funcionário, incluindo seu e-mail, nível de acesso e hash da senha.
 * Assim, no cadastro, o DAO cria o registro com o hash; no login, ele busca o funcionário pelo e-mail e o serviço valida a senha. O `FuncionarioDao` também possui métodos para atualizar e excluir registros, embora essas operações não façam parte do fluxo de login descrito aqui. Na inicialização, a classe `Main` prepara as tabelas e cria contas de demonstração pelo mesmo serviço de autenticação, para que as senhas também passem pelo processo de geração do hash.
 
-uml autenticação
+![UML de Login](docs/Relatórios/Imagens/LoginUML1.png)
 
 ## Outras contribuições
 
