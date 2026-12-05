@@ -5,11 +5,11 @@ Durante esta fase inicial do projeto atuei em algumas frentes do projeto
 * Idealizei a interface da cozinha, 
 * trata-se de uma tela que ficará na cozinha do restaurante mostrando os pedidos na ordem com que eles foram efetuados, além de mostrar detalhes do pedido e um timer de quanto tempo ele esta na cozinha.
 
-![Tela da Cozinha 1](docs/Relatórios/Imagens/cozinha1.jpg)
+![Tela da Cozinha 1](Imagens/cozinha1.jpg)
 
 * O pedido chega como `ENVIADO`, ao ser clicado, o status dele muda para `EM_PREPARO` e depois clicando novamente muda para `PRONTO`
 
-![Tela da Cozinha 2](docs/Relatórios/Imagens/cozinha2.jpg)
+![Tela da Cozinha 2](Imagens/cozinha2.jpg)
 
 ### Sobre a infraestrutura dessa feature
 
@@ -26,7 +26,7 @@ Durante esta fase inicial do projeto atuei em algumas frentes do projeto
 * Com os dados recebidos do banco, o `CozinhaController` chama `mostrarPedidos`. Para cada pedido, ele verifica se já existe um cartão correspondente. Se for um pedido novo, carrega o `CardPedido.fxml` e cria o objeto `CardPedidoController` daquele cartão. Se o cartão já existir, reutiliza os objetos já criados e atualiza seus dados. Depois, organiza os cartões no `FlowPane` e atualiza o texto que informa a quantidade de pedidos.
 * Enquanto a tela espera a próxima consulta, o funcionário pode clicar em um cartão. O clique chega ao método `tratarCliqueNoCard`, que chama `avancarStatus`, do `PedidoService`. Depois de atualizar o status, o controlador consulta os pedidos novamente para refletir a mudança na tela. O serviço também atualiza a comanda pelo `ComandaDao`. Assim, o clique do usuário altera os dados e a atualização seguinte mostra o novo estado do pedido.
 
-![UML da Cozinha](docs/Relatórios/Imagens/UMLcozinha1.png)
+![UML da Cozinha](Imagens/UMLcozinha1.png)
 
 ## Sistema de autenticação via hash
 
@@ -39,7 +39,7 @@ Durante esta fase inicial do projeto atuei em algumas frentes do projeto
 * A separação das responsabilidades também aparece nesse fluxo. O arquivo FXML define a tela; o `LoginGarcomController` recebe os dados e controla a resposta visual; o `AutenticacaoService` concentra as regras de cadastro, hash e validação; o `FuncionarioDao` consulta e grava os dados; e o modelo `Funcionario` representa o cadastro do funcionário, incluindo seu e-mail, nível de acesso e hash da senha.
 * Assim, no cadastro, o DAO cria o registro com o hash; no login, ele busca o funcionário pelo e-mail e o serviço valida a senha. O `FuncionarioDao` também possui métodos para atualizar e excluir registros, embora essas operações não façam parte do fluxo de login descrito aqui. Na inicialização, a classe `Main` prepara as tabelas e cria contas de demonstração pelo mesmo serviço de autenticação, para que as senhas também passem pelo processo de geração do hash.
 
-![UML de Login](docs/Relatórios/Imagens/LoginUML1.png)
+![UML de Login](Imagens/LoginUML1.png)
 
 ## Outras contribuições
 
