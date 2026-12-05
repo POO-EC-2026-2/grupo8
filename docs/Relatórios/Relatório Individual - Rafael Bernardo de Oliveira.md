@@ -65,9 +65,9 @@ Por fim, os diagramas presentes no `README_INTRODUCAO.md` foram de minha respons
 
 ### Todos os commits feitos por mim
 
-![Captura de tela dos arquivos do pacote DAO no GitHub](<Captura de tela 2026-12-05 200303 (1).png>)
-![Captura de tela dos arquivos do pacote DAO no GitHub](<Captura de tela 2026-12-05 200326 (2).png>)
-![Captura de tela dos arquivos do pacote DAO no GitHub](<Captura de tela 2026-12-05 200436 (3).png>)
+![Captura de tela dos commits](<Captura de tela 2026-12-05 200303 (1).png>)
+![Captura de tela dos commits 2](<Captura de tela 2026-12-05 200326 (2).png>)
+![Captura de tela dos commits 3](<Captura de tela 2026-12-05 200436 (3).png>)
 
 
 ### Mais relevantes:
