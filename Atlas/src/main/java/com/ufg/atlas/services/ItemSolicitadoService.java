@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 
-public class ItemSolicitadoComidaService {
+public class ItemSolicitadoService {
 
     private final ItemSolicitadoDao itemSolicitadoDao;
     private final ComandaService comandaService;
@@ -29,7 +29,7 @@ public class ItemSolicitadoComidaService {
     private final Map<ItemSolicitado, PedidoCozinha> pedidoCozinhaPorItem;
 
     //Inicializa o serviço de solicitação de comidas
-    public ItemSolicitadoComidaService(ItemSolicitadoDao itemSolicitadoDao) {
+    public ItemSolicitadoService(ItemSolicitadoDao itemSolicitadoDao) {
         this(itemSolicitadoDao, null, new CozinhaService());
     }
     
@@ -91,9 +91,9 @@ public class ItemSolicitadoComidaService {
 
     
     //Inicializa o serviço de lançamento de bebidas com todos os parâmetros
-    public ItemSolicitadoComidaService(ItemSolicitadoDao itemSolicitadoDao,
-                                       ComandaService comandaService,
-                                       CozinhaService cozinhaService) {
+    public ItemSolicitadoService(ItemSolicitadoDao itemSolicitadoDao,
+                                 ComandaService comandaService,
+                                 CozinhaService cozinhaService) {
         if (itemSolicitadoDao == null) {
             throw new IllegalArgumentException("ItemSolicitadoDao não pode ser nulo.");
         }
