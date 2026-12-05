@@ -52,6 +52,7 @@ public class Comanda {
         this.funcionario = funcionario;
         this.itens = new ArrayList<>();
         this.status = StatusComanda.ABERTA;
+        this.statusCozinha = StatusPedidoCozinha.AGUARDANDO;
     }
 
     public void adicionarItem(ItemSolicitado item) {
