@@ -21,4 +21,20 @@ public class Restaurante {
     public Cardapio obterCardapio() {
         return cardapio;
     }
+
+    public Cozinha obterCozinha() {
+        return cozinha;
+    }
+
+    public ArrayList<Mesa> obterMesas() {
+        return mesas;
+    }
+
+    public ArrayList<Funcionario> obterFuncionarios() {
+        return funcionarios;
+    }
+
+    public ArrayList<Comanda> obterComandas() {
+        return comandas;
+    }
 }

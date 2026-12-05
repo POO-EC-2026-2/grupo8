@@ -1,41 +1,67 @@
 package com.ufg.atlas.modelos;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class PedidoCozinha {
-    private final Comanda comanda;
-    private final List<ItemSolicitado> itens;
+
+    private Comanda comanda;
+    private ArrayList<ItemSolicitado> itens;
     private StatusPedidoCozinha status;
 
-    
-    public PedidoCozinha(Comanda comanda, List<ItemSolicitado> itens) {
+    protected PedidoCozinha() {
+        this.itens = new ArrayList<>();
+        this.status = StatusPedidoCozinha.AGUARDANDO;
+    }
+
+    public PedidoCozinha(Comanda comanda) {
+        if (comanda == null) {
+            throw new IllegalArgumentException("A comanda do pedido de cozinha não pode ser nula.");
+        }
         this.comanda = comanda;
-        this.itens = new ArrayList<>(itens);
+        this.itens = new ArrayList<>();
+        this.status = StatusPedidoCozinha.AGUARDANDO;
     }
 
-    public int getId(){
-        return comanda.obterId();
-    }
-    
-    public int getNumeroMesa(){
-        return comanda.obterMesa().obterNumero();
+    public PedidoCozinha(Comanda comanda, List<ItemSolicitado> itens) {
     }
 
-    public Comanda getComanda(){
+    public void adicionarItem(ItemSolicitado item) {
+        if (item == null) {
+            throw new IllegalArgumentException("O item do pedido de cozinha não pode ser nulo.");
+        }
+        if (this.itens == null) {
+            this.itens = new ArrayList<>();
+        }
+        this.itens.add(item);
+    }
+
+    public boolean removerItem(ItemSolicitado item) {
+        if (this.itens == null || item == null) {
+            return false;
+        }
+        return this.itens.remove(item);
+    }
+
+    public ArrayList<ItemSolicitado> obterItens() {
+        if (this.itens == null) {
+            this.itens = new ArrayList<>();
+        }
+        return this.itens;
+    }
+
+    public StatusPedidoCozinha obterStatus() {
+        return status;
+    }
+
+    public void definirStatus(StatusPedidoCozinha status) {
+        if (status == null) {
+            throw new IllegalArgumentException("O status do pedido de cozinha não pode ser nulo.");
+        }
+        this.status = status;
+    }
+
+    public Comanda obterComanda() {
         return comanda;
-    }
-
-    public List<ItemSolicitado> getItens() {
-        return Collections.unmodifiableList(itens);
-    }
-
-    public StatusPedidoCozinha getStatus(){
-        return comanda.obterStatusCozinha();
-    }
-    
-    public long getEnviadaCozinhaEm(){
-        return comanda.obterEnviadaCozinhaEm();
     }
 }

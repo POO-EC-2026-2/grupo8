@@ -11,7 +11,7 @@ public class Comanda {
 
     private static int proximoId = 1;
 
-    @DatabaseField(generatedId = true, canBeNull = false, dataType = DataType.INTEGER)
+    @DatabaseField(generatedId = true)
     private int id;
 
     @DatabaseField(foreign = true, foreignAutoRefresh = true, canBeNull = false)
@@ -23,16 +23,11 @@ public class Comanda {
     @DatabaseField(canBeNull = false, dataType = DataType.ENUM_STRING)
     private StatusComanda status;
 
-    @DatabaseField(canBeNull = false, dataType = DataType.ENUM_STRING)
-    private StatusPedidoCozinha statusCozinha = StatusPedidoCozinha.PEDIDO;
+    private ArrayList<ItemSolicitado> itens;
 
-    @DatabaseField(canBeNull = false)
-    private long enviadaCozinhaEm;
-    //para o painel da cozinha preciso salvar no banco de dados o status do pedido e o horario com que ele foi criado
-    
-    private ArrayList<ItemSolicitado> itens = new ArrayList<>();
-
-    public Comanda(){};
+    public Comanda() {
+        this.itens = new ArrayList<>();
+    }
 
     public Comanda(Mesa mesa, Funcionario funcionario) {
         if (mesa == null) {
@@ -42,8 +37,7 @@ public class Comanda {
             throw new IllegalArgumentException("O funcionário responsável não pode ser nulo.");
         }
         NivelAcesso nivel = funcionario.obterNivel();
-        if (nivel == null || (nivel != NivelAcesso.NIVEL_2 && nivel != NivelAcesso.NIVEL_3
-                && nivel.ordinal() < NivelAcesso.NIVEL_2.ordinal())) {
+        if (nivel == null || nivel.ordinal() < NivelAcesso.NIVEL_2.ordinal()) {
             throw new SecurityException("Apenas funcionários de NIVEL_2 ou superior podem abrir/assumir uma comanda.");
         }
 
@@ -55,20 +49,54 @@ public class Comanda {
     }
 
     public void adicionarItem(ItemSolicitado item) {
-        itens.add(item);
+        if (item == null) {
+            throw new IllegalArgumentException("O item solicitado não pode ser nulo.");
+        }
+        if (this.itens == null) {
+            this.itens = new ArrayList<>();
+        }
+        if (item.obterComanda() == null) {
+            item.definirComanda(this);
+        }
+        this.itens.add(item);
+    }
+
+    public boolean removerItem(ItemSolicitado item) {
+        if (this.itens == null || item == null) {
+            return false;
+        }
+        return this.itens.remove(item);
+    }
+
+    public ArrayList<ItemSolicitado> obterItens() {
+        if (this.itens == null) {
+            this.itens = new ArrayList<>();
+        }
+        return this.itens;
     }
 
     public double calcularTotal() {
-        double total = 0;
-
-        for (ItemSolicitado item : itens) {
-            total += item.calcularTotal();
+        if (this.itens == null) {
+            return 0.0;
+        }
+        double total = 0.0;
+        for (ItemSolicitado item : this.itens) {
+            if (item != null) {
+                total += item.calcularTotal();
+            }
         }
         return total;
     }
 
     public StatusComanda obterStatus() {
         return status;
+    }
+
+    public void definirStatus(StatusComanda status) {
+        if (status == null) {
+            throw new IllegalArgumentException("O status da comanda não pode ser nulo.");
+        }
+        this.status = status;
     }
 
     public void fechar() {
@@ -87,20 +115,17 @@ public class Comanda {
         return id;
     }
 
-    public StatusPedidoCozinha obterStatusCozinha(){
-        return statusCozinha;
+    public int obterEnviadaCozinhaEm() {
+        return 0;
     }
 
-    public void definirStatusCozinha(StatusPedidoCozinha status){
-        this.statusCozinha = status;
+    public void definirEnviadaCozinhaEm(long l) {
     }
 
-    public long obterEnviadaCozinhaEm(){
-        return enviadaCozinhaEm;
+    public void definirStatusCozinha(StatusPedidoCozinha statusPedidoCozinha) {
     }
 
-    public void definirEnviadaCozinhaEm(long enviadaCozinhaEm){
-    this.enviadaCozinhaEm = enviadaCozinhaEm;
+    public StatusPedidoCozinha obterStatusCozinha() {
+        return null;
     }
-    
 }
