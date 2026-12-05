@@ -25,7 +25,7 @@ Logo após a criação do repositório pelo professor Akira, eu commitei o códi
 
 Após isso, após pesquisar, eu decidi criar um pacote extra que não está presente na arquitetura MVC original[cite: 2]. Esse pacote chama-se DAO (Data Access Object) e funciona como um CRUD para as diversas classes que são instanciadas no projeto, separando essa função do controller original da arquitetura MVC[cite: 2].
 
-![Captura de tela dos arquivos do pacote DAO no GitHub](Imagens/Captura de tela 2026-12-05 200217.png)
+![Captura de tela dos arquivos do pacote DAO no GitHub](<Imagens/Captura de tela 2026-12-05 200217.png>)
 
 
 Dente esses DAOs, Alimento e Bebida foram feitos integralmente por mim[cite: 2]. Além de criar os files que seriam utilizados e feitos pelos outros membros[cite: 2]. Assim, com esse modelo feito por mim, meu colega, Gabriel, e sob a minha tutoria e orientação pode criar outros DAOs para o projeto[cite: 2, 3]. Depois disso eu testei os CRUDs[cite: 3].
