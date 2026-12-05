@@ -33,7 +33,7 @@ public class CardCozinhaController {
     @FXML
     public void initialize() {
         colunaItens.setCellValueFactory(celula -> new SimpleStringProperty(
-                celula.getValue().getQuantidade() + "x " + celula.getValue().getProduto().getNome()));
+                celula.getValue().obterQuantidade() + "x " + celula.getValue().obterProduto().getNome()));
     }
 
 
@@ -48,7 +48,7 @@ public class CardCozinhaController {
 
         int quantidade = 0;
         for (ItemSolicitado item : pedido.getItens()) {
-            quantidade += item.getQuantidade();
+            quantidade += item.obterQuantidade();
         }
         lblQuantidadeItens.setText(String.valueOf(quantidade));
         tabelaItens.getItems().setAll(pedido.getItens());

@@ -16,6 +16,12 @@ public class Funcionario {
     @DatabaseField(canBeNull = false, dataType = DataType.STRING)
     protected String nome;
 
+    @DatabaseField(dataType = DataType.STRING)
+    protected String email;
+
+    @DatabaseField(dataType = DataType.STRING)
+    protected String senhaHash;
+
     public Funcionario() {
     }
 
@@ -39,7 +45,16 @@ public class Funcionario {
         this.id = id;
     }
 
-    public Funcionario(String trim, String emailNormalizado, String s, NivelAcesso nivel) {
+    public Funcionario(String nome, String email, String senhaHash, NivelAcesso nivel) {
+        this(nome, nivel);
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("O e-mail do funcionário não pode ser vazio.");
+        }
+        if (senhaHash == null || senhaHash.trim().isEmpty()) {
+            throw new IllegalArgumentException("O hash da senha não pode ser vazio.");
+        }
+        this.email = email.trim();
+        this.senhaHash = senhaHash;
     }
 
     public int obterId() {
@@ -72,7 +87,25 @@ public class Funcionario {
         this.nivel = nivel;
     }
 
+    public String obterEmail() {
+        return email;
+    }
+
+    public void definirEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("O e-mail do funcionário não pode ser vazio.");
+        }
+        this.email = email.trim();
+    }
+
     public String obterSenhaHash() {
-        return "";
+        return senhaHash;
+    }
+
+    public void definirSenhaHash(String senhaHash) {
+        if (senhaHash == null || senhaHash.trim().isEmpty()) {
+            throw new IllegalArgumentException("O hash da senha não pode ser vazio.");
+        }
+        this.senhaHash = senhaHash;
     }
 }

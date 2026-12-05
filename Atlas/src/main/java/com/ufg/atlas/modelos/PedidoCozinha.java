@@ -24,6 +24,12 @@ public class PedidoCozinha {
     }
 
     public PedidoCozinha(Comanda comanda, List<ItemSolicitado> itens) {
+        this(comanda);
+        if (itens != null) {
+            this.itens.addAll(itens);
+        }
+        StatusPedidoCozinha statusComanda = comanda.obterStatusCozinha();
+        this.status = statusComanda == null ? StatusPedidoCozinha.PEDIDO : statusComanda;
     }
 
     public void adicionarItem(ItemSolicitado item) {
@@ -63,5 +69,25 @@ public class PedidoCozinha {
 
     public Comanda obterComanda() {
         return comanda;
+    }
+
+    public int getId() {
+        return comanda == null ? 0 : comanda.obterId();
+    }
+
+    public int getNumeroMesa() {
+        return comanda == null || comanda.obterMesa() == null ? 0 : comanda.obterMesa().obterNumero();
+    }
+
+    public StatusPedidoCozinha getStatus() {
+        return status;
+    }
+
+    public ArrayList<ItemSolicitado> getItens() {
+        return obterItens();
+    }
+
+    public long getEnviadaCozinhaEm() {
+        return comanda == null ? 0L : comanda.obterEnviadaCozinhaEm();
     }
 }

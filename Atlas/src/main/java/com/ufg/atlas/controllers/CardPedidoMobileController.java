@@ -27,7 +27,7 @@ public class CardPedidoMobileController {
     @FXML
     public void initialize() {
         colunaItens.setCellValueFactory(celula -> new SimpleStringProperty(
-                celula.getValue().getQuantidade() + "x " + celula.getValue().getProduto().getNome()));
+                celula.getValue().obterQuantidade() + "x " + celula.getValue().obterProduto().getNome()));
     }
 
 

@@ -25,6 +25,7 @@ public class Main extends Application {
         ConexaoBanco.conectar();
         criarTabelas();
         ConexaoBanco.atualizarTabelaFuncionario();
+        ConexaoBanco.atualizarTabelaComanda();
 
         FuncionarioDao funcionarioDao = new FuncionarioDao(ConexaoBanco.getConexao());
         AutenticacaoService autenticacaoService = new AutenticacaoService(funcionarioDao);

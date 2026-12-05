@@ -71,8 +71,8 @@ public class PedidoService{
 
         StatusPedidoCozinha proximo;
         switch (atual){
-            case PEDIDO -> proximo = StatusPedidoCozinha.EM_PRODUCAO;
-            case EM_PRODUCAO -> proximo = StatusPedidoCozinha.PRONTO;
+            case PEDIDO, AGUARDANDO -> proximo = StatusPedidoCozinha.EM_PRODUCAO;
+            case EM_PRODUCAO, EM_PREPARO -> proximo = StatusPedidoCozinha.PRONTO;
             case PRONTO, CANCELADO -> {
                 return atual;
             }

@@ -52,6 +52,28 @@ import java.sql.SQLException;
             }
         }
 
+        public static void atualizarTabelaComanda() throws SQLException {
+            boolean temEnviadaCozinhaEm = false;
+            boolean temStatusCozinha = false;
+            try (var jdbc = DriverManager.getConnection(URL);
+                 var consulta = jdbc.createStatement()) {
+                try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(comandas)")) {
+                    while (colunas.next()) {
+                        String nome = colunas.getString("name");
+                        temEnviadaCozinhaEm |= "enviadaCozinhaEm".equalsIgnoreCase(nome);
+                        temStatusCozinha |= "statusCozinha".equalsIgnoreCase(nome);
+                    }
+                }
+                if (!temEnviadaCozinhaEm) {
+                    consulta.executeUpdate(
+                            "ALTER TABLE comandas ADD COLUMN enviadaCozinhaEm INTEGER NOT NULL DEFAULT 0");
+                }
+                if (!temStatusCozinha) {
+                    consulta.executeUpdate("ALTER TABLE comandas ADD COLUMN statusCozinha VARCHAR");
+                }
+            }
+        }
+
         public static void fechar() throws IOException {
             if (conexao != null) {
                 conexao.closeQuietly();

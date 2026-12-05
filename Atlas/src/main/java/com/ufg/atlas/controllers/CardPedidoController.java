@@ -59,10 +59,7 @@ public class CardPedidoController {
     private void mostrarItens() {
         listaItens.getChildren().clear();
         for (ItemSolicitado item : pedido.getItens()) {
-            listaItens.getChildren().add(new Label(item.getQuantidade() + "x " + item.getProduto().getNome()));
-            if (item.getObservacao() != null && !item.getObservacao().isEmpty()) {
-                listaItens.getChildren().add(new Label(item.getObservacao()));
-            }
+            listaItens.getChildren().add(new Label(item.obterQuantidade() + "x " + item.obterProduto().getNome()));
         }
     }
 
