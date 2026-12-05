@@ -1,10 +1,17 @@
 package com.ufg.atlas.controllers;
 
+import com.ufg.atlas.dao.ComandaDao;
+import com.ufg.atlas.dao.FuncionarioDao;
 import com.ufg.atlas.dao.MesaDao;
 import com.ufg.atlas.database.ConexaoBanco;
+import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.Mesa;
+import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.modelos.StatusMesa;
+import com.ufg.atlas.services.AutenticacaoService;
+import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.MesaService;
 
 import javafx.beans.property.SimpleStringProperty;
@@ -17,7 +24,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GarcomController {
@@ -32,10 +41,16 @@ public class GarcomController {
     private Label mesasOcupadas;
 
     @FXML
+    private Label mesasPreConta;
+
+    @FXML
     private TextField campoNumeroMesa;
 
     @FXML
     private ComboBox<StatusMesa> comboEstados;
+
+    @FXML
+    private ComboBox<LocalizacaoMesa> comboLocalizacao;
 
     @FXML
     private TableView<Mesa> tabelaMesas;
@@ -54,13 +69,18 @@ public class GarcomController {
 
     private Funcionario funcionario;
     private MesaService mesaService;
+    private ComandaService comandaService;
+    private List<Comanda> comandasAbertas = new ArrayList<>();
 
 
     @FXML
     public void initialize() {
         colunaNumero.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterNumero())));
+        colunaLocalizacao.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterLocalizacao())));
         colunaEstado.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterStatus())));
+        colunaGarcom.setCellValueFactory(celula -> new SimpleStringProperty(nomeGarcom(celula.getValue())));
         comboEstados.getItems().addAll(StatusMesa.values());
+        comboLocalizacao.getItems().addAll(LocalizacaoMesa.values());
 
         tabelaMesas.setOnMouseClicked(evento -> {
             Mesa mesa = tabelaMesas.getSelectionModel().getSelectedItem();
@@ -89,6 +109,8 @@ public class GarcomController {
         this.funcionario = funcionario;
         try {
             mesaService = new MesaService(new MesaDao(ConexaoBanco.getConexao()));
+            comandaService = new ComandaService(new ComandaDao(ConexaoBanco.getConexao()));
+            comandasAbertas = comandaService.listarAbertas(funcionario);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;
@@ -108,6 +130,16 @@ public class GarcomController {
     }
 
 
+    private String nomeGarcom(Mesa mesa) {
+        for (Comanda comanda : comandasAbertas) {
+            if (comanda.obterMesa() != null && comanda.obterMesa().obterNumero() == mesa.obterNumero()) {
+                return comanda.obterFuncionario().obterNome();
+            }
+        }
+        return "--";
+    }
+
+
     private void atualizarContadores() {
         try {
             totalMesas.setText(String.valueOf(mesaService.listarTodas(funcionario).size()));
@@ -116,21 +148,35 @@ public class GarcomController {
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
         }
+        int preConta = 0;
+        for (Comanda comanda : comandasAbertas) {
+            if (comanda.obterStatus() == StatusComanda.PAGAMENTO_PENDENTE) {
+                preConta++;
+            }
+        }
+        mesasPreConta.setText(String.valueOf(preConta));
     }
 
 
     @FXML
     private void filtrarPorEstado() {
-        StatusMesa status = comboEstados.getValue();
-        if (status == null) {
-            return;
-        }
+        aplicarFiltros();
+    }
+
+
+    @FXML
+    private void filtrarPorLocalizacao() {
+        aplicarFiltros();
+    }
+
+
+    private void aplicarFiltros() {
         if (mesaService == null) {
             mostrarErro("A tela ainda não recebeu o funcionário.");
             return;
         }
         try {
-            List<Mesa> mesas = mesaService.listarPorStatus(funcionario, status);
+            List<Mesa> mesas = mesaService.listarComFiltros(funcionario, comboEstados.getValue(), comboLocalizacao.getValue());
             tabelaMesas.getItems().setAll(mesas);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
@@ -167,12 +213,28 @@ public class GarcomController {
     @FXML
     private void limparFiltros() {
         comboEstados.setValue(null);
+        comboLocalizacao.setValue(null);
         campoNumeroMesa.clear();
         if (mesaService == null) {
             mostrarErro("A tela ainda não recebeu o funcionário.");
             return;
         }
         carregarTabela();
+    }
+
+
+    @FXML
+    private void sair() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
+            Parent tela = loader.load();
+            LoginGarcomController loginController = loader.getController();
+            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
+            ((Stage) tabelaMesas.getScene().getWindow()).setTitle("Atlas — Login");
+            tabelaMesas.getScene().setRoot(tela);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
     }
 
 

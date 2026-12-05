@@ -142,6 +142,22 @@ public class MesaService {
 
     
     //Verifica se o funcionário pode visualizar as mesas
+    public List<Mesa> listarComFiltros(Funcionario funcionario, StatusMesa status, LocalizacaoMesa localizacao)
+            throws SQLException {
+        validarNivelMinimo(funcionario, 1, "visualizar mesas");
+        List<Mesa> resultado = new ArrayList<>();
+        for (Mesa mesa : mesaDao.listAll()) {
+            boolean estadoConfere = status == null || mesa.obterStatus() == status;
+            boolean localizacaoConfere = localizacao == null || mesa.obterLocalizacao() == localizacao;
+            if (estadoConfere && localizacaoConfere) {
+                resultado.add(mesa);
+            }
+        }
+        return resultado;
+    }
+
+
+    //Verifica se o funcionário pode visualizar as mesas
     //Listar mesas livre
     public List<Mesa> listarMesasLivres(Funcionario funcionario) throws SQLException {
         validarNivelMinimo(funcionario, 1, "visualizar mesas");

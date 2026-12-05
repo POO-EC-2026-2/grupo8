@@ -44,7 +44,7 @@
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="--" />
+                        <Label fx:id="mesasPreConta" text="--" />
                         <Label text="Pré-conta" />
                      </children>
                   </VBox>
@@ -55,9 +55,9 @@
                   <Insets top="8.0" />
                </padding>
                <children>
-                  <TextField fx:id="campoNumeroMesa" onAction="#buscarMesa" text="Digite o número da mesa" />
+                  <TextField fx:id="campoNumeroMesa" onAction="#buscarMesa" promptText="Digite o número da mesa" />
                   <ComboBox fx:id="comboEstados" onAction="#filtrarPorEstado" prefWidth="150.0" promptText="Estados" />
-                  <ComboBox prefWidth="150.0" promptText="Localização" />
+                  <ComboBox fx:id="comboLocalizacao" onAction="#filtrarPorLocalizacao" prefWidth="150.0" promptText="Localização" />
                   <Button mnemonicParsing="false" onAction="#limparFiltros" text="Limpar" />
                </children>
             </HBox>
@@ -75,4 +75,14 @@
          </children>
       </VBox>
    </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" onAction="#sair" text="Sair" />
+         </children>
+         <padding>
+            <Insets right="12.0" />
+         </padding>
+      </HBox>
+   </bottom>
 </BorderPane>
