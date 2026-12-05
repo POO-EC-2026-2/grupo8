@@ -10,11 +10,14 @@ import com.ufg.atlas.services.MesaService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.util.List;
 
@@ -126,6 +129,30 @@ public class GarcomMobileController {
             abrirTelaMesa(numero);
         } catch (NumberFormatException erro) {
             mostrarErro("Digite o número da mesa.");
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+
+    @FXML
+    private void abrirTeclado() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Teclado_Virtual.fxml"));
+            Parent tela = loader.load();
+            TecladoVirtualController tecladoController = loader.getController();
+            tecladoController.definirCampoDestino(txtBuscarMesa);
+
+            Stage janela = new Stage();
+            janela.setTitle("Atlas — Teclado");
+            janela.initModality(Modality.WINDOW_MODAL);
+            janela.initOwner(txtBuscarMesa.getScene().getWindow());
+            janela.setScene(new Scene(tela));
+            janela.showAndWait();
+
+            if (tecladoController.foiConfirmado()) {
+                buscarMesa();
+            }
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
         }
