@@ -155,7 +155,17 @@ public class ComandaService {
     }
 
     
-    //Verifica se o funcionário pode fechar a comanda 
+    //Verifica se o funcionário pode interferir na comanda
+    public void solicitarPreConta(Funcionario operador, Comanda comanda) throws SQLException {
+        validarNivelMinimo(operador, 2, "solicitar pré-conta");
+        validarComandaAberta(comanda);
+
+        comanda.definirStatus(StatusComanda.PAGAMENTO_PENDENTE);
+        comandaDao.update(comanda);
+    }
+
+
+    //Verifica se o funcionário pode fechar a comanda
     //Fecha a comanda
     public void fecharComanda(Funcionario operador, Comanda comanda) throws SQLException {
         validarNivelMinimo(operador, 3, "fechar comanda");
