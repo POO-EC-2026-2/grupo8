@@ -11,6 +11,7 @@ import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.Garcom;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.Produto;
+import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.services.CardapioService;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.PedidoService;
@@ -21,6 +22,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
@@ -39,6 +41,12 @@ public class CardapioController {
 
     @FXML
     private Label valorParcial;
+
+    @FXML
+    private Label identificacaoMesa;
+
+    @FXML
+    private ListView<String> listaEscolhidos;
 
     private Funcionario funcionario;
     private CardapioService cardapioService;
@@ -80,6 +88,7 @@ public class CardapioController {
 
     public void definirMesa(int numero) {
         this.numeroMesa = numero;
+        identificacaoMesa.setText("Mesa " + numero);
     }
 
 
@@ -114,11 +123,24 @@ public class CardapioController {
 
     private void atualizarResumo() {
         double soma = 0;
+        listaEscolhidos.getItems().clear();
         for (Produto produto : itensEscolhidos) {
             soma += produto.getPreco();
+            listaEscolhidos.getItems().add(produto.getNome() + " — R$ " + String.format("%.2f", produto.getPreco()));
         }
         quantidadeItens.setText(String.valueOf(itensEscolhidos.size()));
         valorParcial.setText("R$ " + String.format("%.2f", soma));
+    }
+
+    @FXML
+    private void removerItem() {
+        int posicao = listaEscolhidos.getSelectionModel().getSelectedIndex();
+        if (posicao < 0) {
+            mostrarAviso("Selecione na lista o item que deseja remover.");
+            return;
+        }
+        itensEscolhidos.remove(posicao);
+        atualizarResumo();
     }
 
     @FXML
@@ -129,6 +151,10 @@ public class CardapioController {
         }
         try {
             Comanda comanda = comandaService.buscarComandaAbertaPorMesa(funcionario, numeroMesa);
+            if (comanda != null && comanda.obterStatus() == StatusComanda.PAGAMENTO_PENDENTE) {
+                mostrarAviso("A mesa " + numeroMesa + " está em pré-conta. Não é possível enviar novos pedidos.");
+                return;
+            }
             if (comanda == null) {
                 if (!(funcionario instanceof Garcom garcom)) {
                     mostrarErro("Somente um garçom pode abrir a comanda desta mesa.");
@@ -156,7 +182,9 @@ public class CardapioController {
             atualizarResumo();
         } catch (Exception erro) {
             mostrarErro(erro.getMessage() == null ? "Não foi possível enviar o pedido." : erro.getMessage());
+            return;
         }
+        voltarMesa();
     }
 
 
@@ -164,6 +192,14 @@ public class CardapioController {
     private void mostrarErro(String mensagem) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setTitle("Erro");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensagem);
+        alerta.showAndWait();
+    }
+
+    private void mostrarAviso(String mensagem) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING);
+        alerta.setTitle("Aviso");
         alerta.setHeaderText(null);
         alerta.setContentText(mensagem);
         alerta.showAndWait();
