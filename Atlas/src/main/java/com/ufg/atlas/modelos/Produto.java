@@ -1,13 +1,12 @@
 package com.ufg.atlas.modelos;
+
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
-
-import java.util.Scanner;
 
 @DatabaseTable(tableName = "produtos")
 public class Produto {
 
-    @DatabaseField(generatedId = true) // informa que os atributos serão armazenados no banco de dados
+    @DatabaseField(generatedId = true)
     private int id;
 
     @DatabaseField(canBeNull = false)
@@ -19,7 +18,8 @@ public class Produto {
     @DatabaseField
     private double preco;
 
-    protected Produto(){};
+    protected Produto() {
+    }
 
     public Produto(String nome, String descricao, double preco) {
         this.nome = nome;
@@ -27,27 +27,40 @@ public class Produto {
         this.preco = preco;
     }
 
+    public Produto(int id, String nome, String descricao, double preco) {
+        this(nome, descricao, preco);
+        this.id = id;
+    }
+
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNome() {
         return nome;
     }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
     public String getDescricao() {
         return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 
     public double getPreco() {
         return preco;
     }
 
-    public void setPreco(double v) {
-        this.preco = v;
+    public void setPreco(double preco) {
+        this.preco = preco;
     }
-
-
-
-
 }
