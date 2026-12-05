@@ -114,4 +114,18 @@ public class Comanda {
     public int obterId() {
         return id;
     }
+
+    public int obterEnviadaCozinhaEm() {
+        return 0;
+    }
+
+    public void definirEnviadaCozinhaEm(long l) {
+    }
+
+    public void definirStatusCozinha(StatusPedidoCozinha statusPedidoCozinha) {
+    }
+
+    public StatusPedidoCozinha obterStatusCozinha() {
+        return null;
+    }
 }

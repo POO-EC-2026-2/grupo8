@@ -39,6 +39,9 @@ public class Funcionario {
         this.id = id;
     }
 
+    public Funcionario(String trim, String emailNormalizado, String s, NivelAcesso nivel) {
+    }
+
     public int obterId() {
         return id;
     }
@@ -67,5 +70,9 @@ public class Funcionario {
             throw new IllegalArgumentException("O nível de acesso do funcionário não pode ser nulo.");
         }
         this.nivel = nivel;
+    }
+
+    public String obterSenhaHash() {
+        return "";
     }
 }

@@ -110,7 +110,7 @@ public class CozinhaController {
                 continue;
             }
 
-            int id = pedido.getId();
+            int id = pedido.();
             if (id > ultimoIdMostrado){
                 ultimoIdMostrado = id;
             }

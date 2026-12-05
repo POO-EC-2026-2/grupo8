@@ -242,7 +242,7 @@ public class ItemSolicitadoComidaService {
         if (item == null) {
             throw new IllegalArgumentException("O item solicitado de comida não pode ser nulo.");
         }
-        itemSolicitadoDao.atualizar(item);
+        itemSolicitadoDao.update(item);
     }
 
     
@@ -253,7 +253,7 @@ public class ItemSolicitadoComidaService {
         if (id <= 0) {
             throw new IllegalArgumentException("O ID para exclusão deve ser maior que zero.");
         }
-        itemSolicitadoDao.excluir(id);
+        itemSolicitadoDao.delete(id);
     }
 
     
@@ -283,7 +283,7 @@ public class ItemSolicitadoComidaService {
     //Lista todos os produtos (bebidas) no banco de dados 
     public List<ItemSolicitado> listarTodosBanco(Funcionario funcionario) throws SQLException {
         validarNivelMinimo(funcionario, 1, "consultar itens solicitados no banco");
-        return itemSolicitadoDao.listarTodos();
+        return itemSolicitadoDao.listAll();
     }
 
     

@@ -1,6 +1,7 @@
 package com.ufg.atlas.modelos;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class PedidoCozinha {
 
@@ -20,6 +21,9 @@ public class PedidoCozinha {
         this.comanda = comanda;
         this.itens = new ArrayList<>();
         this.status = StatusPedidoCozinha.AGUARDANDO;
+    }
+
+    public PedidoCozinha(Comanda comanda, List<ItemSolicitado> itens) {
     }
 
     public void adicionarItem(ItemSolicitado item) {
