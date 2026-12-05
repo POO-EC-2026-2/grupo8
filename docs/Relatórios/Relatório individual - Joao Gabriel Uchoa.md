@@ -48,5 +48,5 @@ Durante esta fase inicial do projeto, atuei no desenvolvimento, modelagem UML e 
 
 ## Outras contribuições
 
-- Além disso, realizei outros commits de adequações estruturais e correções de bugs em funcionalidades desenvolvidas por outros colegas do grupo, contribuindo para a integração na branch `main` (`[hash-do-commit]`, `[hash-do-commit]`).
-- Iniciei os testes em Java para a comunicação do sistema com a impressora térmica (`[hash-do-commit]`).
+- Além disso, realizei outros commits de adequações estruturais e correções de bugs em funcionalidades desenvolvidas por outros colegas do grupo, contribuindo para a integração na branch `main`.
+- Iniciei os testes em Java para a comunicação do sistema com a impressora térmica.
