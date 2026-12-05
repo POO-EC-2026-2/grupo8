@@ -26,6 +26,7 @@ public class Main extends Application {
         criarTabelas();
         ConexaoBanco.atualizarTabelaFuncionario();
         ConexaoBanco.atualizarTabelaComanda();
+        ConexaoBanco.atualizarTabelaItemSolicitado();
 
         FuncionarioDao funcionarioDao = new FuncionarioDao(ConexaoBanco.getConexao());
         AutenticacaoService autenticacaoService = new AutenticacaoService(funcionarioDao);

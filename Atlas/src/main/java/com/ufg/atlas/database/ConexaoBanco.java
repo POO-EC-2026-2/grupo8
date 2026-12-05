@@ -74,6 +74,27 @@ import java.sql.SQLException;
             }
         }
 
+        public static void atualizarTabelaItemSolicitado() throws SQLException {
+            boolean temAlimento = false;
+            boolean temBebida = false;
+            try (var jdbc = DriverManager.getConnection(URL);
+                 var consulta = jdbc.createStatement()) {
+                try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(itens_solicitados_comanda)")) {
+                    while (colunas.next()) {
+                        String nome = colunas.getString("name");
+                        temAlimento |= "alimento_id".equalsIgnoreCase(nome);
+                        temBebida |= "bebida_id".equalsIgnoreCase(nome);
+                    }
+                }
+                if (!temAlimento) {
+                    consulta.executeUpdate("ALTER TABLE itens_solicitados_comanda ADD COLUMN alimento_id INTEGER");
+                }
+                if (!temBebida) {
+                    consulta.executeUpdate("ALTER TABLE itens_solicitados_comanda ADD COLUMN bebida_id INTEGER");
+                }
+            }
+        }
+
         public static void fechar() throws IOException {
             if (conexao != null) {
                 conexao.closeQuietly();
