@@ -3,6 +3,7 @@ package com.ufg.atlas.services;
 import com.ufg.atlas.dao.ItemSolicitadoDao;
 import com.ufg.atlas.modelos.Alimento;
 import com.ufg.atlas.modelos.Comanda;
+import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.NivelAcesso;
@@ -23,12 +24,12 @@ public class ItemSolicitadoService {
     private final ItemSolicitadoDao itemSolicitadoDao;
     private final ComandaService comandaService;
     private final CozinhaService cozinhaService;
-    private final Map<ItemSolicitado, Alimento> alimentoPorItem;
+    private final Map<ItemSolicitado, Produto> produtoPorItem;
     private final Map<ItemSolicitado, Integer> quantidadePorItem;
     private final Map<Comanda, List<ItemSolicitado>> itensPorComanda;
     private final Map<ItemSolicitado, PedidoCozinha> pedidoCozinhaPorItem;
 
-    //Inicializa o serviço de solicitação de comidas
+    //Inicializa o serviço de solicitação de itens
     public ItemSolicitadoService(ItemSolicitadoDao itemSolicitadoDao) {
         this(itemSolicitadoDao, null, new CozinhaService());
     }
@@ -76,7 +77,7 @@ public class ItemSolicitadoService {
     
     //Informa o status do pedido
     public String consultarSituacaoPreparoItem(Funcionario funcionario, ItemSolicitado item) {
-        validarNivelMinimo(funcionario, 1, "consultar situação de preparo do alimento");
+        validarNivelMinimo(funcionario, 1, "consultar situação de preparo do item");
         PedidoCozinha pedido = pedidoCozinhaPorItem.get(item);
         if (pedido == null) {
             return "NÃO ENVIADO À COZINHA";
@@ -103,7 +104,7 @@ public class ItemSolicitadoService {
         this.itemSolicitadoDao = itemSolicitadoDao;
         this.comandaService = comandaService;
         this.cozinhaService = cozinhaService;
-        this.alimentoPorItem = new LinkedHashMap<>();
+        this.produtoPorItem = new LinkedHashMap<>();
         this.quantidadePorItem = new LinkedHashMap<>();
         this.itensPorComanda = new LinkedHashMap<>();
         this.pedidoCozinhaPorItem = new LinkedHashMap<>();
@@ -122,82 +123,83 @@ public class ItemSolicitadoService {
     
     
     //Valida se os parâmetros basicos do pedido de alguma bebida são válidos
-    private void validarParametrosComida(Alimento alimento, int quantidade) {
-        if (alimento == null) {
-            throw new IllegalArgumentException("O alimento solicitado não pode ser nulo.");
+    private void validarParametrosProduto(Produto produto, int quantidade) {
+        if (produto == null) {
+            throw new IllegalArgumentException("O produto solicitado não pode ser nulo.");
         }
+
         if (quantidade <= 0) {
-            throw new IllegalArgumentException("A quantidade de comida solicitada deve ser maior que zero.");
+            throw new IllegalArgumentException("A quantidade solicitada deve ser maior que zero.");
         }
     }
     
     
-    //Obter comida do pedido
-    public Alimento obterAlimentoDoItem(Funcionario funcionario, ItemSolicitado item) {
-        validarNivelMinimo(funcionario, 1, "consultar alimento do item");
-        return alimentoPorItem.get(item);
+    //Obter item do pedido
+    public Produto obterProdutoDoItem(Funcionario funcionario, ItemSolicitado item) {
+        validarNivelMinimo(funcionario, 1, "consultar produto do item");
+        return produtoPorItem.get(item);
     }
     
     
     //Obter quantidade dos pedidos (bebidas) já lançadas do item
     public int obterQuantidadeDoItem(Funcionario funcionario, ItemSolicitado item) {
-        validarNivelMinimo(funcionario, 1, "consultar quantidade do item de comida");
+        validarNivelMinimo(funcionario, 1, "consultar quantidade do item");
         Integer qtd = quantidadePorItem.get(item);
         return qtd != null ? qtd : 0;
     }
     
     
     //Lança um pedido (bebida) em uma comanda aberta
-    public ItemSolicitado registrarItemComida(Funcionario operador, Comanda comanda, Alimento alimento, int quantidade)
+    public ItemSolicitado registrarItem(Funcionario operador, Comanda comanda, Produto produto, int quantidade)
             throws SQLException {
-        validarNivelMinimo(operador, 2, "registrar item de comida na comanda");
+        validarNivelMinimo(operador, 2, "registrar item na comanda");
         validarComandaAberta(comanda);
-        validarParametrosComida(alimento, quantidade);
+        validarParametrosProduto(produto, quantidade);
 
-        ItemSolicitado item = adicionarNaComandaEPersistir(operador, comanda, alimento, quantidade);
+        ItemSolicitado item = adicionarNaComandaEPersistir(operador, comanda, produto, quantidade);
 
         List<ItemSolicitado> remessaUnica = new ArrayList<>();
         remessaUnica.add(item);
         PedidoCozinha pedidoCozinha = cozinhaService.enviarPedidoParaCozinha(operador, comanda, remessaUnica);
 
-        registrarMetadados(comanda, item, alimento, quantidade, pedidoCozinha);
+        registrarMetadados(comanda, item, produto, quantidade, pedidoCozinha);
         return item;
     }
 
     
     //Registra múltiplas bebidas em lotes em uma comanda aberta
     //é possível escolher a quantidade de cada produto (bebida)
-    public List<ItemSolicitado> registrarLoteComida(Funcionario operador, Comanda comanda,
-                                                    List<Alimento> alimentos, List<Integer> quantidades)
+    public List<ItemSolicitado> registrarLote(Funcionario operador, Comanda comanda,
+                                                    List<Produto> produtos, List<Integer> quantidades)
             throws SQLException {
-        validarNivelMinimo(operador, 2, "registrar lote de comidas na comanda");
+        validarNivelMinimo(operador, 2, "registrar lote na comanda");
         validarComandaAberta(comanda);
-        if (alimentos == null || quantidades == null || alimentos.isEmpty()) {
-            throw new IllegalArgumentException("Informe ao menos um alimento e sua respectiva quantidade.");
+        if (produtos == null || quantidades == null || produtos.isEmpty()) {
+            throw new IllegalArgumentException("Informe ao menos um produto e sua respectiva quantidade.");
         }
-        if (alimentos.size() != quantidades.size()) {
-            throw new IllegalArgumentException("As listas de alimentos e de quantidades devem possuir o mesmo tamanho.");
+        if (produtos.size() != quantidades.size()) {
+            throw new IllegalArgumentException("As listas de produtos e a de quantidades devem possuir o mesmo tamanho.");
         }
 
-        for (int i = 0; i < alimentos.size(); i++) {
+        for (int i = 0; i < produtos.size(); i++) {
             Integer qtd = quantidades.get(i);
             if (qtd == null) {
-                throw new IllegalArgumentException("A quantidade do alimento não pode ser nula.");
+                throw new IllegalArgumentException("A quantidade do produto não pode ser nula.");
             }
-            validarParametrosComida(alimentos.get(i), qtd);
+            validarParametrosProduto(produtos.get(i), qtd);
         }
 
         List<ItemSolicitado> criados = new ArrayList<>();
-        for (int i = 0; i < alimentos.size(); i++) {
-            Alimento alimento = alimentos.get(i);
+        for (int i = 0; i < produtos.size(); i++) {
+            Produto produto = produtos.get(i);
             int qtd = quantidades.get(i);
-            ItemSolicitado item = adicionarNaComandaEPersistir(operador, comanda, alimento, qtd);
+            ItemSolicitado item = adicionarNaComandaEPersistir(operador, comanda, produto, qtd);
             criados.add(item);
         }
 
         PedidoCozinha pedidoCozinha = cozinhaService.enviarPedidoParaCozinha(operador, comanda, criados);
         for (int i = 0; i < criados.size(); i++) {
-            registrarMetadados(comanda, criados.get(i), alimentos.get(i), quantidades.get(i), pedidoCozinha);
+            registrarMetadados(comanda, criados.get(i), produtos.get(i), quantidades.get(i), pedidoCozinha);
         }
 
         return Collections.unmodifiableList(criados);
@@ -205,42 +207,42 @@ public class ItemSolicitadoService {
 
     
     //Cria e salva no banco de dados e ennvia o pedido à fila da cozinha
-    public ItemSolicitado criarESalvarItemComida(Funcionario operador, Alimento alimento, int quantidade)
+    public ItemSolicitado criarESalvarItem(Funcionario operador, Produto produto, int quantidade)
             throws SQLException {
-        validarNivelMinimo(operador, 2, "criar e salvar item de comida");
-        validarParametrosComida(alimento, quantidade);
+        validarNivelMinimo(operador, 2, "criar e salvar item de produtos");
+        validarParametrosProduto(produto, quantidade);
 
-        ItemSolicitado item = new ItemSolicitado(alimento, quantidade);
+        ItemSolicitado item = new ItemSolicitado(produto, quantidade);
         itemSolicitadoDao.create(item);
-        alimentoPorItem.put(item, alimento);
+        produtoPorItem.put(item, produto);
         quantidadePorItem.put(item, quantidade);
         return item;
     }
 
     
-    //Salva no banco de dados uma insância prévia do produto (comida)
-    public void salvar(Funcionario operador, ItemSolicitado item, Alimento alimento, int quantidade)
+    //Salva no banco de dados uma insância prévia do produto
+    public void salvar(Funcionario operador, ItemSolicitado item, Produto produto, int quantidade)
             throws SQLException {
-        validarNivelMinimo(operador, 2, "salvar item solicitado de comida");
+        validarNivelMinimo(operador, 2, "salvar item solicitado");
         if (item == null) {
-            throw new IllegalArgumentException("O item solicitado de comida não pode ser nulo.");
+            throw new IllegalArgumentException("O item solicitado não pode ser nulo.");
         }
-        validarParametrosComida(alimento, quantidade);
+        validarParametrosProduto(produto, quantidade);
         if (item.calcularTotal() < 0) {
             throw new IllegalArgumentException("O total do item solicitado não pode ser negativo.");
         }
 
         itemSolicitadoDao.create(item);
-        alimentoPorItem.put(item, alimento);
+        produtoPorItem.put(item, produto);
         quantidadePorItem.put(item, quantidade);
     }
 
     
     //Atualiza o estado do pedido no banco de dados
     public void atualizar(Funcionario operador, ItemSolicitado item) throws SQLException {
-        validarNivelMinimo(operador, 2, "atualizar item solicitado de comida");
+        validarNivelMinimo(operador, 2, "atualizar item solicitado");
         if (item == null) {
-            throw new IllegalArgumentException("O item solicitado de comida não pode ser nulo.");
+            throw new IllegalArgumentException("O item solicitado não pode ser nulo.");
         }
         itemSolicitadoDao.update(item);
     }
@@ -249,7 +251,7 @@ public class ItemSolicitadoService {
     //Exclui produto do banco de dados
     //Apenas gerentes (nível 3+) ou superiores podem realizar essa operação
     public void excluir(Funcionario operador, int id) throws SQLException {
-        validarNivelMinimo(operador, 3, "excluir item solicitado de comida");
+        validarNivelMinimo(operador, 3, "excluir item solicitado");
         if (id <= 0) {
             throw new IllegalArgumentException("O ID para exclusão deve ser maior que zero.");
         }
@@ -259,7 +261,7 @@ public class ItemSolicitadoService {
     
     //Calcula a soma parcial do pedido de bebidas lançado ou a ser lançado no sistema 
     public double calcularSomaItens(Funcionario funcionario, List<ItemSolicitado> itens) {
-        validarNivelMinimo(funcionario, 1, "calcular subtotal de itens de comida");
+        validarNivelMinimo(funcionario, 1, "calcular subtotal de itens");
         if (itens == null) {
             return 0.0;
         }
@@ -274,9 +276,9 @@ public class ItemSolicitadoService {
 
     
     //Lista todas as bebidas lançadas no sistema
-    public List<ItemSolicitado> listarTodosComidaRegistrados(Funcionario funcionario) {
-        validarNivelMinimo(funcionario, 1, "listar itens de comida registrados");
-        return new ArrayList<>(alimentoPorItem.keySet());
+    public List<ItemSolicitado> listarTodosItensRegistrados(Funcionario funcionario) {
+        validarNivelMinimo(funcionario, 1, "listar itens registrados");
+        return new ArrayList<>(produtoPorItem.keySet());
     }
 
     
@@ -289,7 +291,7 @@ public class ItemSolicitadoService {
     
     //Lista todos os produtos (bebidas) pedidos por comanda
     public List<ItemSolicitado> listarPorComanda(Funcionario funcionario, Comanda comanda) {
-        validarNivelMinimo(funcionario, 1, "listar comidas da comanda");
+        validarNivelMinimo(funcionario, 1, "listar itens da comanda");
         if (comanda == null) {
             throw new IllegalArgumentException("A comanda não pode ser nula.");
         }
@@ -310,11 +312,11 @@ public class ItemSolicitadoService {
     
     //Adiciona produto (bebida) na comanda
     private ItemSolicitado adicionarNaComandaEPersistir(Funcionario operador, Comanda comanda,
-                                                        Alimento alimento, int quantidade) throws SQLException {
+                                                        Produto produto, int quantidade) throws SQLException {
         if (comandaService != null) {
-            return comandaService.adicionarItem(operador, comanda, alimento, quantidade);
+            return comandaService.adicionarItem(operador, comanda, produto, quantidade);
         }
-        ItemSolicitado item = new ItemSolicitado(alimento, quantidade);
+        ItemSolicitado item = new ItemSolicitado(produto, quantidade);
         comanda.adicionarItem(item);
         itemSolicitadoDao.create(item);
         return item;
@@ -322,9 +324,9 @@ public class ItemSolicitadoService {
 
     
     //Registra os parâmetros do pedido de bebidas internamente
-    private void registrarMetadados(Comanda comanda, ItemSolicitado item, Alimento alimento,
+    private void registrarMetadados(Comanda comanda, ItemSolicitado item, Produto produto,
                                     int quantidade, PedidoCozinha pedidoCozinha) {
-        alimentoPorItem.put(item, alimento);
+        produtoPorItem.put(item, produto);
         quantidadePorItem.put(item, quantidade);
         pedidoCozinhaPorItem.put(item, pedidoCozinha);
 

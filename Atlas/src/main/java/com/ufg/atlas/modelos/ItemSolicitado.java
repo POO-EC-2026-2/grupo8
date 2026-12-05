@@ -42,6 +42,7 @@ public class ItemSolicitado {
     }
 
     public ItemSolicitado(Produto produto, Comanda comanda, int quantidade, Object o) {
+        this(comanda, produto, quantidade);
     }
 
     public int obterId() {
