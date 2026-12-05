@@ -86,6 +86,12 @@ public class ComandaService {
             throw new IllegalStateException("A comanda #" + comanda.obterId() + " não está aberta para alterações.");
         }
     }
+
+
+    private boolean estaEmAberto(Comanda comanda) {
+        return comanda.obterStatus() == StatusComanda.ABERTA
+                || comanda.obterStatus() == StatusComanda.PAGAMENTO_PENDENTE;
+    }
     
     
     //Verifica se o funcionário pode interferir na comanda 
@@ -153,11 +159,17 @@ public class ComandaService {
     //Fecha a comanda
     public void fecharComanda(Funcionario operador, Comanda comanda) throws SQLException {
         validarNivelMinimo(operador, 3, "fechar comanda");
-        validarComandaAberta(comanda);
-    
+        if (comanda == null) {
+            throw new IllegalArgumentException("A comanda não pode ser nula.");
+        }
+        if (!estaEmAberto(comanda)) {
+            throw new IllegalStateException("A comanda #" + comanda.obterId() + " já foi encerrada.");
+        }
+
         comanda.fechar();
         Mesa mesa = comanda.obterMesa();
         if (mesa != null && mesaDao != null) {
+            mesa.definirStatus(StatusMesa.LIVRE);
             mesaDao.update(mesa);
         }
     
@@ -178,7 +190,7 @@ public class ComandaService {
     public void excluirComanda(Funcionario operador, int idComanda) throws SQLException {
         validarNivelMinimo(operador, 3, "excluir comanda");
         Comanda comanda = exigirComandaExistente(idComanda);
-        if (comanda.obterStatus() == StatusComanda.ABERTA) {
+        if (estaEmAberto(comanda)) {
             throw new IllegalStateException("Não é permitido excluir uma comanda que ainda está aberta.");
         }
         comandaDao.delete(idComanda);
@@ -187,12 +199,12 @@ public class ComandaService {
     
     //Verifica se o funcionário pode visualizar a comanda  
     //Calcula o valor total da conta pelos itens cadastrados na comanda
-    public double calcularTotal(Funcionario operador, Comanda comanda) {
+    public double calcularTotal(Funcionario operador, Comanda comanda) throws SQLException {
         validarNivelMinimo(operador, 1, "calcular valor total da comanda");
         if (comanda == null) {
             throw new IllegalArgumentException("A comanda não pode ser nula.");
         }
-        return comanda.calcularTotal();
+        return somarItens(comanda);
     }
 
     
@@ -201,7 +213,19 @@ public class ComandaService {
     public double calcularTotal(Funcionario operador, int idComanda) throws SQLException {
         validarNivelMinimo(operador, 1, "calcular valor total da comanda");
         Comanda comanda = exigirComandaExistente(idComanda);
-        return comanda.calcularTotal();
+        return somarItens(comanda);
+    }
+
+
+    private double somarItens(Comanda comanda) throws SQLException {
+        if (itemSolicitadoDao == null) {
+            return comanda.calcularTotal();
+        }
+        double total = 0.0;
+        for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
+            total += item.calcularTotal();
+        }
+        return total;
     }
 
     
@@ -229,7 +253,7 @@ public class ComandaService {
             Mesa mesa = comanda.obterMesa();
             if (mesa != null
                     && mesa.obterNumero() == numeroMesa
-                    && comanda.obterStatus() != StatusComanda.FECHADA) {
+                    && estaEmAberto(comanda)) {
                 return comanda;
             }
         }
@@ -257,7 +281,7 @@ public class ComandaService {
         validarNivelMinimo(operador, 1, "listar todas as mesas abertas");
         List<Comanda> abertas = new ArrayList<>();
         for (Comanda comanda : comandaDao.listAll()) {
-            if (comanda.obterStatus() == StatusComanda.ABERTA) {
+            if (estaEmAberto(comanda)) {
                 abertas.add(comanda);
             }
         }
