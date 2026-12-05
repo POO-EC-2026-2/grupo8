@@ -72,12 +72,12 @@ public class LoginGarcomController {
                     "/com/ufg/atlas/views/Interface_Principal.fxml",
                     "Atlas — Garçom",
                     controller -> ((GarcomController) controller)
-                            .definirFuncionario(new Garcom(funcionario.obterNome())));
+                            .definirFuncionario(new Garcom(funcionario.obterId(), funcionario.obterNome())));
             case NIVEL_3 -> abrirInterface(
-                    "/com/ufg/atlas/views/Interface_Principal_Gerente.fxml",
+                    "/com/ufg/atlas/views/Interface_Intermediaria_Gerente.fxml",
                     "Atlas — Gerente",
-                    controller -> ((GerenteController) controller)
-                            .definirFuncionario(new Gerente(funcionario.obterNome())));
+                    controller -> ((IntermediariaGerenteController) controller)
+                            .definirFuncionario(new Gerente(funcionario.obterId(), funcionario.obterNome())));
             case NIVEL_0 -> mensagemErro.setText("Este funcionário ainda não tem acesso ao sistema.");
         }
     }
