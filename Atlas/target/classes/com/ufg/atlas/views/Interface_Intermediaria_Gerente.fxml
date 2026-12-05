@@ -32,7 +32,7 @@
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" VBox.vgrow="ALWAYS">
                <children>
                   <Button mnemonicParsing="false" onAction="#consultarMesas" prefHeight="100.0" prefWidth="190.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Consultar mesas" HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="190.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Quadro de funcionários" HBox.hgrow="ALWAYS" />
+                  <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="190.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Quadro de funcionários" HBox.hgrow="ALWAYS" />
                </children>
                <VBox.margin>
                   <Insets left="10.0" />
@@ -44,4 +44,14 @@
          </children>
       </VBox>
    </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" prefHeight="60.0" prefWidth="792.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" onAction="#sair" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 5; -fx-cursor: hand;" text="Sair" />
+         </children>
+         <padding>
+            <Insets right="20.0" />
+         </padding>
+      </HBox>
+   </bottom>
 </BorderPane>

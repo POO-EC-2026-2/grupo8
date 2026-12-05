@@ -16,7 +16,7 @@
          </padding>
          <children>
             <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Texto digitado" />
-            <TextField fx:id="campoTexto" text="Digite aqui..." />
+            <TextField fx:id="campoTexto" promptText="Digite aqui..." />
          </children>
       </VBox>
    </top>
@@ -118,8 +118,8 @@
             <Insets top="10.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" prefHeight="45.0" prefWidth="130.0" text="Cancelar" />
-            <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" prefHeight="45.0" prefWidth="130.0" text="Confirmar" />
+            <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" prefHeight="45.0" prefWidth="130.0" onAction="#cancelar" text="Cancelar" />
+            <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" prefHeight="45.0" prefWidth="130.0" onAction="#confirmar" text="Confirmar" />
          </children>
       </HBox>
    </bottom>
