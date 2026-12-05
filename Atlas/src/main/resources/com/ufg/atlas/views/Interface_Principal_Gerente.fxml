@@ -43,7 +43,7 @@
                   </VBox>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="--" />
+                        <Label fx:id="mesasPreConta" text="--" />
                         <Label text="Pré-conta" />
                      </children>
                   </VBox>
@@ -54,9 +54,9 @@
                   <Insets top="8.0" />
                </padding>
                <children>
-                  <TextField fx:id="campoNumeroMesa" onAction="#buscarMesa" text="Digite o número da mesa" />
+                  <TextField fx:id="campoNumeroMesa" onAction="#buscarMesa" promptText="Digite o número da mesa" />
                   <ComboBox fx:id="comboEstados" onAction="#filtrarPorEstado" prefWidth="150.0" promptText="Estados" />
-                  <ComboBox prefWidth="150.0" promptText="Localização" />
+                  <ComboBox fx:id="comboLocalizacao" onAction="#filtrarPorLocalizacao" prefWidth="150.0" promptText="Localização" />
                   <Button mnemonicParsing="false" onAction="#limparFiltros" text="Limpar" />
                </children>
             </HBox>
@@ -77,9 +77,10 @@
    <bottom>
       <HBox alignment="CENTER" prefHeight="56.0" prefWidth="600.0" spacing="40.0" BorderPane.alignment="CENTER">
          <children>
+            <Button mnemonicParsing="false" onAction="#voltarInicio" text="Voltar" />
             <Button mnemonicParsing="false" onAction="#adicionarMesa" text="Adicionar mesa" />
-            <Button mnemonicParsing="false" text="Retirar mesa" />
-            <Button mnemonicParsing="false" text="Consultar comandas" />
+            <Button mnemonicParsing="false" onAction="#retirarMesa" text="Retirar mesa" />
+            <Button disable="true" mnemonicParsing="false" text="Consultar comandas" />
          </children>
          <BorderPane.margin>
             <Insets top="10.0" />
