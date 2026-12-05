@@ -1,6 +1,6 @@
 
 # Atlas
-Sistema de gerenciamento de pedidos
+Sistema de gerenciamento de pedidos restaurante
 
 ## Participantes:
 
@@ -10,9 +10,9 @@ Pither Mikael Gonçalves Duarte - integração, controllers
 
 João Gabriel Borges Uchoa - backend, services
 
-Lucas Póvoa - frontend
+Lucas Póvoa Santiago - frontend
 
-Gabriel Gonçalves - backend, services
+Gabriel Gonçalves de Oliveira - backend, services
 
 ## Introdução:
 
