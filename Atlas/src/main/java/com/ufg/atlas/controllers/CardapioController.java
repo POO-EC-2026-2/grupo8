@@ -89,6 +89,24 @@ public class CardapioController {
     public void definirMesa(int numero) {
         this.numeroMesa = numero;
         identificacaoMesa.setText("Mesa " + numero);
+        try {
+            Mesa mesa = buscarMesa();
+            if (mesa != null) {
+                identificacaoMesa.setText("Mesa " + numero + " — " + mesa.obterLocalizacao());
+            }
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+
+    private Mesa buscarMesa() throws Exception {
+        for (Mesa mesaCadastrada : new MesaDao(ConexaoBanco.getConexao()).listAll()) {
+            if (mesaCadastrada.obterNumero() == numeroMesa) {
+                return mesaCadastrada;
+            }
+        }
+        return null;
     }
 
 
@@ -160,13 +178,7 @@ public class CardapioController {
                     mostrarErro("Somente um garçom pode abrir a comanda desta mesa.");
                     return;
                 }
-                Mesa mesa = null;
-                for (Mesa mesaCadastrada : new MesaDao(ConexaoBanco.getConexao()).listAll()) {
-                    if (mesaCadastrada.obterNumero() == numeroMesa) {
-                        mesa = mesaCadastrada;
-                        break;
-                    }
-                }
+                Mesa mesa = buscarMesa();
                 if (mesa == null) {
                     mostrarErro("Mesa " + numeroMesa + " não encontrada.");
                     return;

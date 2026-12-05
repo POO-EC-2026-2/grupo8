@@ -33,6 +33,9 @@ public class MesaController {
     private Label nMesa;
 
     @FXML
+    private Label localizacao;
+
+    @FXML
     private Label estadoMesa;
 
     @FXML
@@ -119,6 +122,7 @@ public class MesaController {
             }
             numeroMesa = numero;
             nMesa.setText("Mesa " + numero);
+            localizacao.setText(String.valueOf(mesa.obterLocalizacao()));
             estadoMesa.setText(String.valueOf(mesa.obterStatus()));
 
             Comanda comanda = comandaService.buscarComandaAbertaPorMesa(funcionario, numero);

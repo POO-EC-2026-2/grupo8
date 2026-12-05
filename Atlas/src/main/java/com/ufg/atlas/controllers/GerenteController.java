@@ -3,6 +3,7 @@ package com.ufg.atlas.controllers;
 import com.ufg.atlas.dao.MesaDao;
 import com.ufg.atlas.database.ConexaoBanco;
 import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.StatusMesa;
 import com.ufg.atlas.services.MesaService;
@@ -12,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -200,8 +202,17 @@ public class GerenteController {
             mostrarErro("O número da mesa deve ser um número inteiro.");
             return;
         }
+
+        ChoiceDialog<LocalizacaoMesa> dialogoLocalizacao = new ChoiceDialog<>(LocalizacaoMesa.INTERNA, LocalizacaoMesa.values());
+        dialogoLocalizacao.setTitle("Adicionar mesa");
+        dialogoLocalizacao.setHeaderText(null);
+        dialogoLocalizacao.setContentText("Localização da mesa " + numero + ":");
+        Optional<LocalizacaoMesa> localizacao = dialogoLocalizacao.showAndWait();
+        if (!localizacao.isPresent()) {
+            return;
+        }
         try {
-            mesaService.cadastrarMesa(funcionario, numero);
+            mesaService.cadastrarMesa(funcionario, numero, localizacao.get());
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;

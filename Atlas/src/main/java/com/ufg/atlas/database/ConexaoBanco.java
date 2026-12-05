@@ -74,6 +74,22 @@ import java.sql.SQLException;
             }
         }
 
+        public static void atualizarTabelaMesa() throws SQLException {
+            boolean temLocalizacao = false;
+            try (var jdbc = DriverManager.getConnection(URL);
+                 var consulta = jdbc.createStatement()) {
+                try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(mesas)")) {
+                    while (colunas.next()) {
+                        temLocalizacao |= "localizacao".equalsIgnoreCase(colunas.getString("name"));
+                    }
+                }
+                if (!temLocalizacao) {
+                    consulta.executeUpdate(
+                            "ALTER TABLE mesas ADD COLUMN localizacao VARCHAR NOT NULL DEFAULT 'INTERNA'");
+                }
+            }
+        }
+
         public static void atualizarTabelaItemSolicitado() throws SQLException {
             boolean temAlimento = false;
             boolean temBebida = false;

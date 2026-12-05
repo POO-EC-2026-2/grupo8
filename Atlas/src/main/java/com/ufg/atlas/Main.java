@@ -14,6 +14,7 @@ import com.ufg.atlas.modelos.CategoriaBebida;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.ItemSolicitado;
+import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.modelos.NivelAcesso;
@@ -32,6 +33,7 @@ public class Main extends Application {
         ConexaoBanco.atualizarTabelaFuncionario();
         ConexaoBanco.atualizarTabelaComanda();
         ConexaoBanco.atualizarTabelaItemSolicitado();
+        ConexaoBanco.atualizarTabelaMesa();
 
         FuncionarioDao funcionarioDao = new FuncionarioDao(ConexaoBanco.getConexao());
         AutenticacaoService autenticacaoService = new AutenticacaoService(funcionarioDao);
@@ -74,7 +76,13 @@ public class Main extends Application {
             return;
         }
         for (int numero = 1; numero <= 10; numero++) {
-            mesaDao.create(new Mesa(numero));
+            LocalizacaoMesa localizacao = LocalizacaoMesa.INTERNA;
+            if (numero >= 9) {
+                localizacao = LocalizacaoMesa.EMPORIO;
+            } else if (numero >= 5) {
+                localizacao = LocalizacaoMesa.EXTERNA;
+            }
+            mesaDao.create(new Mesa(numero, localizacao));
         }
     }
 
