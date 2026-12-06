@@ -12,7 +12,7 @@ Sistema de Gerenciamento de Pedidos para Restaurantes
 
 [Lucas Póvoa Santiago](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio_individual_Lucas.md) - frontend
 
-Gabriel Gonçalves de Oliveira - backend, services
+[Gabriel Gonçalves de Oliveira](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio%20Individual%20-%20Rafael%20Bernardo%20de%20Oliveira.md) - backend, services
 
 ## Apresentação do projeto
 
