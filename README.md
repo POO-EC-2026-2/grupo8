@@ -339,3 +339,8 @@ grupo8-main/
                     ├── Interface_Principal_Gerente.fxml
                     └── Teclado_Virtual.fxml
 ```
+
+
+## Credenciais de demonstração
+
+As credenciais de acesso para os perfis **Garçom**, **Gerente** e **Cozinha** estão disponíveis no arquivo [IMPORTANTE.md](./IMPORTANTE.md). Ele reúne as contas de teste utilizadas para acessar o sistema.
