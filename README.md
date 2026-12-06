@@ -1,18 +1,20 @@
+# ATLAS
 
-# Atlas
-Sistema de gerenciamento de pedidos restaurante
+Sistema de Gerenciamento de Pedidos para Restaurantes
 
 ## Participantes:
 
-Rafael Bernardo de Oliveira - líder, backend, DAO
+[Rafael Bernardo de Oliveira](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio%20Individual%20-%20Rafael%20Bernardo%20de%20Oliveira.md) - líder, backend, DAO
 
-Pither Mikael Gonçalves Duarte - integração, controllers
+[Pither Mikael Gonçalves Duarte](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio%20individual%20-%20Pither%20Duarte.md) - integração, controllers
 
-João Gabriel Borges Uchoa - backend, services
+[João Gabriel Borges Uchoa](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio%20individual%20-%20Joao%20Gabriel%20Uchoa.md) - backend, services
 
-Lucas Póvoa Santiago - frontend
+[Lucas Póvoa Santiago](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio_individual_Lucas.md) - frontend
 
 Gabriel Gonçalves de Oliveira - backend, services
+
+## Apresentação do projeto
 
 ## Introdução:
 
