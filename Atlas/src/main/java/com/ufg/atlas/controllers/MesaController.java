@@ -18,12 +18,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -71,6 +74,9 @@ public class MesaController {
     @FXML
     private Button botaoFecharComanda;
 
+    @FXML
+    private Button botaoDesconto;
+
     private Funcionario funcionario;
     private MesaService mesaService;
     private ComandaService comandaService;
@@ -98,6 +104,8 @@ public class MesaController {
         this.funcionario = funcionario;
         botaoFecharComanda.setVisible(funcionario instanceof Gerente);
         botaoFecharComanda.setManaged(funcionario instanceof Gerente);
+        botaoDesconto.setVisible(funcionario instanceof Gerente);
+        botaoDesconto.setManaged(funcionario instanceof Gerente);
         try {
             MesaDao mesaDao = new MesaDao(ConexaoBanco.getConexao());
             itemSolicitadoDao = new ItemSolicitadoDao(ConexaoBanco.getConexao());
@@ -156,6 +164,9 @@ public class MesaController {
             }
         }
         valorTotal.setText(formatarValor(comandaService.calcularTotal(funcionario, comanda)));
+        if (comanda.obterDesconto() > 0) {
+            valorTotal.setText(valorTotal.getText() + " (desconto de " + comanda.obterDesconto() + "%)");
+        }
     }
 
 
@@ -202,6 +213,35 @@ public class MesaController {
                 return;
             }
             comandaService.fecharComanda(funcionario, comanda);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        carregarMesa(numeroMesa);
+    }
+
+
+    @FXML
+    private void aplicarDesconto() {
+        if (!(funcionario instanceof Gerente)) {
+            mostrarAviso("Somente o gerente pode aplicar desconto.");
+            return;
+        }
+        try {
+            Comanda comanda = comandaService.buscarComandaAbertaPorMesa(funcionario, numeroMesa);
+            if (comanda == null) {
+                mostrarAviso("A mesa não tem comanda aberta.");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Desconto_Gerente.fxml"));
+            Parent tela = loader.load();
+            DescontoController descontoController = loader.getController();
+            descontoController.definirComanda(funcionario, comanda);
+            Stage janela = new Stage();
+            janela.setTitle("Atlas — Desconto");
+            janela.initModality(Modality.APPLICATION_MODAL);
+            janela.setScene(new Scene(tela));
+            janela.showAndWait();
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;

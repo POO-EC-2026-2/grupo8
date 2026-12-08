@@ -185,9 +185,22 @@ public class ComandaService {
     
         comandaDao.update(comanda);
     }
-    
-    
-    //Fecha commanda pelo iD, utilizando o método anterior 
+
+
+    public void aplicarDesconto(Funcionario operador, Comanda comanda, double porcentagem) throws SQLException {
+        validarNivelMinimo(operador, 3, "aplicar desconto");
+        if (comanda == null) {
+            throw new IllegalArgumentException("A comanda não pode ser nula.");
+        }
+        if (!estaEmAberto(comanda)) {
+            throw new IllegalStateException("A comanda #" + comanda.obterId() + " já foi encerrada.");
+        }
+        comanda.definirDesconto(porcentagem);
+        comandaDao.update(comanda);
+    }
+
+
+    //Fecha commanda pelo iD, utilizando o método anterior
     public void fecharComanda(Funcionario operador, int idComanda) throws SQLException {
         validarNivelMinimo(operador, 3, "fechar comanda");
         Comanda comanda = exigirComandaExistente(idComanda);
@@ -214,7 +227,8 @@ public class ComandaService {
         if (comanda == null) {
             throw new IllegalArgumentException("A comanda não pode ser nula.");
         }
-        return somarItens(comanda);
+        double total = somarItens(comanda);
+        return total - total * comanda.obterDesconto() / 100;
     }
 
     
@@ -223,7 +237,8 @@ public class ComandaService {
     public double calcularTotal(Funcionario operador, int idComanda) throws SQLException {
         validarNivelMinimo(operador, 1, "calcular valor total da comanda");
         Comanda comanda = exigirComandaExistente(idComanda);
-        return somarItens(comanda);
+        double total = somarItens(comanda);
+        return total - total * comanda.obterDesconto() / 100;
     }
 
 

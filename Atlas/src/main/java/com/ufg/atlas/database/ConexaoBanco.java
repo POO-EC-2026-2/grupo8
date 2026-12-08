@@ -55,6 +55,7 @@ import java.sql.SQLException;
         public static void atualizarTabelaComanda() throws SQLException {
             boolean temEnviadaCozinhaEm = false;
             boolean temStatusCozinha = false;
+            boolean temDesconto = false;
             try (var jdbc = DriverManager.getConnection(URL);
                  var consulta = jdbc.createStatement()) {
                 try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(comandas)")) {
@@ -62,6 +63,7 @@ import java.sql.SQLException;
                         String nome = colunas.getString("name");
                         temEnviadaCozinhaEm |= "enviadaCozinhaEm".equalsIgnoreCase(nome);
                         temStatusCozinha |= "statusCozinha".equalsIgnoreCase(nome);
+                        temDesconto |= "desconto".equalsIgnoreCase(nome);
                     }
                 }
                 if (!temEnviadaCozinhaEm) {
@@ -70,6 +72,9 @@ import java.sql.SQLException;
                 }
                 if (!temStatusCozinha) {
                     consulta.executeUpdate("ALTER TABLE comandas ADD COLUMN statusCozinha VARCHAR");
+                }
+                if (!temDesconto) {
+                    consulta.executeUpdate("ALTER TABLE comandas ADD COLUMN desconto DOUBLE NOT NULL DEFAULT 0");
                 }
             }
         }

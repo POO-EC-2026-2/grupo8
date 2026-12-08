@@ -81,7 +81,7 @@
                   </VBox>
                   <Button mnemonicParsing="false" onAction="#abrirCardapio" prefHeight="50.0" prefWidth="206.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-cursor: hand;" text="Adicionar pedido" />
                   <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="179.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5;" text="Cancelar pedido" />
-                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="179.0" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-background-color: #9E2638; -fx-font-size: 14px; -fx-background-radius: 5; -fx-cursor: hand; -fx-border-radius: 5;" text="Aplicar desconto" />
+                  <Button fx:id="botaoDesconto" mnemonicParsing="false" onAction="#aplicarDesconto" prefHeight="50.0" prefWidth="179.0" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-background-color: #9E2638; -fx-font-size: 14px; -fx-background-radius: 5; -fx-cursor: hand; -fx-border-radius: 5;" text="Aplicar desconto" />
                   <Button mnemonicParsing="false" onAction="#solicitarPreConta" prefHeight="50.0" prefWidth="205.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-cursor: hand;" text="Solicitar Pré-conta">
                      <HBox.margin>
                         <Insets right="10.0" />
