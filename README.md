@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner_readme.png" alt="ATLAS" width="100%"></p>
+<p align="center"><img src="Imagens/banner_readme.png" alt="ATLAS" width="100%"></p>
 
 Sistema de Gerenciamento de Pedidos para Restaurantes
 
