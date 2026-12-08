@@ -7,6 +7,7 @@ package com.ufg.atlas.services;
 import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.ItemSolicitadoDao;
 import com.ufg.atlas.modelos.Alimento;
+import com.ufg.atlas.modelos.Bebida;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.PedidoCozinha;
@@ -58,7 +59,7 @@ public class PedidoService{
             }
             List<ItemSolicitado> alimentos = new ArrayList<>();
             for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
-                if (item.obterProduto() instanceof Alimento) {
+                if (item.obterProduto() instanceof Alimento || item.obterProduto() instanceof Bebida) {
                     alimentos.add(item);
                 }
             }

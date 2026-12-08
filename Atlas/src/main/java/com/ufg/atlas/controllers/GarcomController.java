@@ -94,7 +94,7 @@ public class GarcomController {
 
     private void abrirMesa(int numero) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mesas.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mesas_Gerente.fxml"));
             Parent tela = loader.load();
             MesaController mesaController = loader.getController();
             mesaController.definirFuncionario(funcionario);

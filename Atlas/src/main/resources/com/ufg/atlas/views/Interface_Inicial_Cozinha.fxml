@@ -71,6 +71,11 @@
                   <Insets top="10.0" />
                </padding>
             </HBox>
+            <Label fx:id="lblUltimoPedido" style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pedidos da cozinha">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
          </children>
          <padding>
             <Insets left="10.0" />

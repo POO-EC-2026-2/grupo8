@@ -35,7 +35,7 @@
                   <Label fx:id="estadoMesa" style="-fx-text-fill: #F2F2F2; -fx-font-size: 20px; -fx-font-weight: bold;" text="--" />
                </children>
             </VBox>
-            <Button fx:id="botaoFecharComanda" mnemonicParsing="false" prefHeight="51.0" prefWidth="168.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-background-radius: 5; -fx-border-radius: 5; -fx-font-weight: bold; -fx-font-size: 14px;" text="CANCELAR COMANDA" HBox.hgrow="ALWAYS" />
+            <Button fx:id="botaoFecharComanda" mnemonicParsing="false" onAction="#fecharComanda" prefHeight="51.0" prefWidth="168.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-background-radius: 5; -fx-border-radius: 5; -fx-font-weight: bold; -fx-font-size: 14px;" text="Fechar comanda" HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
    </top>
