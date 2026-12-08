@@ -4,6 +4,7 @@ package com.ufg.atlas.controllers;
 
 import com.ufg.atlas.dao.FuncionarioDao;
 import com.ufg.atlas.database.ConexaoBanco;
+import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.PedidoCozinha;
 import com.ufg.atlas.services.AutenticacaoService;
 import com.ufg.atlas.services.PedidoService;
@@ -40,7 +41,7 @@ public class CozinhaController {
     
     private ArrayList<Integer> idsCards = new ArrayList<>();
     private ArrayList<Node> nosCards = new ArrayList<>();
-    private ArrayList<CardPedidoController> controllersCards = new ArrayList<>();
+    private ArrayList<CardCozinhaBarController> controllersCards = new ArrayList<>();
 
     public void setPedidoService(PedidoService pedidoService){
         if (pedidoService == null) {
@@ -130,15 +131,15 @@ public class CozinhaController {
                 }
             }
 
-            CardPedidoController cardController = null;
+            CardCozinhaBarController cardController = null;
             Node noCard = null;
 
             if (posicaoExistente == -1){
                 try{
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/CardPedido.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/" + escolherCard(pedido)));
                     noCard = loader.load();
                     cardController = loader.getController();
-                    cardController.setAcaoClique(idPedido -> tratarCliqueNoCard(idPedido));
+                    cardController.setPedidoService(pedidoService);
                     idsCards.add(id);
                     nosCards.add(noCard);
                     controllersCards.add(cardController);
@@ -170,10 +171,6 @@ public class CozinhaController {
             }
 
             if (!aindaExiste){
-                CardPedidoController removido = controllersCards.get(i);
-                if (removido != null){
-                    removido.pararRelogio();
-                }
                 idsCards.remove(i);
                 nosCards.remove(i);
                 controllersCards.remove(i);
@@ -185,33 +182,18 @@ public class CozinhaController {
         atualizarRotulo(pedidos.size());
     }
 
-    private void tratarCliqueNoCard(int idPedido){
-        if (!atualizacaoIniciada){
-            return;
+    private String escolherCard(PedidoCozinha pedido){
+        LocalizacaoMesa localizacao = null;
+        if (pedido.obterComanda() != null && pedido.obterComanda().obterMesa() != null){
+            localizacao = pedido.obterComanda().obterMesa().obterLocalizacao();
         }
-
-        Thread threadClique = new Thread(() -> {
-            try{
-                pedidoService.avancarStatus(idPedido);
-                consultarPedidos();
-            }catch (SQLException e){
-                e.printStackTrace();
-                Platform.runLater(() -> {
-                    if (lblUltimoPedido != null){
-                        lblUltimoPedido.setText("Não foi possível atualizar o status do pedido #" + idPedido);
-                    }
-                });
-            }catch (Exception e){
-                e.printStackTrace();
-                Platform.runLater(() -> {
-                    if (lblUltimoPedido != null){
-                        lblUltimoPedido.setText("Não foi possível atualizar o status do pedido #" + idPedido);
-                    }
-                });
-            }
-        });
-        threadClique.setDaemon(true);
-        threadClique.start();
+        if (localizacao == LocalizacaoMesa.EXTERNA){
+            return "Interface_Card_CB_Externo.fxml";
+        }
+        if (localizacao == LocalizacaoMesa.EMPORIO){
+            return "Interface_Card_CB_Emporio.fxml";
+        }
+        return "Interface_Card_CB_Interno.fxml";
     }
 
     private void atualizarRotulo(int quantidadeExibida){
@@ -229,18 +211,6 @@ public class CozinhaController {
         atualizacaoIniciada = false;
         if (timer != null){
             timer.cancel();
-        }
-
-        if (Platform.isFxApplicationThread()){
-            for (int i = 0; i < controllersCards.size(); i++){
-                controllersCards.get(i).pararRelogio();
-            }
-        } else {
-            Platform.runLater(() -> {
-                for (int i = 0; i < controllersCards.size(); i++){
-                    controllersCards.get(i).pararRelogio();
-                }
-            });
         }
     }
 
