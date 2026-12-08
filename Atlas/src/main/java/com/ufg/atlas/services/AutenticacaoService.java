@@ -37,7 +37,21 @@ public class AutenticacaoService {
                 || !verificarSenha(senha, funcionario.obterSenhaHash())) {
             return null;
         }
+        funcionario.definirLogado(true);
+        funcionarioDao.update(funcionario);
         return funcionario;
+    }
+
+    public void sair(Funcionario funcionario) throws SQLException {
+        if (funcionario == null) {
+            return;
+        }
+        for (Funcionario cadastrado : funcionarioDao.listAll()) {
+            if (cadastrado.obterId() == funcionario.obterId()) {
+                cadastrado.definirLogado(false);
+                funcionarioDao.update(cadastrado);
+            }
+        }
     }
 
     public void cadastrarFuncionario(String nome, String email, String senha, NivelAcesso nivel)

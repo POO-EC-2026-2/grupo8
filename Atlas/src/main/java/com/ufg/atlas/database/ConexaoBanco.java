@@ -34,6 +34,7 @@ import java.sql.SQLException;
         public static void atualizarTabelaFuncionario() throws SQLException {
             boolean temEmail = false;
             boolean temSenhaHash = false;
+            boolean temLogado = false;
             try (var jdbc = DriverManager.getConnection(URL);
                  var consulta = jdbc.createStatement()) {
                 try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(funcionarios)")) {
@@ -41,6 +42,7 @@ import java.sql.SQLException;
                         String nome = colunas.getString("name");
                         temEmail |= "email".equalsIgnoreCase(nome);
                         temSenhaHash |= "senhaHash".equalsIgnoreCase(nome);
+                        temLogado |= "logado".equalsIgnoreCase(nome);
                     }
                 }
                 if (!temEmail) {
@@ -49,6 +51,10 @@ import java.sql.SQLException;
                 if (!temSenhaHash) {
                     consulta.executeUpdate("ALTER TABLE funcionarios ADD COLUMN senhaHash VARCHAR");
                 }
+                if (!temLogado) {
+                    consulta.executeUpdate("ALTER TABLE funcionarios ADD COLUMN logado BOOLEAN NOT NULL DEFAULT 0");
+                }
+                consulta.executeUpdate("UPDATE funcionarios SET logado = 0");
             }
         }
 

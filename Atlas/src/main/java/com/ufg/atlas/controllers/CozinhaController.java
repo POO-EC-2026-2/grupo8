@@ -4,6 +4,7 @@ package com.ufg.atlas.controllers;
 
 import com.ufg.atlas.dao.FuncionarioDao;
 import com.ufg.atlas.database.ConexaoBanco;
+import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.PedidoCozinha;
 import com.ufg.atlas.services.AutenticacaoService;
@@ -35,6 +36,7 @@ public class CozinhaController {
     private Label lblUltimoPedido;
 
     private PedidoService pedidoService;
+    private Funcionario funcionario;
     private Timer timer;
     private boolean atualizacaoIniciada = false;
     private int ultimoIdMostrado = 0;
@@ -49,6 +51,10 @@ public class CozinhaController {
         }
         this.pedidoService = pedidoService;
         iniciarAtualizacao();
+    }
+
+    public void definirFuncionario(Funcionario funcionario){
+        this.funcionario = funcionario;
     }
 
     public void iniciarAtualizacao(){
@@ -225,7 +231,9 @@ public class CozinhaController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
             Parent tela = loader.load();
             LoginGarcomController loginController = loader.getController();
-            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
+            AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
+            autenticacaoService.sair(funcionario);
+            loginController.setAutenticacaoService(autenticacaoService);
             Stage stage = (Stage) painelPedidos.getScene().getWindow();
             stage.setTitle("Atlas — Login");
             painelPedidos.getScene().setRoot(tela);

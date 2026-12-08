@@ -251,7 +251,9 @@ public class GarcomController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
             Parent tela = loader.load();
             LoginGarcomController loginController = loader.getController();
-            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
+            AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
+            autenticacaoService.sair(funcionario);
+            loginController.setAutenticacaoService(autenticacaoService);
             ((Stage) tabelaMesas.getScene().getWindow()).setTitle("Atlas — Login");
             tabelaMesas.getScene().setRoot(tela);
         } catch (Exception erro) {

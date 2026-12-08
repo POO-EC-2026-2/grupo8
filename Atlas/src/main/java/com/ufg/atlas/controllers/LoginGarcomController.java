@@ -67,7 +67,7 @@ public class LoginGarcomController {
 
     private void abrirTelaDoFuncionario(Funcionario funcionario) throws Exception {
         switch (funcionario.obterNivel()) {
-            case NIVEL_1 -> abrirCozinha();
+            case NIVEL_1 -> abrirCozinha(funcionario);
             case NIVEL_2 -> abrirInterface(
                     "/com/ufg/atlas/views/Interface_Principal.fxml",
                     "Atlas — Garçom",
@@ -82,11 +82,12 @@ public class LoginGarcomController {
         }
     }
 
-    private void abrirCozinha() throws Exception {
+    private void abrirCozinha(Funcionario funcionario) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
                 "/com/ufg/atlas/views/Interface_Inicial_Cozinha.fxml"));
         Parent tela = loader.load();
         CozinhaController controller = loader.getController();
+        controller.definirFuncionario(funcionario);
         controller.setPedidoService(new PedidoService(
                 new ComandaDao(ConexaoBanco.getConexao()),
                 new ItemSolicitadoDao(ConexaoBanco.getConexao())));
