@@ -16,28 +16,28 @@ import com.ufg.atlas.services.CardapioService;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.PedidoService;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.layout.TilePane;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CardapioController {
 
     @FXML
-    private VBox listaComidas;
+    private TilePane listaComidas;
 
     @FXML
-    private VBox listaBebidas;
-
-    @FXML
-    private Label quantidadeItens;
+    private TilePane listaBebidas;
 
     @FXML
     private Label valorParcial;
@@ -46,7 +46,13 @@ public class CardapioController {
     private Label identificacaoMesa;
 
     @FXML
-    private ListView<String> listaEscolhidos;
+    private TableView<Produto> tabelaEscolhidos;
+
+    @FXML
+    private TableColumn<Produto, String> colunaItem;
+
+    @FXML
+    private TableColumn<Produto, String> colunaValor;
 
     private Funcionario funcionario;
     private CardapioService cardapioService;
@@ -54,6 +60,13 @@ public class CardapioController {
     private PedidoService pedidoService;
     private List<Produto> itensEscolhidos = new ArrayList<>();
     private int numeroMesa;
+
+
+    @FXML
+    public void initialize() {
+        colunaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
+        colunaValor.setCellValueFactory(celula -> new SimpleStringProperty("R$ " + String.format("%.2f", celula.getValue().getPreco())));
+    }
 
 
     public void definirFuncionario(Funcionario funcionario) {
@@ -74,11 +87,11 @@ public class CardapioController {
           
             listaComidas.getChildren().clear();
             for (Produto produto : comidas) {
-                listaComidas.getChildren().add(criarBotaoProduto(produto));
+                listaComidas.getChildren().add(criarCardProduto(produto));
             }
             listaBebidas.getChildren().clear();
             for (Produto produto : bebidas) {
-                listaBebidas.getChildren().add(criarBotaoProduto(produto));
+                listaBebidas.getChildren().add(criarCardProduto(produto));
             }
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
@@ -126,12 +139,13 @@ public class CardapioController {
 
 
 
-    private Button criarBotaoProduto(Produto produto) {
-        Button botao = new Button(produto.getNome() + " — R$ " + String.format("%.2f", produto.getPreco()));
-        botao.setMaxWidth(Double.MAX_VALUE);
-        botao.setPrefHeight(55.0);
-        botao.setOnAction(evento -> adicionarProduto(produto));
-        return botao;
+    private Node criarCardProduto(Produto produto) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Card_Itens_Cardapio_Gerente.fxml"));
+        Node card = loader.load();
+        CardItemCardapioController cardController = loader.getController();
+        cardController.exibirProduto(produto);
+        cardController.setAcaoClique(produtoClicado -> adicionarProduto(produtoClicado));
+        return card;
     }
 
     private void adicionarProduto(Produto produto) {
@@ -141,20 +155,19 @@ public class CardapioController {
 
     private void atualizarResumo() {
         double soma = 0;
-        listaEscolhidos.getItems().clear();
+        tabelaEscolhidos.getItems().clear();
         for (Produto produto : itensEscolhidos) {
             soma += produto.getPreco();
-            listaEscolhidos.getItems().add(produto.getNome() + " — R$ " + String.format("%.2f", produto.getPreco()));
+            tabelaEscolhidos.getItems().add(produto);
         }
-        quantidadeItens.setText(String.valueOf(itensEscolhidos.size()));
-        valorParcial.setText("R$ " + String.format("%.2f", soma));
+        valorParcial.setText(itensEscolhidos.size() + " itens — R$ " + String.format("%.2f", soma));
     }
 
     @FXML
     private void removerItem() {
-        int posicao = listaEscolhidos.getSelectionModel().getSelectedIndex();
+        int posicao = tabelaEscolhidos.getSelectionModel().getSelectedIndex();
         if (posicao < 0) {
-            mostrarAviso("Selecione na lista o item que deseja remover.");
+            mostrarAviso("Selecione na tabela o item que deseja remover.");
             return;
         }
         itensEscolhidos.remove(posicao);

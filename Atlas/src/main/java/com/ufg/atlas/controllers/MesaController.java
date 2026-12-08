@@ -244,7 +244,7 @@ public class MesaController {
             return;
         }
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio_Gerente.fxml"));
             Parent tela = loader.load();
             CardapioController cardapioController = loader.getController();
             cardapioController.definirFuncionario(funcionario);
