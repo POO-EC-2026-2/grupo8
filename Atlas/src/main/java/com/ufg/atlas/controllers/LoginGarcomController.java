@@ -84,7 +84,7 @@ public class LoginGarcomController {
 
     private void abrirCozinha() throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                "/com/ufg/atlas/views/Interface_Cozinha.fxml"));
+                "/com/ufg/atlas/views/Interface_Inicial_Cozinha.fxml"));
         Parent tela = loader.load();
         CozinhaController controller = loader.getController();
         controller.setPedidoService(new PedidoService(

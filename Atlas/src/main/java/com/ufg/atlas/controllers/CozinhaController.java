@@ -15,6 +15,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -27,7 +28,7 @@ import java.util.TimerTask;
 public class CozinhaController {
 
     @FXML
-    private FlowPane painelPedidos;
+    private TilePane painelPedidos;
 
     @FXML
     private Label lblUltimoPedido;
@@ -255,8 +256,9 @@ public class CozinhaController {
             Parent tela = loader.load();
             LoginGarcomController loginController = loader.getController();
             loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
-            ((Stage) lblUltimoPedido.getScene().getWindow()).setTitle("Atlas — Login");
-            lblUltimoPedido.getScene().setRoot(tela);
+            Stage stage = (Stage) painelPedidos.getScene().getWindow();
+            stage.setTitle("Atlas — Login");
+            painelPedidos.getScene().setRoot(tela);
         }catch (Exception erro){
             mostrarErro(erro.getMessage());
         }
