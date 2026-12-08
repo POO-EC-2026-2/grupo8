@@ -5,21 +5,21 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #171717; -fx-background-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.LoginGarcomController">
    <top>
       <VBox alignment="CENTER" prefHeight="79.0" prefWidth="600.0" style="-fx-background-radius: 10;" BorderPane.alignment="CENTER">
          <children>
-            <Label style="-fx-font-weight: bold; -fx-text-fill: #F2F2F2;" text="SISTEMA" />
-            <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 30px;" text="ATLAS">
-               <font>
-                  <Font name="System Bold" size="20.0" />
-               </font>
-            </Label>
+            <ImageView fitWidth="230.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@/com/ufg/atlas/imagens/logo_login.png" />
+               </image>
+            </ImageView>
          </children>
       </VBox>
    </top>
