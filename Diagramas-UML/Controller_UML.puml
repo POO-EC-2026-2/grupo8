@@ -1,0 +1,458 @@
+@startuml Controller_UML
+set namespaceSeparator none
+top to bottom direction
+
+hide circle
+hide empty members
+hide <<group>> stereotype
+
+skinparam dpi 150
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1E293B
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam padding 3
+
+skinparam title {
+    FontSize 18
+    FontColor #0F172A
+    FontStyle bold
+}
+
+skinparam header {
+    FontSize 11
+    FontColor #64748B
+}
+
+skinparam footer {
+    FontSize 10
+    FontColor #94A3B8
+}
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #CBD5E1
+    BorderThickness 1.5
+    FontColor #1E293B
+    FontStyle bold
+    FontSize 13
+    BackgroundColor<<group>> #FFFFFF
+    BorderColor<<group>> #E2E8F0
+    FontColor<<group>> #475569
+    FontSize<<group>> 12
+}
+
+skinparam class {
+    BackgroundColor #F8FBFF
+    HeaderBackgroundColor #DBEAFE
+    BorderColor #2563EB
+    BorderThickness 1.5
+    FontColor #0F172A
+    FontStyle bold
+    FontSize 13
+    AttributeFontColor #1E293B
+    AttributeFontSize 11
+    StereotypeFontColor #1D4ED8
+    StereotypeFontSize 10
+
+    BackgroundColor<<autenticacao>> #FDF4FF
+    HeaderBackgroundColor<<autenticacao>> #FAE8FF
+    BorderColor<<autenticacao>> #C026D3
+    StereotypeFontColor<<autenticacao>> #A21CAF
+
+    BackgroundColor<<desktop>> #F8FBFF
+    HeaderBackgroundColor<<desktop>> #DBEAFE
+    BorderColor<<desktop>> #2563EB
+    StereotypeFontColor<<desktop>> #1D4ED8
+
+    BackgroundColor<<cozinha>> #FFF9F5
+    HeaderBackgroundColor<<cozinha>> #FFEDD5
+    BorderColor<<cozinha>> #EA580C
+    StereotypeFontColor<<cozinha>> #C2410C
+
+    BackgroundColor<<mobile>> #F2FDFA
+    HeaderBackgroundColor<<mobile>> #CCFBF1
+    BorderColor<<mobile>> #0D9488
+    StereotypeFontColor<<mobile>> #0F766E
+
+    BackgroundColor<<componente>> #F8FAFC
+    HeaderBackgroundColor<<componente>> #E2E8F0
+    BorderColor<<componente>> #64748B
+    StereotypeFontColor<<componente>> #475569
+}
+
+skinparam arrow {
+    Color #475569
+    Thickness 1.3
+    FontColor #334155
+    FontSize 11
+}
+
+header Atlas — Interface Gráfica (JavaFX)
+title Camada de Controladores (Controllers & Navegação)
+
+package "com.ufg.atlas.controller" {
+
+    package "Autenticação & Entrada" <<group>> {
+        class LoginGarcomController <<autenticacao>> {
+            .. Componentes UI ..
+            - campoEmail: TextField
+            - campoSenha: PasswordField
+            - mensagemErro: Label
+            .. Serviços ..
+            - autenticacaoService: AutenticacaoService
+            --
+            + setAutenticacaoService(autenticacaoService: AutenticacaoService): void
+            + confirmarLogin(): void
+            + limparCampos(): void
+            + abrirTelaDoFuncionario(): void
+            + abrirCozinha(): void
+            + abrirInterface(caminho: String, titulo: String, configurarController: Consumer<Object>): void
+            + mostrarErro(mensagem: String, erro: String): void
+        }
+    }
+
+    package "Módulo Desktop — Gerência & Salão" <<group>> {
+        class IntermediariaGerenteController <<desktop>> {
+            .. Componentes UI & Estado ..
+            - nomeGerente: Label
+            - funcionario: Funcionario
+            --
+            + definirFuncionario(funcionario: Funcionario): void
+            + consultarMesas(): void
+            + sair(): void
+            + mostrarErro(mensagem: String): void
+        }
+
+        class GerenteController <<desktop>> {
+            .. Componentes UI ..
+            - totalMesas: Label
+            - mesasLivres: Label
+            - mesasOcupadas: Label
+            - mesasPreConta: Label
+            - campoNumeroMesa: TextField
+            - comboEstados: ComboBox<StatusMesa>
+            - comboLocalizacao: ComboBox<LocalizacaoMesa>
+            - tabelaMesas: TableView<Mesa>
+            - colunaNumero: TableColumn<Mesa, String>
+            - colunaLocalizacao: TableColumn<Mesa, String>
+            - colunaEstado: TableColumn<Mesa, String>
+            - colunaGarcom: TableColumn<Mesa, String>
+            .. Serviços & Estado ..
+            - funcionario: Funcionario
+            - mesaService: MesaService
+            - comandaService: ComandaService
+            - comandasAbertas: List<Comanda> = new ArrayList<>()
+            --
+            + initialize(): void
+            + definirFuncionario(funcionario: Funcionario): void
+            + abrirMesa(numero: int): void
+            + nomeGerente(mesa: Mesa): String
+            + carregarTabela(): void
+            + atualizarContadores(): void
+            + filtrarPorEstado(): void
+            + filtrarPorLocalizacao(): void
+            + aplicarFiltros(): void
+            + buscarMesa(): void
+            + limparFiltros(): void
+            + adicionarMesa(): void
+            + retirarMesa(): void
+            + voltarInicio(): void
+            + mostrarErro(mensagem: String): void
+            + mostrarAviso(mensagem: String): void
+        }
+
+        class GarcomController <<desktop>> {
+            .. Componentes UI ..
+            - totalMesas: Label
+            - mesasLivres: Label
+            - mesasOcupadas: Label
+            - mesasPreConta: Label
+            - campoNumeroMesa: TextField
+            - comboEstados: ComboBox<StatusMesa>
+            - comboLocalizacao: ComboBox<LocalizacaoMesa>
+            - tabelaMesas: TableView<Mesa>
+            - colunaNumero: TableColumn<Mesa, String>
+            - colunaLocalizacao: TableColumn<Mesa, String>
+            - colunaEstado: TableColumn<Mesa, String>
+            - colunaGarcom: TableColumn<Mesa, String>
+            .. Serviços & Estado ..
+            - funcionario: Funcionario
+            - mesaService: MesaService
+            - comandaService: ComandaService
+            - comandasAbertas: List<Comanda> = new ArrayList<>()
+            --
+            + initialize(): void
+            + definirFuncionario(): void
+            + abrirMesa(): void
+            + carregarTabela(): void
+            + nomeGarcom(mesa: Mesa): void
+            + atualizarContadores(): void
+            + filtrarPorEstado(): void
+            + filtrarPorLocalizacao(): void
+            + aplicarFiltros(): void
+            + buscarMesa(): void
+            + limparFiltros(): void
+            + abrirCelular(): void
+            + sair(): void
+            + mostrarErro(): void
+            + mostrarAviso(): void
+        }
+
+        class MesaController <<desktop>> {
+            .. Componentes UI ..
+            - nMesa: Label
+            - localizacao: Label
+            - estadoMesa: Label
+            - nomeG: Label
+            - tabelaCozinha: TableView<ItemSolicitado>
+            - colunaCozinhaProduto: TableColumn<ItemSolicitado, String>
+            - colunaCozinhaQuantidade: TableColumn<ItemSolicitado, String>
+            - colunaCozinhaSubTotal: TableColumn<ItemSolicitado, String>
+            - tabelaBar: TableView<ItemSolicitado>
+            - colunaBarProduto: TableColumn<ItemSolicitado, String>
+            - colunaBarQuantidade: TableColumn<ItemSolicitado, String>
+            - colunaBarSubtotal: TableColumn<ItemSolicitado, String>
+            - valorTotal: Label
+            - botaoFecharComanda: Button
+            .. Serviços & Estado ..
+            - funcionario: Funcionario
+            - mesaService: MesaService
+            - comandaService: ComandaService
+            - itemSolicitadoDao: ItemSolicitadoDao
+            - numeroMesa: int
+            --
+            + initialize(): void
+            + configurarColunas(colunaProduto: TableColumn<ItemSolicitado, String>, colunaQuantidade: TableColumn<ItemSolicitado, String>, colunaSubtotal: TableColumn<ItemSolicitado, String>): void
+            + definirFuncionario(funcionario: Funcionario): void
+            + carregarMesa(numero: int): void
+            + carregarItens(numero: int): void
+            + solicitarPreConta(): void
+            + fecharComanda(): void
+            + voltarLista(): void
+            + formatarValor(valor: double): String
+            + abrirCardapio(): void
+            + mostrarErro(): void
+            + mostrarAviso(): void
+        }
+
+        class CardapioController <<desktop>> {
+            .. Componentes UI ..
+            - listaComidas: VBox
+            - listaBebidas: VBox
+            - quantidadeItens: Label
+            - valorParcial: Label
+            - identificacaoMesa: Label
+            - listaEscolhidos: ListView<String>
+            .. Serviços & Estado ..
+            - funcionario: Funcionario
+            - cardapioService: CardapioService
+            - comandaService: ComandaService
+            - pedidoService: PedidoService
+            - itensEscolhidos: List<Produto> = new ArrayList<>()
+            - numeroMesa: int
+            --
+            + definirFuncionario(funcionario: Funcionario): void
+            + definirMesa(numero: int): void
+            + buscarMesa(): Mesa
+            + voltarMesa(): void
+            + criarBotaoProduto(produto: Produto): void
+            + adicionarProduto(produto: Produto): void
+            + atualizarResumo(): void
+            + removerItem(): void
+            + confirmarProduto(): void
+            + mostrarErro(): void
+            + mostrarAviso(): void
+        }
+
+        IntermediariaGerenteController <--> GerenteController : navega
+        GerenteController <--> MesaController : gerencia
+        GarcomController <--> MesaController : atende
+        MesaController <--> CardapioController : seleciona itens
+    }
+
+    package "Módulo Cozinha" <<group>> {
+        class CozinhaController <<cozinha>> {
+            .. Componentes UI ..
+            - painelPedidos: FlowPane
+            - lbUltimoPedido: Label
+            .. Serviços & Controle ..
+            - pedidoService: PedidoService
+            - timer: Timer
+            - atualizacaoIniciada: boolean = false
+            - ultimoIdMostrado: int = 0
+            - idsCards: ArrayList<Integer> = new ArrayList<>()
+            - nosCards: ArrayList<Node> = new ArrayList<>()
+            - controllerCards: ArrayList<CardPedidoController> = new ArrayList<>()
+            --
+            + setPedidoService(pedidoService: PedidoService): void
+            + iniciarAtualizacao(): void
+            + consultarPedidos(): void
+            + mostrarPedidos(pedidos: List<PedidoCozinha>): void
+            + tratarCliqueNoCard(idPedido: int): void
+            + atualizarRotulo(quantidadeExibida: int): void
+            + pararAtualizacao(): void
+            + getUltimoMostrado(): void
+            + sair(): void
+            + mostrarErro(mensagem: String): void
+        }
+
+        class CardPedidoController <<componente>> {
+            .. Componentes UI ..
+            - lblNumeroPedido: Label
+            - lblMesa: Label
+            - listaItens: VBox
+            - lblStatus: Label
+            - lblTempo: Label
+            .. Estado & Eventos ..
+            - pedido: PedidoCozinha
+            - acaoClique: Consumer<Integer>
+            - relogio: Timeline
+            --
+            + setAcaoClique(acaoClique: Consumer<Integer>): void
+            + exibirPedido(pedido: PedidoCozinha): void
+            + mostrarItens(): void
+            + pedidoFinalizado(): void
+            + iniciarRelogio(): void
+            + pararRelogio(): void
+            + atualizarTempo(): void
+            + clicarCard(): void
+        }
+
+        CozinhaController *--> CardPedidoController : instancia cards >
+    }
+
+    package "Módulo Mobile — Atendimento & Componentes" <<group>> {
+        class GarcomMobileController <<mobile>> {
+            .. Componentes UI ..
+            - txtBuscarMesa: TextField
+            - qtdInterna: Label
+            - qtdExterna: Label
+            - qtdEmporio: Label
+            - cardsInterna: TilePane
+            - cardsExterna: TilePane
+            - cardsEmporio: TilePane
+            - exemploInterna: VBox
+            - exemploExterna: VBox
+            - exemploEmporio: VBox
+            .. Estado ..
+            - funcionario: Funcionario
+            --
+            + initialize(): void
+            + definirFuncionario(funcionario: Funcionario): void
+            + carregarMesas(): void
+            + mostrarMesas(mesas: List<Mesa>, quantidade: Label, cards: TilePane, arquivoCard: String): void
+            + abrirMesaDoCard(numero: int): void
+            + buscarMesa(): void
+            + abrirTeclado(): void
+            + abrirTelaMesa(numero: int): void
+            + mostrarErro(mensagem: String): void
+        }
+
+        class MesaMobileController <<mobile>> {
+            .. Componentes UI ..
+            - nMesa: Label
+            - estadoMesa: Label
+            - cardsPedidos: TilePane
+            - exemploPedido: VBox
+            .. Serviços & Estado ..
+            - funcionario: Funcionario
+            - mesaService: MesaService
+            - comandaService: ComandaService
+            - itemSolicitadoDao: ItemSolicitadoDao
+            - numeroMesa: int
+            --
+            + initialize(): void
+            + definirFuncionario(funcionario: Funcionario): void
+            + carregarMesa(numero: int): void
+            + carregarPedido(comanda: Comanda): void
+            + adicionaPedido(): void
+            + solicitarPreConta(): void
+            + voltarLista(): void
+            + abrirMesa(): void
+            + mostrarErro(mensagem: String): void
+            + mostrarAviso(mensagem: String): void
+        }
+
+        class CardapioGarcomController <<mobile>> {
+            .. Componentes UI ..
+            - tabelaComidas: TableView<Produto>
+            - colunaComidaItem: TableColumn<Produto, String>
+            - colunaComidaPreco: TableColumn<Produto, String>
+            - tabelaBebidas: TableView<Produto>
+            - colunaBebidaItem: TableColumn<Produto, String>
+            - colunaBebidaPreco: TableColumn<Produto, String>
+            - resumoEscolhidos: Label
+            .. Estado ..
+            - funcionario: Funcionario
+            - numeroMesa: int
+            - itensEscolhidos: List<Produto> = new ArrayList<>()
+            --
+            + initialize(): void
+            + definirFuncionario(funcionario: Funcionario): void
+            + definirMesa(numeroMesa: int): void
+            + escolherProduto(produto: Produto): void
+            + atualizarResumo(): void
+            + confirmarPedido(): void
+            + voltarMesa(): void
+            + formatarPreco(produto: Produto): String
+            + mostrarErro(mensagem: String): void
+            + mostrarAviso(mensagem: String): void
+        }
+
+        class TecladoVirtualController <<componente>> {
+            - campoTexto: TextField
+            - campoDestino: TextField
+            - confirmado: boolean = false
+            --
+            + definirCampoDestino(campoDestino: TextField): void
+            + foiConfirmado(): void
+            + digitarTecla(evento: ActionEvent): void
+            + digitarEspaco(): void
+            + apagarUltimo(): void
+            + limparTexto(): void
+            + confirmar(): void
+            + cancelar(): void
+            + fecharJanela(): void
+        }
+
+        class CardMesaMobileController <<componente>> {
+            - lblMesa: Label
+            - lblStatus: Label
+            --
+            + exibirMesa(mesa: Mesa): void
+        }
+
+        class CardPedidoMobileController <<componente>> {
+            - lblNumeroPedido: Label
+            - lblStatus: Label
+            - tabelaItens: TableView<ItemSolicitado>
+            - colunaItens: TableColumn<ItemSolicitado, String>
+            --
+            + initialize(): void
+            + exibirPedido(pedido: PedidoCozinha): void
+        }
+
+        GarcomMobileController --> TecladoVirtualController : abre >
+        GarcomMobileController *--> CardMesaMobileController : renderiza >
+        GarcomMobileController <--> MesaMobileController : navega
+        MesaMobileController <--> CardapioGarcomController : adiciona itens
+        MesaMobileController *--> CardPedidoMobileController : renderiza >
+    }
+
+    ' Fluxos a partir da tela de Login e transição Desktop -> Mobile
+    LoginGarcomController <--> IntermediariaGerenteController : perfil gerente
+    LoginGarcomController <--> GarcomController : perfil garçom
+    LoginGarcomController <--> CozinhaController : painel cozinha
+    GarcomController --> GarcomMobileController : abrirCelular()
+}
+
+footer Atlas
+@enduml
