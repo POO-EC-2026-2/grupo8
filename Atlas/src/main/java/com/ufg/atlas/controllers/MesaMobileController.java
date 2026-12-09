@@ -164,13 +164,18 @@ public class MesaMobileController {
             mostrarErro("Nenhuma mesa foi carregada.");
             return;
         }
-        if (!(funcionario instanceof Garcom)) {
-            mostrarAviso("Apenas garçons podem abrir a mesa.");
+        if (funcionario == null || funcionario.obterNivel() == null
+                || funcionario.obterNivel().ordinal() < NivelAcesso.NIVEL_2.ordinal()) {
+            mostrarErro("O funcionário não possui o nível de acesso necessário (NIVEL_2 ou superior) para abrir a mesa.");
             return;
         }
         try {
             Mesa mesa = mesaService.buscarPorNumero(funcionario, numeroMesa);
-            comandaService.abrirComanda((Garcom) funcionario, mesa);
+            if (mesa == null) {
+                mostrarErro("Mesa " + numeroMesa + " não encontrada.");
+                return;
+            }
+            comandaService.abrirComanda(funcionario, mesa);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;
