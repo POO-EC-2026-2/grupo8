@@ -11,21 +11,23 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="612.0" prefWidth="792.0" style="-fx-background-color: #171717; -fx-background-radius: 10;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.IntermediariaGerenteController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="612.0" prefWidth="792.0" style="-fx-background-color: #171717; -fx-border-color: #9E2638;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.IntermediariaGerenteController">
    <top>
       <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="53.0" prefWidth="590.0">
                <children>
-                  <ImageView fitWidth="110.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitWidth="110.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
                      <image>
-                        <Image url="@/com/ufg/atlas/imagens/logo_gerente.png" />
+                        <Image url="@../imagens/logo_gerente.png" />
                      </image>
                   </ImageView>
                   <Region HBox.hgrow="ALWAYS" />
                   <Label style="-fx-font-weight: bold; -fx-font-size: 30px; -fx-text-fill: #BDBDBD;" text="Olá," />
-                  <Label fx:id="nomeGerente" style="-fx-font-weight: bold; -fx-font-size: 30px; -fx-text-fill: #F2F2F2;" text="(Nome do gerente)" />
+                  <Label fx:id="nomeGerente" style="-fx-font-weight: bold; -fx-font-size: 30px; -fx-text-fill: #F2F2F2;" text="(Nome do gerente)">
+                     <HBox.margin>
+                        <Insets right="10.0" />
+                     </HBox.margin></Label>
                </children>
             </HBox>
             <Separator prefWidth="200.0" />
@@ -38,6 +40,11 @@
    <center>
       <VBox prefHeight="220.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="190.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Cardápio" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" VBox.vgrow="ALWAYS">
                <children>
                   <Button mnemonicParsing="false" onAction="#consultarMesas" prefHeight="100.0" prefWidth="190.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Consultar mesas" HBox.hgrow="ALWAYS" />

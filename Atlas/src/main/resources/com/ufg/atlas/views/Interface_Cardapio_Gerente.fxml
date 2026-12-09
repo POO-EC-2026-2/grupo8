@@ -12,19 +12,32 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="556.0" prefWidth="788.0" style="-fx-background-color: #171717; -fx-border-color: #9E2638; -fx-border-radius: 10; -fx-background-radius: 10;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardapioController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="556.0" prefWidth="788.0" style="-fx-background-color: #171717; -fx-border-color: #9E2638;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardapioController">
    <top>
-      <VBox alignment="CENTER" prefHeight="53.0" prefWidth="786.0" style="-fx-background-color: #292929; -fx-background-radius: 10;" BorderPane.alignment="CENTER">
+      <HBox prefHeight="50.0" prefWidth="786.0" BorderPane.alignment="CENTER">
          <children>
-            <Label style="-fx-text-fill: #F2F2F2; -fx-font-size: 25px; -fx-font-weight: bold; -fx-background-color: #454545; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" text="Cardápio" VBox.vgrow="ALWAYS">
-               <padding>
-                  <Insets left="10.0" right="10.0" />
-               </padding>
-            </Label>
-            <Label fx:id="identificacaoMesa" style="-fx-text-fill: #BDBDBD; -fx-font-size: 14px; -fx-font-weight: bold;" text="Mesa --" />
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 10;" text="Adiconar item" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="58.0" prefWidth="490.0" style="-fx-background-color: #292929; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-text-fill: #F2F2F2; -fx-font-size: 25px; -fx-font-weight: bold; -fx-background-color: #454545; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" text="Cardápio" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="identificacaoMesa" style="-fx-text-fill: #BDBDBD; -fx-font-size: 14px; -fx-font-weight: bold;" text="Mesa --" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 10;" text="Remover item" />
+               </children>
+            </VBox>
          </children>
-      </VBox>
+      </HBox>
    </top>
    <center>
       <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
