@@ -6,7 +6,6 @@ import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.ItemSolicitadoDao;
 import com.ufg.atlas.dao.MesaDao;
 import com.ufg.atlas.database.ConexaoBanco;
-import com.ufg.atlas.modelos.NivelAcesso
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.Garcom;
@@ -16,6 +15,7 @@ import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.services.CardapioService;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.PedidoService;
+import com.ufg.atlas.modelos.NivelAcesso;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;

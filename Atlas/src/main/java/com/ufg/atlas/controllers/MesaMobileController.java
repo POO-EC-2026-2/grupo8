@@ -4,7 +4,6 @@ import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.ItemSolicitadoDao;
 import com.ufg.atlas.dao.MesaDao;
 import com.ufg.atlas.database.ConexaoBanco;
-import com.ufg.atlas.modelos.NivelAcesso
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.Garcom;
@@ -166,7 +165,7 @@ public class MesaMobileController {
             return;
         }
         if (funcionario == null || funcionario.obterNivel() == null
-                || funcionario.obterNivel().ordinal() < NivelAcesso.NIVEL_2.ordinal()) {
+                || funcionario.obterNivel().ordinal() < 2) {
             mostrarErro("O funcionário não possui o nível de acesso necessário (NIVEL_2 ou superior) para abrir a mesa.");
             return;
         }

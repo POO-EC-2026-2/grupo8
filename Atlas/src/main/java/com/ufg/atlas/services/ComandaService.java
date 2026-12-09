@@ -96,7 +96,7 @@ public class ComandaService {
     
     //Verifica se o funcionário pode interferir na comanda 
     //Abre uma comanda
-    public Comanda abrirComanda(Garcom operador, Mesa mesa) throws SQLException {
+    public Comanda abrirComanda(Funcionario operador, Mesa mesa) throws SQLException {
         validarNivelMinimo(operador, 2, "abrir comanda");
         if (mesa == null) {
             throw new IllegalArgumentException("A mesa não pode ser nula.");
