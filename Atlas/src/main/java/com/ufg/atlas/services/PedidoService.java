@@ -38,7 +38,7 @@ public class PedidoService{
         this.itemSolicitadoDao = itemSolicitadoDao;
     }
 
-    public synchronized List<PedidoCozinha> buscarPedidosRecentes() throws SQLException{
+    public List<PedidoCozinha> buscarPedidosRecentes() throws SQLException{
         List<PedidoCozinha> pedidos = new ArrayList<>();
 
         List<Comanda> comandasEnviadas = new ArrayList<>();
@@ -72,7 +72,7 @@ public class PedidoService{
         return pedidos;
     }
 
-    public synchronized void enviarParaCozinha(int idComanda) throws SQLException{
+    public void enviarParaCozinha(int idComanda) throws SQLException{
         Comanda comanda = exigirComanda(idComanda);
 
         comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
@@ -80,7 +80,7 @@ public class PedidoService{
         comandaDao.update(comanda);
     }
 
-    public synchronized StatusPedidoCozinha avancarStatus(int idComanda) throws SQLException{
+    public StatusPedidoCozinha avancarStatus(int idComanda) throws SQLException{
         Comanda comanda = exigirComanda(idComanda);
         StatusPedidoCozinha atual = obterStatusValido(comanda);
 
@@ -99,7 +99,7 @@ public class PedidoService{
         return proximo;
     }
 
-    public synchronized void definirStatus(int idComanda, StatusPedidoCozinha novoStatus)
+    public void definirStatus(int idComanda, StatusPedidoCozinha novoStatus)
             throws SQLException {
         if (novoStatus == null){
             throw new IllegalArgumentException("O status não pode ser nulo.");
@@ -115,7 +115,7 @@ public class PedidoService{
         comandaDao.update(comanda);
     }
 
-    public synchronized int obterUltimoIdVisto(){
+    public int obterUltimoIdVisto(){
         return ultimoIdVisto;
     }
 
