@@ -11,41 +11,43 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.GarcomController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #171717;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.GarcomController">
    <top>
-      <Label text="GERENCIAMENTO DE MESAS" BorderPane.alignment="CENTER" />
+      <Label style="-fx-background-color: #292929; -fx-border-color: #BDBDBD; -fx-background-radius: 10; -fx-border-radius: 10; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="GERENCIAMENTO DE MESAS" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets left="10.0" right="10.0" />
+         </padding></Label>
    </top>
    <center>
       <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <HBox fx:id="hbIndicadores" alignment="CENTER_LEFT" prefHeight="90.0" prefWidth="200.0" spacing="16.0">
+            <HBox fx:id="hbIndicadores" alignment="CENTER_LEFT" prefHeight="90.0" prefWidth="200.0" spacing="16.0" style="-fx-background-color: #292929; -fx-background-radius: 10;">
                <padding>
                   <Insets top="8.0" />
                </padding>
                <children>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label fx:id="totalMesas" text="--" />
-                        <Label text="Total de mesas" />
+                        <Label fx:id="totalMesas" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Total de mesas" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label fx:id="mesasLivres" text="--" />
-                        <Label text="Livres" />
+                        <Label fx:id="mesasLivres" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Livres" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label fx:id="mesasOcupadas" text="--" />
-                        <Label text="Ocupadas" />
+                        <Label fx:id="mesasOcupadas" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Ocupadas" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label fx:id="mesasPreConta" text="--" />
-                        <Label text="Pré-conta" />
+                        <Label fx:id="mesasPreConta" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pré-conta" />
                      </children>
                   </VBox>
                </children>
@@ -55,13 +57,13 @@
                   <Insets top="8.0" />
                </padding>
                <children>
-                  <TextField fx:id="campoNumeroMesa" onAction="#buscarMesa" promptText="Digite o número da mesa" />
+                  <TextField fx:id="campoNumeroMesa" onAction="#buscarMesa" promptText="Digite o número da mesa" style="-fx-background-color: #292929; -fx-font-weight: bold; -fx-text-fill: #F2F2F2; -fx-background-radius: 10;" />
                   <ComboBox fx:id="comboEstados" onAction="#filtrarPorEstado" prefWidth="150.0" promptText="Estados" />
                   <ComboBox fx:id="comboLocalizacao" onAction="#filtrarPorLocalizacao" prefWidth="150.0" promptText="Localização" />
-                  <Button mnemonicParsing="false" onAction="#limparFiltros" text="Limpar" />
+                  <Button mnemonicParsing="false" onAction="#limparFiltros" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-background-radius: 10; -fx-font-size: 13px;" text="Limpar" />
                </children>
             </HBox>
-            <TableView fx:id="tabelaMesas" prefHeight="298.0" prefWidth="600.0">
+            <TableView fx:id="tabelaMesas" editable="true" prefHeight="298.0" prefWidth="600.0" style="-fx-background-color: #454545; -fx-text-fill: #F2F2F2; -fx-background-radius: 10;">
               <columns>
                 <TableColumn fx:id="colunaNumero" prefWidth="75.0" text="Número" />
                 <TableColumn fx:id="colunaLocalizacao" prefWidth="75.0" text="Localização" />
@@ -78,8 +80,8 @@
    <bottom>
       <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="600.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#abrirCelular" text="Celular" />
-            <Button mnemonicParsing="false" onAction="#sair" text="Sair" />
+            <Button mnemonicParsing="false" onAction="#abrirCelular" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-background-radius: 10; -fx-font-size: 13px;" text="Celular" />
+            <Button mnemonicParsing="false" onAction="#sair" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-background-radius: 10; -fx-font-size: 13px;" text="Sair" />
          </children>
          <padding>
             <Insets right="12.0" />
