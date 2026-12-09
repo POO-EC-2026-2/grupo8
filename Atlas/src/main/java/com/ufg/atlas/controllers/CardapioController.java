@@ -187,8 +187,9 @@ public class CardapioController {
                 return;
             }
             if (comanda == null) {
-                if (!(funcionario instanceof Garcom garcom)) {
-                    mostrarErro("Somente um garçom pode abrir a comanda desta mesa.");
+                if (funcionario == null || funcionario.obterNivel() == null
+                        || funcionario.obterNivel().ordinal() < NivelAcesso.NIVEL_2.ordinal()) {
+                    mostrarErro("O funcionário não possui o nível de acesso necessário (NIVEL_2 ou superior) para abrir a comanda desta mesa.");
                     return;
                 }
                 Mesa mesa = buscarMesa();
@@ -196,7 +197,7 @@ public class CardapioController {
                     mostrarErro("Mesa " + numeroMesa + " não encontrada.");
                     return;
                 }
-                comanda = comandaService.abrirComanda(garcom, mesa);
+                comanda = comandaService.abrirComanda(funcionario, mesa);
             }
 
             for (Produto produto : itensEscolhidos) {
