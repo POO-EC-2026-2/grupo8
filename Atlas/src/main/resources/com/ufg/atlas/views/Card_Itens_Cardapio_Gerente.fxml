@@ -4,8 +4,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="86.0" prefWidth="184.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10; -fx-cursor: hand;" onMouseClicked="#clicarCard" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardItemCardapioController">
+<VBox fx:id="cartao" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#clicarCard" prefHeight="86.0" prefWidth="184.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10; -fx-cursor: hand;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardItemCardapioController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
          <children>

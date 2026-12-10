@@ -18,7 +18,7 @@
          <children>
             <VBox alignment="CENTER" prefHeight="58.0" prefWidth="150.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Button fx:id="botaoAdicionarProduto" mnemonicParsing="false" prefHeight="31.0" prefWidth="160.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 10;" text="Adicionar produto" VBox.vgrow="ALWAYS" />
+                  <Button fx:id="botaoAdicionarProduto" mnemonicParsing="false" onAction="#abrirCadastrarProduto" prefHeight="31.0" prefWidth="160.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 10;" text="Adicionar produto" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
             <VBox alignment="CENTER" prefHeight="58.0" prefWidth="260.0" style="-fx-background-color: #292929; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
@@ -33,7 +33,7 @@
             </VBox>
             <VBox alignment="CENTER" prefHeight="58.0" prefWidth="150.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Button fx:id="botaoRemoverProduto" mnemonicParsing="false" prefHeight="31.0" prefWidth="184.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 10;" text="Remover produto" VBox.vgrow="ALWAYS" />
+                  <Button fx:id="botaoRemoverProduto" mnemonicParsing="false" onAction="#removerProduto" prefHeight="31.0" prefWidth="184.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 10;" text="Remover produto" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
          </children>
