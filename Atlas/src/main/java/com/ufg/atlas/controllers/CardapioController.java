@@ -88,7 +88,7 @@ public class CardapioController {
 
 
     @FXML
-    public void initialize() {
+    public void inicializar() {
         colunaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaValor.setCellValueFactory(celula -> new SimpleStringProperty("R$ " + String.format("%.2f", celula.getValue().obterPreco())));
     }
