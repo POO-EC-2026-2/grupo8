@@ -132,7 +132,7 @@ public class MesaService {
         }
 
         List<Mesa> resultado = new ArrayList<>();
-        for (Mesa mesa : mesaDao.listAll()) {
+        for (Mesa mesa : mesaDao.ListarTodos()) {
             if (mesa.obterStatus() == status) {
                 resultado.add(mesa);
             }
