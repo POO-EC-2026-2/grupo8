@@ -35,16 +35,16 @@ public class CardPedidoController {
     private Timeline relogio;
 
 
-    public void setAcaoClique(Consumer<Integer> acaoClique) {
+    public void definirAcaoClique(Consumer<Integer> acaoClique) {
         this.acaoClique = acaoClique;
     }
 
 
     public void exibirPedido(PedidoCozinha pedido) {
         this.pedido = pedido;
-        lblNumeroPedido.setText("Pedido #" + pedido.getId());
-        lblMesa.setText("Mesa " + pedido.getNumeroMesa());
-        lblStatus.setText(String.valueOf(pedido.getStatus()));
+        lblNumeroPedido.setText("Pedido #" + pedido.obterId());
+        lblMesa.setText("Mesa " + pedido.obterNumeroMesa());
+        lblStatus.setText(String.valueOf(pedido.obterStatus()));
         mostrarItens();
         atualizarTempo();
 
@@ -58,14 +58,14 @@ public class CardPedidoController {
 
     private void mostrarItens() {
         listaItens.getChildren().clear();
-        for (ItemSolicitado item : pedido.getItens()) {
-            listaItens.getChildren().add(new Label(item.obterQuantidade() + "x " + item.obterProduto().getNome()));
+        for (ItemSolicitado item : pedido.obterItens()) {
+            listaItens.getChildren().add(new Label(item.obterQuantidade() + "x " + item.obterProduto().obterNome()));
         }
     }
 
 
     private boolean pedidoFinalizado() {
-        StatusPedidoCozinha status = pedido.getStatus();
+        StatusPedidoCozinha status = pedido.obterStatus();
         return status == StatusPedidoCozinha.PRONTO || status == StatusPedidoCozinha.CANCELADO;
     }
 
@@ -89,7 +89,7 @@ public class CardPedidoController {
 
 
     private void atualizarTempo() {
-        long segundos = (System.currentTimeMillis() - pedido.getEnviadaCozinhaEm()) / 1000;
+        long segundos = (System.currentTimeMillis() - pedido.obterEnviadaCozinhaEm()) / 1000;
         if (segundos < 0) {
             segundos = 0;
         }
@@ -100,7 +100,7 @@ public class CardPedidoController {
     @FXML
     private void clicarCard() {
         if (pedido != null && acaoClique != null) {
-            acaoClique.accept(pedido.getId());
+            acaoClique.accept(pedido.obterId());
         }
     }
 }
