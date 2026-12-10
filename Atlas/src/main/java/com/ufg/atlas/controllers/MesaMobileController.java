@@ -44,7 +44,7 @@ public class MesaMobileController {
 
 
     @FXML
-    public void initialize() {
+    public void inicializar() {
         exemploPedido.setVisible(false);
     }
 
@@ -96,7 +96,7 @@ public class MesaMobileController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Card_Mobile_Pedidos.fxml"));
         Parent card = loader.load();
         CardPedidoMobileController cardController = loader.getController();
-        cardController.exibirPedido(new PedidoCozinha(comanda, itemSolicitadoDao.listByComanda(comanda.obterId())));
+        cardController.exibirPedido(new PedidoCozinha(comanda, itemSolicitadoDao.ListarPorComanda(comanda.obterId())));
         cardsPedidos.getChildren().add(card);
     }
 
