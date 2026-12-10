@@ -43,7 +43,7 @@ public class CardCozinhaBarController {
     }
 
 
-    public void setPedidoService(PedidoService pedidoService) {
+    public void definirPedidoService(PedidoService pedidoService) {
         this.pedidoService = pedidoService;
     }
 
