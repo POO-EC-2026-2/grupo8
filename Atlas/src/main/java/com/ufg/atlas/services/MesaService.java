@@ -84,7 +84,7 @@ public class MesaService {
         }
 
         Mesa novaMesa = new Mesa(numero, localizacao);
-        mesaDao.create(novaMesa);
+        mesaDao.criar(novaMesa);
         return novaMesa;
     }
 
@@ -103,7 +103,7 @@ public class MesaService {
             throw new IllegalStateException("Já existe uma mesa cadastrada com o número " + mesa.obterNumero() + ".");
         }
 
-        mesaDao.create(mesa);
+        mesaDao.criar(mesa);
     }
 
     
@@ -119,7 +119,7 @@ public class MesaService {
     //Lista todas as mesas
     public List<Mesa> listarTodas(Funcionario funcionario) throws SQLException {
         validarNivelMinimo(funcionario, 1, "visualizar mesas");
-        return mesaDao.listAll();
+        return mesaDao.ListarTodos();
     }
 
     
@@ -146,7 +146,7 @@ public class MesaService {
             throws SQLException {
         validarNivelMinimo(funcionario, 1, "visualizar mesas");
         List<Mesa> resultado = new ArrayList<>();
-        for (Mesa mesa : mesaDao.listAll()) {
+        for (Mesa mesa : mesaDao.ListarTodos()) {
             boolean estadoConfere = status == null || mesa.obterStatus() == status;
             boolean localizacaoConfere = localizacao == null || mesa.obterLocalizacao() == localizacao;
             if (estadoConfere && localizacaoConfere) {
@@ -187,7 +187,7 @@ public class MesaService {
         }
 
         mesa.definirStatus(StatusMesa.OCUPADA);
-        mesaDao.update(mesa);
+        mesaDao.atualizar(mesa);
     }
 
     
@@ -198,7 +198,7 @@ public class MesaService {
         validarNivelMinimo(operador, 3, "liberar mesas");
         Mesa mesa = exigirMesaExistente(numero);
         mesa.definirStatus(StatusMesa.LIVRE);
-        mesaDao.update(mesa);
+        mesaDao.atualizar(mesa);
     }
 
     
@@ -212,7 +212,7 @@ public class MesaService {
         }
 
         mesa.definirStatus(StatusMesa.INDISPONIVEL);
-        mesaDao.update(mesa);
+        mesaDao.atualizar(mesa);
     }
 
 
@@ -224,13 +224,13 @@ public class MesaService {
         if (mesa.obterStatus() == StatusMesa.OCUPADA) {
             throw new IllegalStateException("Não é permitido excluir uma mesa ocupada.");
         }
-        mesaDao.delete(numero);
+        mesaDao.deletar(numero);
     }
 
     
     //Busca uma mesa pelo seu iD
     private Mesa buscarPorNumeroInterno(int numero) throws SQLException {
-        for (Mesa mesa : mesaDao.listAll()) {
+        for (Mesa mesa : mesaDao.ListarTodos()) {
             if (mesa.obterNumero() == numero) {
                 return mesa;
             }
