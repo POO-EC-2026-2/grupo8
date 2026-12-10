@@ -59,7 +59,7 @@ public class CardapioGarcomController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         colunaComidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaComidaPreco.setCellValueFactory(celula -> new SimpleStringProperty(formatarPreco(celula.getValue())));
         colunaBebidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));

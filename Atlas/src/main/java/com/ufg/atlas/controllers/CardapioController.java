@@ -24,15 +24,23 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.TilePane;
 import javafx.scene.control.Button;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class CardapioController {
 
@@ -80,9 +88,73 @@ public class CardapioController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         colunaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaValor.setCellValueFactory(celula -> new SimpleStringProperty("R$ " + String.format("%.2f", celula.getValue().obterPreco())));
+    }
+
+    @FXML
+    private void abrirCadastrarProduto() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/com/ufg/atlas/views/Interface_Cadastro_Produtos.fxml"));
+            Parent tela = loader.load();
+            CadastroProdutoController cadastroController = loader.getController();
+            cadastroController.definirFuncionario(funcionario);
+
+            Stage janela = new Stage();
+            janela.setTitle("Atlas — Cadastrar produto");
+            janela.initOwner(botaoAdicionarProduto.getScene().getWindow());
+            janela.initModality(Modality.WINDOW_MODAL);
+            janela.setScene(new Scene(tela));
+            janela.showAndWait();
+            definirFuncionario(funcionario);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+    @FXML
+    private void removerProduto() {
+        try {
+            List<Produto> produtos = cardapioService.listarTodosProdutos(funcionario);
+            if (produtos.isEmpty()) {
+                mostrarAviso("Não há produtos cadastrados para remover.");
+                return;
+            }
+
+            Map<String, Produto> produtosPorOpcao = new LinkedHashMap<>();
+            for (int indice = 0; indice < produtos.size(); indice++) {
+                Produto produto = produtos.get(indice);
+                String opcao = (indice + 1) + " — " + produto.obterNome() + " — R$ "
+                        + String.format("%.2f", produto.obterPreco());
+                produtosPorOpcao.put(opcao, produto);
+            }
+            List<String> opcoes = new ArrayList<>(produtosPorOpcao.keySet());
+            ChoiceDialog<String> dialogo = new ChoiceDialog<>(opcoes.get(0), opcoes);
+            dialogo.setTitle("Remover produto");
+            dialogo.setHeaderText("Selecione o produto que deseja remover");
+            dialogo.setContentText("Produto:");
+            Optional<String> opcaoSelecionada = dialogo.showAndWait();
+            if (opcaoSelecionada.isEmpty()) {
+                return;
+            }
+            Produto produtoSelecionado = produtosPorOpcao.get(opcaoSelecionada.get());
+            if (produtoSelecionado == null) {
+                return;
+            }
+            Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION,
+                    "Remover " + produtoSelecionado.obterNome() + " do cardápio?",
+                    ButtonType.CANCEL, ButtonType.OK);
+            confirmacao.setTitle("Confirmar remoção");
+            confirmacao.setHeaderText(null);
+            if (confirmacao.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+                cardapioService.removerProduto(funcionario, produtoSelecionado.obterId());
+                definirFuncionario(funcionario);
+            }
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
     }
 
     public void ConfigurarModo(boolean gerenciamento){

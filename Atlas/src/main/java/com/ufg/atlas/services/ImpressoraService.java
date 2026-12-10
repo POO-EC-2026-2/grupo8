@@ -2,7 +2,6 @@ package com.ufg.atlas.services;
 
 import com.github.anastaciocintra.escpos.EscPos;
 import com.github.anastaciocintra.escpos.EscPosConst;
-import com.github.anastaciocintra.escpos.Style;
 import com.github.anastaciocintra.escpos.image.BitonalThreshold;
 import com.github.anastaciocintra.escpos.image.EscPosImage;
 import com.github.anastaciocintra.escpos.image.CoffeeImageImpl;
@@ -56,7 +55,7 @@ public class ImpressoraService {
             throw new IllegalArgumentException("O pedido precisa ter pelo menos um item.");
         }
         try (FileOutputStream fluxo = new FileOutputStream(IMPRESSORA_COZINHA);
-             EscPos impressora = configurar(new EscPos(fluxo))) {
+             EscPos impressora = new EscPos(fluxo)) {
             imprimirCabecalho(impressora);
             imprimirIdentificacao(impressora, comanda, System.currentTimeMillis());
             linha(impressora, "PEDIDO PARA COZINHA");
@@ -72,7 +71,7 @@ public class ImpressoraService {
         validarComanda(comanda);
         List<ItemSolicitado> itens = itemSolicitadoDao.ListarPorComanda(comanda.obterId());
         try (FileOutputStream fluxo = new FileOutputStream(IMPRESSORA_CONTAS);
-             EscPos impressora = configurar(new EscPos(fluxo))) {
+             EscPos impressora = new EscPos(fluxo)) {
             imprimirCabecalho(impressora);
             imprimirIdentificacao(impressora, comanda, System.currentTimeMillis());
             linha(impressora, "CONTA");
@@ -94,10 +93,6 @@ public class ImpressoraService {
             imprimirValor(impressora, "Total + gorjeta", total + gorjeta);
             imprimirRodape(impressora);
         }
-    }
-
-    private EscPos configurar(EscPos impressora) throws IOException {
-        return impressora.setCharacterCodeTable(EscPos.CharacterCodeTable.CP850_Multilingual);
     }
 
     private void imprimirCabecalho(EscPos impressora) throws IOException {
@@ -183,8 +178,39 @@ public class ImpressoraService {
     }
 
     private void centralizado(EscPos impressora, String texto) throws IOException {
-        impressora.writeLF(new Style().setBold(true)
-                .setJustification(EscPosConst.Justification.Center), texto);
+        imprimirTextoRaster(impressora, texto, true, true);
+    }
+
+    /** Imprime texto como bitmap para não depender da tabela de caracteres da impressora. */
+    private void imprimirTextoRaster(EscPos impressora, String texto, boolean centralizar, boolean negrito)
+            throws IOException {
+        Font fonte = new Font(Font.MONOSPACED, negrito ? Font.BOLD : Font.PLAIN, 18);
+        BufferedImage medicao = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D graficoMedicao = medicao.createGraphics();
+        graficoMedicao.setFont(fonte);
+        int larguraTexto = graficoMedicao.getFontMetrics().stringWidth(texto);
+        int alturaTexto = graficoMedicao.getFontMetrics().getHeight();
+        graficoMedicao.dispose();
+
+        double escalaHorizontal = larguraTexto > LARGURA_MAXIMA_IMAGEM - 8
+                ? (LARGURA_MAXIMA_IMAGEM - 8.0) / larguraTexto : 1.0;
+        int largura = Math.min(LARGURA_MAXIMA_IMAGEM,
+                (int) Math.ceil(larguraTexto * escalaHorizontal) + 8);
+        int altura = alturaTexto + 4;
+        BufferedImage imagem = new BufferedImage(Math.max(1, largura), altura, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D grafico = imagem.createGraphics();
+        grafico.setFont(fonte);
+        grafico.setColor(Color.BLACK);
+        grafico.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
+                RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        grafico.scale(escalaHorizontal, 1.0);
+        grafico.drawString(texto, 4, grafico.getFontMetrics().getAscent() + 2);
+        grafico.dispose();
+
+        EscPosConst.Justification alinhamento = centralizar
+                ? EscPosConst.Justification.Center : EscPosConst.Justification.Left_Default;
+        RasterBitImageWrapper wrapper = new RasterBitImageWrapper().setJustification(alinhamento);
+        impressora.write(wrapper, new EscPosImage(new CoffeeImageImpl(imagem), new BitonalThreshold()));
     }
 
     /** Envolve palavras em até 32 colunas sem separar palavras entre linhas. */
@@ -196,7 +222,7 @@ public class ImpressoraService {
                 continue;
             }
             if (linha.length() > 0 && linha.length() + 1 + palavra.length() > LARGURA_PAPEL) {
-                impressora.writeLF(linha.toString());
+                imprimirTextoRaster(impressora, linha.toString(), false, false);
                 linha.setLength(0);
             }
             if (linha.length() > 0) {
@@ -205,7 +231,7 @@ public class ImpressoraService {
             linha.append(palavra);
         }
         if (linha.length() > 0) {
-            impressora.writeLF(linha.toString());
+            imprimirTextoRaster(impressora, linha.toString(), false, false);
         }
     }
 

@@ -41,6 +41,14 @@ public class Main extends Application {
         criarMesasIniciais();
         criarProdutosIniciais();
 
+        for (int i = 0; i < 3; i++) {
+            Stage janela = i == 0 ? stage : new Stage();
+            abrirJanelaLogin(janela, autenticacaoService);
+        }
+    }
+
+    private void abrirJanelaLogin(Stage stage, AutenticacaoService autenticacaoService)
+            throws Exception {
         FXMLLoader loader = new FXMLLoader(
                 Main.class.getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
         Scene scene = new Scene(loader.load());
