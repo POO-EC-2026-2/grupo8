@@ -37,9 +37,9 @@ public class CardCozinhaBarController {
 
 
     @FXML
-    public void initialize() {
-        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().getNome()));
-        colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterQuantidade())));
+    public void inicializar() {
+        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.obterValue().obterProduto().obterNome()));
+        colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.obterValor().obterQuantidade())));
     }
 
 
@@ -50,14 +50,14 @@ public class CardCozinhaBarController {
 
     public void exibirPedido(PedidoCozinha pedido) {
         this.pedido = pedido;
-        lblMesa.setText(String.valueOf(pedido.getNumeroMesa()));
+        lblMesa.setText(String.valueOf(pedido.obterNumeroMesa()));
         int quantidade = 0;
-        for (ItemSolicitado item : pedido.getItens()) {
+        for (ItemSolicitado item : pedido.obterItens()) {
             quantidade += item.obterQuantidade();
         }
         lblQuantidadeItens.setText(String.valueOf(quantidade));
-        lblStatus.setText(String.valueOf(pedido.getStatus()));
-        tabelaItens.getItems().setAll(pedido.getItens());
+        lblStatus.setText(String.valueOf(pedido.obterStatus()));
+        tabelaItens.getItems().setAll(pedido.obterItens());
     }
 
 
@@ -78,14 +78,14 @@ public class CardCozinhaBarController {
             return;
         }
         try {
-            pedidoService.definirStatus(pedido.getId(), novoStatus);
+            pedidoService.definirStatus(pedido.obterId(), novoStatus);
             pedido.definirStatus(novoStatus);
             lblStatus.setText(String.valueOf(novoStatus));
         } catch (Exception erro) {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
             alerta.setTitle("Erro");
             alerta.setHeaderText(null);
-            alerta.setContentText("Não foi possível mudar o status do pedido da mesa " + pedido.getNumeroMesa() + ".");
+            alerta.setContentText("Não foi possível mudar o status do pedido da mesa " + pedido.obterNumeroMesa() + ".");
             alerta.showAndWait();
         }
     }
