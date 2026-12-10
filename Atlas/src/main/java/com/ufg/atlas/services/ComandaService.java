@@ -114,9 +114,9 @@ public class ComandaService {
         Comanda novaComanda = new Comanda(mesa, operador);
         mesa.definirStatus(StatusMesa.OCUPADA);
 
-        comandaDao.create(novaComanda);
+        comandaDao.criar(novaComanda);
         if (mesaDao != null) {
-            mesaDao.update(mesa);
+            mesaDao.atualizar(mesa);
         }
 
         return novaComanda;
@@ -139,9 +139,9 @@ public class ComandaService {
         comanda.adicionarItem(item);
 
         if (itemSolicitadoDao != null) {
-            itemSolicitadoDao.create(item);
+            itemSolicitadoDao.criar(item);
         }
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
 
         return item;
     }
@@ -161,7 +161,7 @@ public class ComandaService {
         validarComandaAberta(comanda);
 
         comanda.definirStatus(StatusComanda.PAGAMENTO_PENDENTE);
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
 
@@ -180,10 +180,10 @@ public class ComandaService {
         Mesa mesa = comanda.obterMesa();
         if (mesa != null && mesaDao != null) {
             mesa.definirStatus(StatusMesa.LIVRE);
-            mesaDao.update(mesa);
+            mesaDao.atualizar(mesa);
         }
     
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
 
@@ -196,7 +196,7 @@ public class ComandaService {
             throw new IllegalStateException("A comanda #" + comanda.obterId() + " já foi encerrada.");
         }
         comanda.definirDesconto(porcentagem);
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
 
@@ -216,7 +216,7 @@ public class ComandaService {
         if (estaEmAberto(comanda)) {
             throw new IllegalStateException("Não é permitido excluir uma comanda que ainda está aberta.");
         }
-        comandaDao.delete(idComanda);
+        comandaDao.deletar(idComanda);
     }
 
     
@@ -247,7 +247,7 @@ public class ComandaService {
             return comanda.calcularTotal();
         }
         double total = 0.0;
-        for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
+        for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
             total += item.calcularTotal();
         }
         return total;
@@ -256,7 +256,7 @@ public class ComandaService {
     
     //Busca comanda pelo iD da comanda
     private Comanda buscarPorIdInterno(int idComanda) throws SQLException {
-        for (Comanda comanda : comandaDao.listAll()) {
+        for (Comanda comanda : comandaDao.ListarTodos()) {
             if (comanda.obterId() == idComanda) {
                 return comanda;
             }
@@ -274,7 +274,7 @@ public class ComandaService {
     
     //Busca comanda aberta da mesa associada
     public Comanda buscarComandaAbertaPorMesa(int numeroMesa) throws SQLException {
-        for (Comanda comanda : comandaDao.listAll()) {
+        for (Comanda comanda : comandaDao.ListarTodos()) {
             Mesa mesa = comanda.obterMesa();
             if (mesa != null
                     && mesa.obterNumero() == numeroMesa
@@ -297,7 +297,7 @@ public class ComandaService {
     //Lista todas as comandas 
     public List<Comanda> listarTodas(Funcionario operador) throws SQLException {
         validarNivelMinimo(operador, 1, "listar todas as mesas");
-        return comandaDao.listAll();
+        return comandaDao.ListarTodos();
     }
 
     //Verifica se o funcionário pode visualizar a comanda 
@@ -305,7 +305,7 @@ public class ComandaService {
     public List<Comanda> listarAbertas(Funcionario operador) throws SQLException {
         validarNivelMinimo(operador, 1, "listar todas as mesas abertas");
         List<Comanda> abertas = new ArrayList<>();
-        for (Comanda comanda : comandaDao.listAll()) {
+        for (Comanda comanda : comandaDao.ListarTodos()) {
             if (estaEmAberto(comanda)) {
                 abertas.add(comanda);
             }
