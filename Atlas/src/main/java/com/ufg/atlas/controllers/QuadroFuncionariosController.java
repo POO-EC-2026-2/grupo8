@@ -56,7 +56,7 @@ public class QuadroFuncionariosController {
 
 
     @FXML
-    public void initialize() {
+    public void inicializar() {
         comboCargo.getItems().addAll("Cozinha", "Garçom", "Gerente");
         comboSituacao.getItems().addAll("Logado", "Ausente");
         colunaNome.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
