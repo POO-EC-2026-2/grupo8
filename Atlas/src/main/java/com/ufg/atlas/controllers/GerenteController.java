@@ -63,7 +63,7 @@ public class GerenteController {
 
 
     @FXML
-    public void initialize() {
+    public void inicializar() {
         comboEstados.getItems().addAll(StatusMesa.values());
         comboLocalizacao.getItems().addAll(LocalizacaoMesa.values());
     }
@@ -147,7 +147,7 @@ public class GerenteController {
             total = comandaService.calcularTotal(funcionario, comanda);
         }
         iconeController.exibirMesa(mesa, comanda, total);
-        iconeController.setAcaoClique(numero -> abrirMesa(numero));
+        iconeController.definirAcaoClique(numero -> abrirMesa(numero));
         return icone;
     }
 
