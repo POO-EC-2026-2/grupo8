@@ -58,10 +58,10 @@ public class CardapioGarcomController {
 
 
     @FXML
-    public void initialize() {
-        colunaComidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
+    public void inicializar() {
+        colunaComidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaComidaPreco.setCellValueFactory(celula -> new SimpleStringProperty(formatarPreco(celula.getValue())));
-        colunaBebidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
+        colunaBebidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaBebidaPreco.setCellValueFactory(celula -> new SimpleStringProperty(formatarPreco(celula.getValue())));
 
         tabelaComidas.setOnMouseClicked(evento -> {
@@ -113,7 +113,7 @@ public class CardapioGarcomController {
         }
         double total = 0;
         for (Produto produto : itensEscolhidos) {
-            total += produto.getPreco();
+            total += produto.obterPreco();
         }
         resumoEscolhidos.setText(itensEscolhidos.size() + " item(ns) escolhido(s) — R$ " + String.format("%.2f", total));
     }
@@ -179,7 +179,7 @@ public class CardapioGarcomController {
 
 
     private String formatarPreco(Produto produto) {
-        return "R$ " + String.format("%.2f", produto.getPreco());
+        return "R$ " + String.format("%.2f", produto.obterPreco());
     }
 
 
