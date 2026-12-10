@@ -72,7 +72,7 @@ public class ItemSolicitado {
         } else {
             throw new IllegalArgumentException("O produto solicitado deve ser uma comida ou uma bebida.");
         }
-        this.idProduto = produto.getId();
+        this.idProduto = produto.obterId();
     }
 
     public Comanda obterComanda() {
@@ -99,6 +99,6 @@ public class ItemSolicitado {
         if (produto == null) {
             return 0.0;
         }
-        return produto.getPreco() * quantidade;
+        return produto.obterPreco() * quantidade;
     }
 }
