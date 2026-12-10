@@ -28,15 +28,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.TilePane;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.Scene;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class CardapioController {
 
@@ -81,14 +76,12 @@ public class CardapioController {
     private List<Produto> itensEscolhidos = new ArrayList<>();
     private int numeroMesa;
     private boolean modoGerenciamento;
-    private Produto produtoSelecionado;
-    private CardItemCardapioController cardSelecionado;
 
 
     @FXML
-    public void initialize() {
-        colunaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
-        colunaValor.setCellValueFactory(celula -> new SimpleStringProperty("R$ " + String.format("%.2f", celula.getValue().getPreco())));
+    public void inicializar() {
+        colunaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
+        colunaValor.setCellValueFactory(celula -> new SimpleStringProperty("R$ " + String.format("%.2f", celula.getValue().obterPreco())));
     }
 
     public void ConfigurarModo(boolean gerenciamento){
@@ -152,7 +145,7 @@ public class CardapioController {
 
 
     private Mesa buscarMesa() throws Exception {
-        for (Mesa mesaCadastrada : new MesaDao(ConexaoBanco.getConexao()).listAll()) {
+        for (Mesa mesaCadastrada : new MesaDao(ConexaoBanco.getConexao()).ListarTodos()) {
             if (mesaCadastrada.obterNumero() == numeroMesa) {
                 return mesaCadastrada;
             }
@@ -184,52 +177,6 @@ public class CardapioController {
         }
     }
 
-    private void atualizarCardapio(){
-        try{
-            List<Produto> comidas = cardapioService.listarTodasComidas(funcionario);
-            List<Produto> bebidas = cardapioService.listarTodasBebidas(funcionario);
-            listaComidas.getChildren().clear();
-            listaBebidas.getChildren().clear();
-
-            for (Produto produto : comidas) {
-            listaComidas.getChildren().add(criarCardProduto(produto));
-            }
-
-            for (Produto produto : bebidas) {
-            listaBebidas.getChildren().add(criarCardProduto(produto));
-            }
-        }
-        catch(Exception erro){
-            mostrarErro(erro.getMessage());
-        }
-    }
-
-    @FXML
-    private void removerProduto(){
-        if (produtoSelecionado == null){
-            mostrarErro("Selecione um produto para remover");
-            return;
-        }
-        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacao.setTitle("Remover produto");
-        confirmacao.setHeaderText("Deseja remover este produto?");
-        confirmacao.setContentText(produtoSelecionado.getNome());
-        Optional<ButtonType> resultado = confirmacao.showAndWait();
-
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK){
-            try{
-                cardapioService.removerProduto(funcionario, produtoSelecionado.getId());
-                produtoSelecionado = null;
-                cardSelecionado = null;
-                atualizarCardapio();
-            }
-            catch(Exception erro){
-                mostrarErro(erro.getMessage());
-            }
-        }
-
-    }
-
 
 
     private Node criarCardProduto(Produto produto) throws IOException {
@@ -237,15 +184,9 @@ public class CardapioController {
         Node card = loader.load();
         CardItemCardapioController cardController = loader.getController();
         cardController.exibirProduto(produto);
-        cardController.setAcaoClique(produtoClicado -> {
-            if (cardSelecionado != null){
-                cardSelecionado.setSelecionado(false);
-            }
-            produtoSelecionado = produtoClicado;
-            cardSelecionado = cardController;
-            cardSelecionado.setSelecionado(true);
-            adicionarProduto(produtoClicado);
-        });
+        if (modoGerenciamento == false){
+        cardController.definirAcaoClique(produtoClicado -> adicionarProduto(produtoClicado));
+        }
         return card;
     }
 
@@ -258,29 +199,10 @@ public class CardapioController {
         double soma = 0;
         tabelaEscolhidos.getItems().clear();
         for (Produto produto : itensEscolhidos) {
-            soma += produto.getPreco();
+            soma += produto.obterPreco();
             tabelaEscolhidos.getItems().add(produto);
         }
         valorParcial.setText(itensEscolhidos.size() + " itens — R$ " + String.format("%.2f", soma));
-    }
-
-    @FXML
-    private void abrirCadastrarProduto(){
-        try {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cadastro_Produtos.fxml"));
-        Parent tela = loader.load();
-        CadastroProdutoController controller = loader.getController();
-        controller.definirFuncionario(funcionario);
-        Stage janela = new Stage();
-        janela.setTitle("Cadastrar produto");
-        janela.initModality(Modality.APPLICATION_MODAL);
-        janela.setScene(new Scene(tela));
-        janela.showAndWait();
-        atualizarCardapio();
-        }
-        catch(Exception erro){
-            mostrarErro(erro.getMessage());
-        }
     }
 
     @FXML
