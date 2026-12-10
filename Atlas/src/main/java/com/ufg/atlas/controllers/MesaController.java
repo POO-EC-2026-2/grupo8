@@ -85,7 +85,7 @@ public class MesaController {
 
 
     @FXML
-    public void initialize() {
+    public void inicializar() {
         configurarColunas(colunaCozinhaProduto, colunaCozinhaQuantidade, colunaCozinhaSubtotal);
         configurarColunas(colunaBarProduto, colunaBarQuantidade, colunaBarSubtotal);
     }
@@ -94,7 +94,7 @@ public class MesaController {
     private void configurarColunas(TableColumn<ItemSolicitado, String> colunaProduto,
                                    TableColumn<ItemSolicitado, String> colunaQuantidade,
                                    TableColumn<ItemSolicitado, String> colunaSubtotal) {
-        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().getNome()));
+        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().obterNome()));
         colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterQuantidade())));
         colunaSubtotal.setCellValueFactory(celula -> new SimpleStringProperty(formatarValor(celula.getValue().calcularTotal())));
     }
@@ -156,7 +156,7 @@ public class MesaController {
             valorTotal.setText(formatarValor(0));
             return;
         }
-        for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
+        for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
             if (item.obterProduto() instanceof Alimento) {
                 tabelaCozinha.getItems().add(item);
             } else {
