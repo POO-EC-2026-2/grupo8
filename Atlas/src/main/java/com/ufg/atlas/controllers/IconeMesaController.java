@@ -29,7 +29,7 @@ public class IconeMesaController {
     private Consumer<Integer> acaoClique;
 
 
-    public void setAcaoClique(Consumer<Integer> acaoClique) {
+    public void definirAcaoClique(Consumer<Integer> acaoClique) {
         this.acaoClique = acaoClique;
     }
 
