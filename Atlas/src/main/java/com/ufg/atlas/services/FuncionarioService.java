@@ -33,13 +33,13 @@ public class FuncionarioService {
 
     public List<Funcionario> listarTodos(Funcionario operador) throws SQLException {
         validarGerente(operador);
-        return funcionarioDao.listAll();
+        return funcionarioDao.ListarTodos();
     }
 
 
     public List<Funcionario> buscar(Funcionario operador, String termo) throws SQLException {
         validarGerente(operador);
-        List<Funcionario> todos = funcionarioDao.listAll();
+        List<Funcionario> todos = funcionarioDao.ListarTodos();
         if (termo == null || termo.trim().isEmpty()) {
             return todos;
         }
@@ -59,7 +59,7 @@ public class FuncionarioService {
     public int contarLogados(Funcionario operador) throws SQLException {
         validarGerente(operador);
         int quantidade = 0;
-        for (Funcionario funcionario : funcionarioDao.listAll()) {
+        for (Funcionario funcionario : funcionarioDao.ListarTodos()) {
             if (funcionario.estaLogado()) {
                 quantidade++;
             }
@@ -71,7 +71,7 @@ public class FuncionarioService {
     public int contarAusentes(Funcionario operador) throws SQLException {
         validarGerente(operador);
         int quantidade = 0;
-        for (Funcionario funcionario : funcionarioDao.listAll()) {
+        for (Funcionario funcionario : funcionarioDao.ListarTodos()) {
             if (!funcionario.estaLogado()) {
                 quantidade++;
             }
