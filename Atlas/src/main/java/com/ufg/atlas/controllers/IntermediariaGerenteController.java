@@ -81,7 +81,7 @@ public class IntermediariaGerenteController {
             LoginGarcomController loginController = loader.getController();
             AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
             autenticacaoService.sair(funcionario);
-            loginController.setAutenticacaoService(autenticacaoService);
+            loginController.definirAutenticacaoService(autenticacaoService);
             ((Stage) nomeGerente.getScene().getWindow()).setTitle("Atlas — Login");
             nomeGerente.getScene().setRoot(tela);
         } catch (Exception erro) {
