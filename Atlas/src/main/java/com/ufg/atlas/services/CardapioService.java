@@ -64,7 +64,7 @@ public class CardapioService {
     //Costrói instâncias de cardápio com os registros do banco
     private Cardapio carregarCardapioComida() throws SQLException {
         Cardapio cardapioComida = new Cardapio();
-        for (Alimento alimento : alimentoDao.listAll()) {
+        for (Alimento alimento : alimentoDao.ListarTodos()) {
             cardapioComida.adicionarProduto(alimento);
         }
         return cardapioComida;
@@ -72,7 +72,7 @@ public class CardapioService {
     
     private Cardapio carregarCardapioBebida() throws SQLException {
         Cardapio cardapioBebida = new Cardapio();
-        for (Bebida bebida : bebidaDao.listAll()) {
+        for (Bebida bebida : bebidaDao.ListarTodos()) {
             cardapioBebida.adicionarProduto(bebida);
         }
         return cardapioBebida;
@@ -80,10 +80,10 @@ public class CardapioService {
     
     private Cardapio carregarCardapioInterno() throws SQLException {
         Cardapio cardapio = new Cardapio();
-        for (Alimento alimento : alimentoDao.listAll()) {
+        for (Alimento alimento : alimentoDao.ListarTodos()) {
             cardapio.adicionarProduto(alimento);
         }
-        for (Bebida bebida : bebidaDao.listAll()) {
+        for (Bebida bebida : bebidaDao.ListarTodos()) {
             cardapio.adicionarProduto(bebida);
         }
         return cardapio;
@@ -169,9 +169,9 @@ public class CardapioService {
         }
 
         if (produto instanceof Alimento) {
-            alimentoDao.create((Alimento) produto);
+            alimentoDao.criar((Alimento) produto);
         } else if (produto instanceof Bebida) {
-            bebidaDao.create((Bebida) produto);
+            bebidaDao.criar((Bebida) produto);
         } else {
             throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.obterClass().obterSimpleName());
         }
@@ -188,9 +188,9 @@ public class CardapioService {
         }
 
         if (produto instanceof Alimento) {
-            alimentoDao.delete(id);
+            alimentoDao.deletar(id);
         } else if (produto instanceof Bebida) {
-            bebidaDao.delete(id);
+            bebidaDao.deletar(id);
         }
     }
     
