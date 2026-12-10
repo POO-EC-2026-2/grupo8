@@ -75,7 +75,7 @@ public class GarcomController {
 
 
     @FXML
-    public void initialize() {
+    public void inicializar() {
         colunaNumero.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterNumero())));
         colunaLocalizacao.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterLocalizacao())));
         colunaEstado.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterStatus())));
@@ -253,7 +253,7 @@ public class GarcomController {
             LoginGarcomController loginController = loader.getController();
             AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
             autenticacaoService.sair(funcionario);
-            loginController.setAutenticacaoService(autenticacaoService);
+            loginController.definirAutenticacaoService(autenticacaoService);
             ((Stage) tabelaMesas.getScene().getWindow()).setTitle("Atlas — Login");
             tabelaMesas.getScene().setRoot(tela);
         } catch (Exception erro) {
