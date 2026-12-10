@@ -145,7 +145,7 @@ public class CozinhaController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/" + escolherCard(pedido)));
                     noCard = loader.load();
                     cardController = loader.getController();
-                    cardController.setPedidoService(pedidoService);
+                    cardController.definirPedidoService(pedidoService);
                     idsCards.add(id);
                     nosCards.add(noCard);
                     controllersCards.add(cardController);
