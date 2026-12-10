@@ -38,7 +38,7 @@ public class AutenticacaoService {
             return null;
         }
         funcionario.definirLogado(true);
-        funcionarioDao.update(funcionario);
+        funcionarioDao.atualizar(funcionario);
         return funcionario;
     }
 
@@ -49,7 +49,7 @@ public class AutenticacaoService {
         for (Funcionario cadastrado : funcionarioDao.listAll()) {
             if (cadastrado.obterId() == funcionario.obterId()) {
                 cadastrado.definirLogado(false);
-                funcionarioDao.update(cadastrado);
+                funcionarioDao.atualizar(cadastrado);
             }
         }
     }
@@ -62,11 +62,11 @@ public class AutenticacaoService {
         }
 
         String emailNormalizado = normalizarEmail(email);
-        if (funcionarioDao.findByEmail(emailNormalizado) != null) {
+        if (funcionarioDao.achaPorEmail(emailNormalizado) != null) {
             throw new IllegalArgumentException("Já existe um funcionário com esse e-mail.");
         }
 
-        funcionarioDao.create(new Funcionario(nome.trim(), emailNormalizado, gerarHash(senha), nivel));
+        funcionarioDao.criar(new Funcionario(nome.trim(), emailNormalizado, gerarHash(senha), nivel));
     }
 
     private static String normalizarEmail(String email) {
