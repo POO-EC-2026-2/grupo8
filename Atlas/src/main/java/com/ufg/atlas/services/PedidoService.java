@@ -42,7 +42,7 @@ public class PedidoService{
         List<PedidoCozinha> pedidos = new ArrayList<>();
 
         List<Comanda> comandasEnviadas = new ArrayList<>();
-        for (Comanda comanda : comandaDao.listAll()) {
+        for (Comanda comanda : comandaDao.ListarTodos()) {
             if (comanda.obterEnviadaCozinhaEm() <= 0) {
                 continue;
             }
@@ -58,7 +58,7 @@ public class PedidoService{
                 break;
             }
             List<ItemSolicitado> alimentos = new ArrayList<>();
-            for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
+            for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
                 if (item.obterProduto() instanceof Alimento || item.obterProduto() instanceof Bebida) {
                     alimentos.add(item);
                 }
@@ -77,7 +77,7 @@ public class PedidoService{
 
         comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
         comanda.definirStatusCozinha(StatusPedidoCozinha.PEDIDO);
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
     public StatusPedidoCozinha avancarStatus(int idComanda) throws SQLException{
@@ -95,7 +95,7 @@ public class PedidoService{
         }
 
         comanda.definirStatusCozinha(proximo);
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
         return proximo;
     }
 
@@ -112,7 +112,7 @@ public class PedidoService{
             comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
         }
 
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
     public int obterUltimoIdVisto(){
@@ -125,7 +125,7 @@ public class PedidoService{
     }
 
     private Comanda exigirComanda(int idComanda) throws SQLException{
-        for (Comanda comanda : comandaDao.listAll()){
+        for (Comanda comanda : comandaDao.ListarTodos()){
             if (comanda.obterId() == idComanda){
                 return comanda;
             }
