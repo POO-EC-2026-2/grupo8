@@ -57,6 +57,21 @@ public class IntermediariaGerenteController {
         }
     }
 
+    @FXML
+    private void abrirCardapio(){
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio_Gerente.fxml"));
+            Parent tela = loader.load();
+            CardapioController cardapioController = loader.getController();
+            cardapioController.definirFuncionario(funcionario);
+            cardapioController.ConfigurarModo(true);
+            nomeGerente.getScene().setRoot(tela);
+        }
+        catch(Exception erro){
+            mostrarErro(erro.getMessage());
+        }
+    }
+
 
     @FXML
     private void sair() {

@@ -289,6 +289,7 @@ public class MesaController {
             CardapioController cardapioController = loader.getController();
             cardapioController.definirFuncionario(funcionario);
             cardapioController.definirMesa(numeroMesa);
+            cardapioController.ConfigurarModo(false);
             nMesa.getScene().setRoot(tela);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());

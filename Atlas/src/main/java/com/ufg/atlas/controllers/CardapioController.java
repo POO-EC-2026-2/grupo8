@@ -27,6 +27,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.TilePane;
+import javafx.scene.control.Button;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -55,18 +56,47 @@ public class CardapioController {
     @FXML
     private TableColumn<Produto, String> colunaValor;
 
+    @FXML
+    private Button botaoAdicionarProduto;
+
+    @FXML 
+    private Button botaoRemoverProduto;
+
+    @FXML 
+    private Button botaoRemoverItem;
+
+    @FXML
+    private Button botaoConfirmarPedido;
+
+
     private Funcionario funcionario;
     private CardapioService cardapioService;
     private ComandaService comandaService;
     private PedidoService pedidoService;
     private List<Produto> itensEscolhidos = new ArrayList<>();
     private int numeroMesa;
+    private boolean modoGerenciamento;
 
 
     @FXML
     public void initialize() {
         colunaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
         colunaValor.setCellValueFactory(celula -> new SimpleStringProperty("R$ " + String.format("%.2f", celula.getValue().getPreco())));
+    }
+
+    public void ConfigurarModo(boolean gerenciamento){
+        this.modoGerenciamento = gerenciamento;
+        identificacaoMesa.setText("Gerenciamento do catálogo");
+
+        botaoAdicionarProduto.setDisable(gerenciamento == false);
+        botaoRemoverProduto.setDisable(gerenciamento == false);
+        botaoRemoverItem.setDisable(gerenciamento == true);
+        botaoConfirmarPedido.setDisable(gerenciamento == true);
+        tabelaEscolhidos.setDisable(gerenciamento == true);
+
+        if (gerenciamento == true){
+            identificacaoMesa.setText("Gerenciamento do catálogo");
+        }
     }
 
 
@@ -127,12 +157,21 @@ public class CardapioController {
     @FXML
     private void voltarMesa() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mesas_Gerente.fxml"));
-            Parent tela = loader.load();
-            MesaController mesaController = loader.getController();
-            mesaController.definirFuncionario(funcionario);
-            mesaController.carregarMesa(numeroMesa);
-            listaComidas.getScene().setRoot(tela);
+            if (modoGerenciamento == true){
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Intermediaria_Gerente.fxml"));
+                Parent tela = loader.load();
+                IntermediariaGerenteController controller = loader.getController();
+                controller.definirFuncionario(funcionario);
+                listaComidas.getScene().setRoot(tela);
+            }
+            else{
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mesas_Gerente.fxml"));
+                Parent tela = loader.load();
+                MesaController mesaController = loader.getController();
+                mesaController.definirFuncionario(funcionario);
+                mesaController.carregarMesa(numeroMesa);
+                listaComidas.getScene().setRoot(tela);
+            }
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
         }
@@ -145,7 +184,9 @@ public class CardapioController {
         Node card = loader.load();
         CardItemCardapioController cardController = loader.getController();
         cardController.exibirProduto(produto);
+        if (modoGerenciamento == false){
         cardController.setAcaoClique(produtoClicado -> adicionarProduto(produtoClicado));
+        }
         return card;
     }
 

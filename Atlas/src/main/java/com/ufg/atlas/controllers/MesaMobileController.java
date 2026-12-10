@@ -12,6 +12,7 @@ import com.ufg.atlas.modelos.PedidoCozinha;
 import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.MesaService;
+import com.ufg.atlas.modelos.NivelAcesso;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -165,7 +166,7 @@ public class MesaMobileController {
             return;
         }
         if (funcionario == null || funcionario.obterNivel() == null
-                || funcionario.obterNivel().ordinal() < 2) {
+                || funcionario.obterNivel().ordinal() < NivelAcesso.NIVEL_2.ordinal()) {
             mostrarErro("O funcionário não possui o nível de acesso necessário (NIVEL_2 ou superior) para abrir a mesa.");
             return;
         }
