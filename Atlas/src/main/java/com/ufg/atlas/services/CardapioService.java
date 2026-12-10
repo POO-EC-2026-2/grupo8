@@ -148,8 +148,8 @@ public class CardapioService {
 
         String busca = termo.trim();
         List<Produto> encontrados = new ArrayList<>();
-        encontrados.addAll(alimentoDao.findByName(busca));
-        encontrados.addAll(bebidaDao.findByName(busca));
+        encontrados.addAll(alimentoDao.acharPeloNome(busca));
+        encontrados.addAll(bebidaDao.acharPeloNome(busca));
         return encontrados;
     }
 
@@ -173,7 +173,7 @@ public class CardapioService {
         } else if (produto instanceof Bebida) {
             bebidaDao.criar((Bebida) produto);
         } else {
-            throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.obterClass().obterSimpleName());
+            throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.getClass().getSimpleName());
         }
     }
 
