@@ -45,7 +45,7 @@ public class Main extends Application {
                 Main.class.getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
         Scene scene = new Scene(loader.load());
         LoginGarcomController controller = loader.getController();
-        controller.setAutenticacaoService(autenticacaoService);
+        controller.definirAutenticacaoService(autenticacaoService);
 
         stage.setTitle("Atlas — Login");
         stage.setScene(scene);
@@ -56,15 +56,15 @@ public class Main extends Application {
 
     private void criarContasDemonstracao(AutenticacaoService autenticacaoService,
                                          FuncionarioDao funcionarioDao) throws Exception {
-        if (funcionarioDao.findByEmail("cozinha@atlas.local") == null) {
+        if (funcionarioDao.acharPeloEmail("cozinha@atlas.local") == null) {
             autenticacaoService.cadastrarFuncionario("Cozinha", "cozinha@atlas.local",
                     "Cozinha123!", NivelAcesso.NIVEL_1);
         }
-        if (funcionarioDao.findByEmail("garcom@atlas.local") == null) {
+        if (funcionarioDao.acharPeloEmail("garcom@atlas.local") == null) {
             autenticacaoService.cadastrarFuncionario("Garçom", "garcom@atlas.local",
                     "Garcom123!", NivelAcesso.NIVEL_2);
         }
-        if (funcionarioDao.findByEmail("gerente@atlas.local") == null) {
+        if (funcionarioDao.acharPeloEmail("gerente@atlas.local") == null) {
             autenticacaoService.cadastrarFuncionario("Gerente", "gerente@atlas.local",
                     "Gerente123!", NivelAcesso.NIVEL_3);
         }
@@ -72,7 +72,7 @@ public class Main extends Application {
 
     private void criarMesasIniciais() throws Exception {
         MesaDao mesaDao = new MesaDao(ConexaoBanco.getConexao());
-        if (!mesaDao.listAll().isEmpty()) {
+        if (!mesaDao.ListarTodos().isEmpty()) {
             return;
         }
         for (int numero = 1; numero <= 10; numero++) {
@@ -82,29 +82,29 @@ public class Main extends Application {
             } else if (numero >= 5) {
                 localizacao = LocalizacaoMesa.EXTERNA;
             }
-            mesaDao.create(new Mesa(numero, localizacao));
+            mesaDao.criar(new Mesa(numero, localizacao));
         }
     }
 
     private void criarProdutosIniciais() throws Exception {
         AlimentoDao alimentoDao = new AlimentoDao(ConexaoBanco.getConexao());
-        if (alimentoDao.listAll().isEmpty()) {
-            alimentoDao.create(new Alimento("Hambúrguer da casa", "Pão, carne, queijo e salada",
+        if (alimentoDao.ListarTodos().isEmpty()) {
+            alimentoDao.criar(new Alimento("Hambúrguer da casa", "Pão, carne, queijo e salada",
                     32.90, CategoriaAlimento.HAMBURGUER, 1));
-            alimentoDao.create(new Alimento("Hambúrguer duplo", "Duas carnes e queijo cheddar",
+            alimentoDao.criar(new Alimento("Hambúrguer duplo", "Duas carnes e queijo cheddar",
                     39.90, CategoriaAlimento.HAMBURGUER, 1));
-            alimentoDao.create(new Alimento("Hambúrguer de frango", "Frango empanado e maionese",
+            alimentoDao.criar(new Alimento("Hambúrguer de frango", "Frango empanado e maionese",
                     29.90, CategoriaAlimento.HAMBURGUER, 1));
-            alimentoDao.create(new Alimento("Hambúrguer vegetariano", "Grão-de-bico e legumes",
+            alimentoDao.criar(new Alimento("Hambúrguer vegetariano", "Grão-de-bico e legumes",
                     34.90, CategoriaAlimento.HAMBURGUER, 1));
         }
 
         BebidaDao bebidaDao = new BebidaDao(ConexaoBanco.getConexao());
-        if (bebidaDao.listAll().isEmpty()) {
-            bebidaDao.create(new Bebida("Refrigerante lata", "350 ml", 7.00, CategoriaBebida.REFRIGERANTE));
-            bebidaDao.create(new Bebida("Água mineral", "500 ml", 5.00, CategoriaBebida.AGUA));
-            bebidaDao.create(new Bebida("Suco de laranja", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
-            bebidaDao.create(new Bebida("Cerveja long neck", "355 ml", 12.00, CategoriaBebida.ALCOOLICA));
+        if (bebidaDao.ListarTodos().isEmpty()) {
+            bebidaDao.criar(new Bebida("Refrigerante lata", "350 ml", 7.00, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Água mineral", "500 ml", 5.00, CategoriaBebida.AGUA));
+            bebidaDao.criar(new Bebida("Suco de laranja", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Cerveja long neck", "355 ml", 12.00, CategoriaBebida.ALCOOLICA));
         }
     }
 
