@@ -161,10 +161,10 @@ public class CardapioService {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
-        if (produto.getNome() == null || produto.getNome().trim().isEmpty()) {
+        if (produto.obterNome() == null || produto.obterNome().trim().isEmpty()) {
             throw new IllegalArgumentException("O nome do produto é obrigatório.");
         }
-        if (produto.getPreco() <= 0) {
+        if (produto.obterPreco() <= 0) {
             throw new IllegalArgumentException("O preço do produto deve ser maior que zero.");
         }
 
@@ -173,7 +173,7 @@ public class CardapioService {
         } else if (produto instanceof Bebida) {
             bebidaDao.create((Bebida) produto);
         } else {
-            throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.getClass().getSimpleName());
+            throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.obterClass().obterSimpleName());
         }
     }
 
