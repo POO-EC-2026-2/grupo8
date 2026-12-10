@@ -45,7 +45,7 @@ public class CozinhaController {
     private ArrayList<Node> nosCards = new ArrayList<>();
     private ArrayList<CardCozinhaBarController> controllersCards = new ArrayList<>();
 
-    public void setPedidoService(PedidoService pedidoService){
+    public void definirPedidoService(PedidoService pedidoService){
         if (pedidoService == null) {
             throw new IllegalArgumentException("PedidoService nao pode ser nulo.");
         }
@@ -124,7 +124,7 @@ public class CozinhaController {
                 continue;
             }
 
-            int id = pedido.getId();
+            int id = pedido.obterId();
             if (id > ultimoIdMostrado){
                 ultimoIdMostrado = id;
             }
@@ -170,7 +170,7 @@ public class CozinhaController {
 
             for (int j = 0; j < pedidos.size(); j++){
                 PedidoCozinha p = pedidos.get(j);
-                if (p != null && p.getId() == idSalvo){
+                if (p != null && p.obterId() == idSalvo){
                     aindaExiste = true;
                     break;
                 }
@@ -233,7 +233,7 @@ public class CozinhaController {
             LoginGarcomController loginController = loader.getController();
             AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
             autenticacaoService.sair(funcionario);
-            loginController.setAutenticacaoService(autenticacaoService);
+            loginController.definirAutenticacaoService(autenticacaoService);
             Stage stage = (Stage) painelPedidos.getScene().getWindow();
             stage.setTitle("Atlas — Login");
             painelPedidos.getScene().setRoot(tela);
