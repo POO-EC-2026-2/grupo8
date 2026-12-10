@@ -38,8 +38,8 @@ public class CardCozinhaBarController {
 
     @FXML
     public void inicializar() {
-        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.obterValue().obterProduto().obterNome()));
-        colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.obterValor().obterQuantidade())));
+        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().obterNome()));
+        colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterQuantidade())));
     }
 
 
