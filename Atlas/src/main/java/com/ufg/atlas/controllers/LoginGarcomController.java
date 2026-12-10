@@ -32,7 +32,7 @@ public class LoginGarcomController {
 
     private AutenticacaoService autenticacaoService;
 
-    public void setAutenticacaoService(AutenticacaoService autenticacaoService) {
+    public void definirAutenticacaoService(AutenticacaoService autenticacaoService) {
         this.autenticacaoService = autenticacaoService;
     }
 
@@ -88,7 +88,7 @@ public class LoginGarcomController {
         Parent tela = loader.load();
         CozinhaController controller = loader.getController();
         controller.definirFuncionario(funcionario);
-        controller.setPedidoService(new PedidoService(
+        controller.definirPedidoService(new PedidoService(
                 new ComandaDao(ConexaoBanco.getConexao()),
                 new ItemSolicitadoDao(ConexaoBanco.getConexao())));
 
