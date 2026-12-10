@@ -11,8 +11,12 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
 
 public class CardCozinhaBarController {
+
+    @FXML
+    private VBox cardPedido;
 
     @FXML
     private Label lblMesa;
@@ -37,7 +41,7 @@ public class CardCozinhaBarController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().obterNome()));
         colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterQuantidade())));
     }
@@ -58,6 +62,7 @@ public class CardCozinhaBarController {
         lblQuantidadeItens.setText(String.valueOf(quantidade));
         lblStatus.setText(String.valueOf(pedido.obterStatus()));
         tabelaItens.getItems().setAll(pedido.obterItens());
+        atualizarCorStatus();
     }
 
 
@@ -81,6 +86,7 @@ public class CardCozinhaBarController {
             pedidoService.definirStatus(pedido.obterId(), novoStatus);
             pedido.definirStatus(novoStatus);
             lblStatus.setText(String.valueOf(novoStatus));
+            atualizarCorStatus();
         } catch (Exception erro) {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
             alerta.setTitle("Erro");
@@ -88,5 +94,37 @@ public class CardCozinhaBarController {
             alerta.setContentText("Não foi possível mudar o status do pedido da mesa " + pedido.obterNumeroMesa() + ".");
             alerta.showAndWait();
         }
+    }
+
+    private void atualizarCorStatus() {
+        StatusPedidoCozinha status = pedido.obterStatus();
+        String corFundo;
+        String corTexto;
+        switch (status) {
+            case PRONTO -> {
+                corFundo = "#2E7D32";
+                corTexto = "#FFFFFF";
+            }
+            case CANCELADO -> {
+                corFundo = "#B71C1C";
+                corTexto = "#FFFFFF";
+            }
+            case EM_PREPARO, EM_PRODUCAO -> {
+                corFundo = "#1565C0";
+                corTexto = "#FFFFFF";
+            }
+            case PEDIDO, AGUARDANDO -> {
+                corFundo = "#F9A825";
+                corTexto = "#171717";
+            }
+            default -> {
+                corFundo = "#F9A825";
+                corTexto = "#171717";
+            }
+        }
+        cardPedido.setStyle("-fx-background-color: " + corFundo
+                + "; -fx-border-radius: 10; -fx-background-radius: 10;");
+        lblStatus.setStyle("-fx-text-fill: " + corTexto
+                + "; -fx-font-weight: bold; -fx-font-size: 12px;");
     }
 }

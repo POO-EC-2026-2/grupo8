@@ -46,9 +46,6 @@ public class PedidoService{
             if (comanda.obterEnviadaCozinhaEm() <= 0) {
                 continue;
             }
-            if (comanda.obterStatusCozinha() == StatusPedidoCozinha.CANCELADO) {
-                continue;
-            }
             comandasEnviadas.add(comanda);
         }
         comandasEnviadas.sort((a, b) -> Integer.compare(b.obterId(), a.obterId()));

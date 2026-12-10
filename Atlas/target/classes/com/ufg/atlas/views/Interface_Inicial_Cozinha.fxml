@@ -8,7 +8,6 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -17,50 +16,32 @@
 
 <BorderPane fx:controller="com.ufg.atlas.controllers.CozinhaController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="784.0" prefWidth="1129.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #171717; -fx-border-width: 4;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox spacing="8.0" BorderPane.alignment="CENTER">
          <children>
             <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="85.0" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10;" text="Sair" onAction="#sair" />
-            <HBox alignment="CENTER" prefHeight="73.0" prefWidth="590.0" spacing="16.0" VBox.vgrow="ALWAYS">
+            <HBox alignment="CENTER" minHeight="64.0" prefHeight="64.0" maxHeight="64.0" spacing="12.0">
                <children>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: #454545; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                  <VBox alignment="CENTER" minHeight="60.0" prefHeight="60.0" maxHeight="60.0" spacing="2.0" style="-fx-background-color: #454545; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="--" />
-                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pedidos prontos" />
+                        <Label fx:id="lblPedidosProntos" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 18px;" text="0" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 12px;" text="Pedidos prontos" />
                      </children>
-                     <HBox.margin>
-                        <Insets top="10.0" />
-                     </HBox.margin>
-                     <padding>
-                        <Insets top="5.0" />
-                     </padding>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: #454545; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                  <VBox alignment="CENTER" minHeight="60.0" prefHeight="60.0" maxHeight="60.0" spacing="2.0" style="-fx-background-color: #454545; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="--" />
-                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pedidos na fila" />
+                        <Label fx:id="lblPedidosNaFila" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 18px;" text="0" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 12px;" text="Pedidos na fila" />
                      </children>
-                     <HBox.margin>
-                        <Insets top="10.0" />
-                     </HBox.margin>
-                     <padding>
-                        <Insets top="5.0" />
-                     </padding>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: #454545; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
-                     <HBox.margin>
-                        <Insets top="10.0" />
-                     </HBox.margin>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
+                  <VBox alignment="CENTER" minHeight="60.0" prefHeight="60.0" maxHeight="60.0" spacing="2.0" style="-fx-background-color: #454545; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="--" />
-                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pedidos sendo preparados" />
+                        <Label fx:id="lblPedidosEmPreparo" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 18px;" text="0" />
+                        <Label style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 12px;" text="Pedidos sendo preparados" />
                      </children>
                   </VBox>
                </children>
             </HBox>
-            <HBox alignment="BOTTOM_LEFT" prefHeight="23.0" prefWidth="590.0" spacing="15.0">
+            <HBox alignment="CENTER_LEFT" minHeight="42.0" prefHeight="42.0" maxHeight="42.0" spacing="12.0">
                <children>
                   <TextField style="-fx-background-color: #171717; -fx-border-color: #454545; -fx-border-radius: 10; -fx-background-radius: 10; -fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Buscar mesa" />
                   <ComboBox editable="true" prefWidth="150.0" promptText="Localização" HBox.hgrow="ALWAYS" />
@@ -75,10 +56,16 @@
                </padding>
             </HBox>
             <Label fx:id="lblUltimoPedido" style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 15px;" text="Pedidos da cozinha">
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
             </Label>
+            <ScrollPane fitToWidth="true" minHeight="0.0" style="-fx-background-color: #454545; -fx-background-radius: 10; -fx-border-radius: 10;" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+               <content>
+                  <TilePane fx:id="painelPedidos" alignment="TOP_LEFT" hgap="16.0" prefTileHeight="290.0" prefTileWidth="340.0" style="-fx-background-color: #454545; -fx-border-radius: 10; -fx-background-radius: 10;" tileAlignment="TOP_LEFT" vgap="16.0">
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                  </TilePane>
+               </content>
+            </ScrollPane>
          </children>
          <padding>
             <Insets left="10.0" />
@@ -105,15 +92,4 @@
          </children>
       </HBox>
    </top>
-   <bottom>
-      <ScrollPane fitToWidth="true" prefHeight="529.0" prefWidth="1121.0" style="-fx-background-color: #454545; -fx-background-radius: 10; -fx-border-radius: 10;" vbarPolicy="ALWAYS" BorderPane.alignment="CENTER">
-        <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="561.0" prefWidth="1106.0" style="-fx-background-color: #454545; -fx-background-radius: 10; -fx-border-radius: 10;">
-               <children>
-                  <TilePane fx:id="painelPedidos" hgap="16.0" prefHeight="516.0" prefTileHeight="290.0" prefTileWidth="340.0" prefWidth="1111.0" style="-fx-background-color: #454545; -fx-border-radius: 10; -fx-background-radius: 10;" tileAlignment="TOP_LEFT" vgap="16.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-               </children>
-            </AnchorPane>
-        </content>
-      </ScrollPane>
-   </bottom>
 </BorderPane>

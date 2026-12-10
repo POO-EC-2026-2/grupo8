@@ -35,6 +35,15 @@ public class CozinhaController {
     @FXML
     private Label lblUltimoPedido;
 
+    @FXML
+    private Label lblPedidosProntos;
+
+    @FXML
+    private Label lblPedidosNaFila;
+
+    @FXML
+    private Label lblPedidosEmPreparo;
+
     private PedidoService pedidoService;
     private Funcionario funcionario;
     private Timer timer;
@@ -115,6 +124,7 @@ public class CozinhaController {
         if (pedidos == null){
             pedidos = new ArrayList<>();
         }
+        atualizarResumo(pedidos);
 
         ArrayList<Node> cardsParaMostrar = new ArrayList<>();
 
@@ -186,6 +196,26 @@ public class CozinhaController {
         painelPedidos.getChildren().clear();
         painelPedidos.getChildren().addAll(cardsParaMostrar);
         atualizarRotulo(pedidos.size());
+    }
+
+    private void atualizarResumo(List<PedidoCozinha> pedidos) {
+        int prontos = 0;
+        int naFila = 0;
+        int emPreparo = 0;
+        for (PedidoCozinha pedido : pedidos) {
+            if (pedido == null || pedido.obterStatus() == null) {
+                continue;
+            }
+            switch (pedido.obterStatus()) {
+                case PRONTO -> prontos++;
+                case PEDIDO, AGUARDANDO -> naFila++;
+                case EM_PREPARO, EM_PRODUCAO -> emPreparo++;
+                case CANCELADO -> { }
+            }
+        }
+        lblPedidosProntos.setText(String.valueOf(prontos));
+        lblPedidosNaFila.setText(String.valueOf(naFila));
+        lblPedidosEmPreparo.setText(String.valueOf(emPreparo));
     }
 
     private String escolherCard(PedidoCozinha pedido){
