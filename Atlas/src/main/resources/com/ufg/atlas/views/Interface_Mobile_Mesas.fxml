@@ -44,7 +44,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.MesaMobileController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.MesaMobileController">
    <top>
       <HBox alignment="CENTER" prefHeight="47.0" prefWidth="360.0" style="-fx-border-color: #454545; -fx-background-color: #292929; -fx-border-radius: 10;" BorderPane.alignment="CENTER">
          <children>
@@ -71,7 +71,7 @@
             <HBox alignment="CENTER" prefHeight="52.0" prefWidth="348.0" spacing="20.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;">
                <children>
                   <Button mnemonicParsing="false" onAction="#abrirMesa" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Abrir mesa" />
-                  <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Adicionar pedido" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#adicionarPedido" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Adicionar pedido" HBox.hgrow="ALWAYS" />
                </children>
                <VBox.margin>
                   <Insets />
@@ -81,12 +81,12 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #454545; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;">
                      <children>
-                        <TilePane layoutX="1.0" layoutY="1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" orientation="VERTICAL" prefColumns="1" style="-fx-background-color: #454545; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <TilePane fx:id="cardsPedidos" layoutX="1.0" layoutY="1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" orientation="VERTICAL" prefColumns="1" style="-fx-background-color: #454545; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <padding>
                               <Insets top="5.0" />
                            </padding>
                         </TilePane>
-                        <fx:include source="Interface_Card_Mobile_Pedidos.fxml" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+                        <fx:include fx:id="exemploPedido" source="Interface_Card_Mobile_Pedidos.fxml" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
                      </children>
                   </AnchorPane>
               </content>
@@ -95,9 +95,10 @@
       </VBox>
    </center>
    <bottom>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Solicitar pré-conta" HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#voltarLista" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Voltar" />
+            <Button mnemonicParsing="false" onAction="#solicitarPreConta" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Solicitar pré-conta" HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
    </bottom>

@@ -34,6 +34,7 @@ import java.sql.SQLException;
         public static void atualizarTabelaFuncionario() throws SQLException {
             boolean temEmail = false;
             boolean temSenhaHash = false;
+            boolean temLogado = false;
             try (var jdbc = DriverManager.getConnection(URL);
                  var consulta = jdbc.createStatement()) {
                 try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(funcionarios)")) {
@@ -41,6 +42,7 @@ import java.sql.SQLException;
                         String nome = colunas.getString("name");
                         temEmail |= "email".equalsIgnoreCase(nome);
                         temSenhaHash |= "senhaHash".equalsIgnoreCase(nome);
+                        temLogado |= "logado".equalsIgnoreCase(nome);
                     }
                 }
                 if (!temEmail) {
@@ -49,12 +51,17 @@ import java.sql.SQLException;
                 if (!temSenhaHash) {
                     consulta.executeUpdate("ALTER TABLE funcionarios ADD COLUMN senhaHash VARCHAR");
                 }
+                if (!temLogado) {
+                    consulta.executeUpdate("ALTER TABLE funcionarios ADD COLUMN logado BOOLEAN NOT NULL DEFAULT 0");
+                }
+                consulta.executeUpdate("UPDATE funcionarios SET logado = 0");
             }
         }
 
         public static void atualizarTabelaComanda() throws SQLException {
             boolean temEnviadaCozinhaEm = false;
             boolean temStatusCozinha = false;
+            boolean temDesconto = false;
             try (var jdbc = DriverManager.getConnection(URL);
                  var consulta = jdbc.createStatement()) {
                 try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(comandas)")) {
@@ -62,6 +69,7 @@ import java.sql.SQLException;
                         String nome = colunas.getString("name");
                         temEnviadaCozinhaEm |= "enviadaCozinhaEm".equalsIgnoreCase(nome);
                         temStatusCozinha |= "statusCozinha".equalsIgnoreCase(nome);
+                        temDesconto |= "desconto".equalsIgnoreCase(nome);
                     }
                 }
                 if (!temEnviadaCozinhaEm) {
@@ -70,6 +78,46 @@ import java.sql.SQLException;
                 }
                 if (!temStatusCozinha) {
                     consulta.executeUpdate("ALTER TABLE comandas ADD COLUMN statusCozinha VARCHAR");
+                }
+                if (!temDesconto) {
+                    consulta.executeUpdate("ALTER TABLE comandas ADD COLUMN desconto DOUBLE NOT NULL DEFAULT 0");
+                }
+            }
+        }
+
+        public static void atualizarTabelaMesa() throws SQLException {
+            boolean temLocalizacao = false;
+            try (var jdbc = DriverManager.getConnection(URL);
+                 var consulta = jdbc.createStatement()) {
+                try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(mesas)")) {
+                    while (colunas.next()) {
+                        temLocalizacao |= "localizacao".equalsIgnoreCase(colunas.getString("name"));
+                    }
+                }
+                if (!temLocalizacao) {
+                    consulta.executeUpdate(
+                            "ALTER TABLE mesas ADD COLUMN localizacao VARCHAR NOT NULL DEFAULT 'INTERNA'");
+                }
+            }
+        }
+
+        public static void atualizarTabelaItemSolicitado() throws SQLException {
+            boolean temAlimento = false;
+            boolean temBebida = false;
+            try (var jdbc = DriverManager.getConnection(URL);
+                 var consulta = jdbc.createStatement()) {
+                try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(itens_solicitados_comanda)")) {
+                    while (colunas.next()) {
+                        String nome = colunas.getString("name");
+                        temAlimento |= "alimento_id".equalsIgnoreCase(nome);
+                        temBebida |= "bebida_id".equalsIgnoreCase(nome);
+                    }
+                }
+                if (!temAlimento) {
+                    consulta.executeUpdate("ALTER TABLE itens_solicitados_comanda ADD COLUMN alimento_id INTEGER");
+                }
+                if (!temBebida) {
+                    consulta.executeUpdate("ALTER TABLE itens_solicitados_comanda ADD COLUMN bebida_id INTEGER");
                 }
             }
         }

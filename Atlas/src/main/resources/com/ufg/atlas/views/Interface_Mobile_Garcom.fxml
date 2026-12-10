@@ -36,6 +36,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -43,17 +45,20 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.GarcomMobileController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.GarcomMobileController">
    <top>
       <VBox BorderPane.alignment="CENTER">
          <children>
             <HBox prefHeight="29.0" prefWidth="350.0" spacing="10.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
                <children>
-                  <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="ATLAS" HBox.hgrow="ALWAYS">
-                     <padding>
+                  <ImageView fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@/com/ufg/atlas/imagens/logo_garcom.png" />
+                     </image>
+                     <HBox.margin>
                         <Insets left="5.0" right="5.0" />
-                     </padding>
-                  </Label>
+                     </HBox.margin>
+                  </ImageView>
                   <Region prefHeight="27.0" prefWidth="180.0" HBox.hgrow="ALWAYS" />
                   <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-border-color: #BDBDBD; -fx-background-color: #454545; -fx-background-radius: 10; -fx-border-radius: 10;" text="Garçom" HBox.hgrow="ALWAYS">
                      <padding>
@@ -74,7 +79,7 @@
                               <Insets left="5.0" right="5.0" />
                            </padding>
                         </Label>
-                        <TextField style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" fx:id="txtBuscarMesa" onAction="#buscarMesa" promptText="Buscar mesas" />
+                        <TextField style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" fx:id="txtBuscarMesa" onAction="#buscarMesa" onMouseClicked="#abrirTeclado" promptText="Buscar mesas" />
                      </children>
                   </VBox>
                </children>
@@ -86,7 +91,7 @@
                <children>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label alignment="CENTER" maxHeight="50.0" maxWidth="50.0" style="-fx-text-fill: #F2F2F2; -fx-font-size: 15px; -fx-font-weight: bold;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label alignment="CENTER" maxHeight="50.0" maxWidth="50.0" style="-fx-text-fill: #F2F2F2; -fx-font-size: 15px; -fx-font-weight: bold;" fx:id="qtdInterna" text="--" VBox.vgrow="ALWAYS" />
                         <Label style="-fx-text-fill: #D6A52B; -fx-font-weight: bold; -fx-border-color: #D6A52B; -fx-border-radius: 10;" text="Interna">
                            <padding>
                               <Insets left="5.0" right="5.0" />
@@ -96,7 +101,7 @@
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label alignment="CENTER" maxHeight="50.0" maxWidth="50.0" style="-fx-text-fill: #F2F2F2; -fx-font-size: 15px; -fx-font-weight: bold;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label alignment="CENTER" maxHeight="50.0" maxWidth="50.0" style="-fx-text-fill: #F2F2F2; -fx-font-size: 15px; -fx-font-weight: bold;" fx:id="qtdExterna" text="--" VBox.vgrow="ALWAYS" />
                         <Label style="-fx-text-fill: #28649B; -fx-font-weight: bold; -fx-border-color: #28649B; -fx-border-radius: 10;" text="Externa">
                            <padding>
                               <Insets left="5.0" right="5.0" />
@@ -106,7 +111,7 @@
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label alignment="CENTER" maxHeight="50.0" maxWidth="50.0" style="-fx-text-fill: #F2F2F2; -fx-font-size: 15px; -fx-font-weight: bold;" text="--" VBox.vgrow="ALWAYS" />
+                        <Label alignment="CENTER" maxHeight="50.0" maxWidth="50.0" style="-fx-text-fill: #F2F2F2; -fx-font-size: 15px; -fx-font-weight: bold;" fx:id="qtdEmporio" text="--" VBox.vgrow="ALWAYS" />
                         <Label style="-fx-text-fill: #9E2638; -fx-font-weight: bold; -fx-border-color: #9E2638; -fx-border-radius: 10;" text="Empório">
                            <padding>
                               <Insets left="5.0" right="5.0" />
@@ -136,8 +141,8 @@
                     <content>
                       <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" style="-fx-background-color: #454545;">
                            <children>
-                              <TilePane hgap="12.0" prefColumns="2" prefHeight="200.0" prefRows="0" prefWidth="360.0" tileAlignment="TOP_LEFT" vgap="12.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-                              <fx:include source="Interface_Card_Mobile_Mesa_Interna.fxml" />
+                              <TilePane fx:id="cardsInterna" hgap="12.0" prefColumns="2" prefHeight="200.0" prefRows="0" prefWidth="360.0" tileAlignment="TOP_LEFT" vgap="12.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                              <fx:include fx:id="exemploInterna" source="Interface_Card_Mobile_Mesa_Interna.fxml" />
                            </children>
                         </AnchorPane>
                     </content>
@@ -158,8 +163,8 @@
                     <content>
                       <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" style="-fx-background-color: #454545;">
                            <children>
-                              <TilePane hgap="12.0" prefColumns="2" prefHeight="200.0" prefRows="0" prefWidth="200.0" tileAlignment="TOP_LEFT" vgap="12.0" AnchorPane.rightAnchor="0.0" />
-                              <fx:include source="Interface_Card_Mobile_Mesa_Externa.fxml" />
+                              <TilePane fx:id="cardsExterna" hgap="12.0" prefColumns="2" prefHeight="200.0" prefRows="0" prefWidth="200.0" tileAlignment="TOP_LEFT" vgap="12.0" AnchorPane.rightAnchor="0.0" />
+                              <fx:include fx:id="exemploExterna" source="Interface_Card_Mobile_Mesa_Externa.fxml" />
                            </children>
                         </AnchorPane>
                     </content>
@@ -177,8 +182,8 @@
                     <content>
                       <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" style="-fx-background-color: #454545;">
                            <children>
-                              <TilePane hgap="12.0" prefColumns="2" prefHeight="200.0" prefRows="0" prefWidth="200.0" tileAlignment="TOP_LEFT" vgap="12.0" AnchorPane.rightAnchor="0.0" />
-                              <fx:include source="Interface_Card_Mobile_Mesa_Emporio.fxml" />
+                              <TilePane fx:id="cardsEmporio" hgap="12.0" prefColumns="2" prefHeight="200.0" prefRows="0" prefWidth="200.0" tileAlignment="TOP_LEFT" vgap="12.0" AnchorPane.rightAnchor="0.0" />
+                              <fx:include fx:id="exemploEmporio" source="Interface_Card_Mobile_Mesa_Emporio.fxml" />
                            </children>
                         </AnchorPane>
                     </content>

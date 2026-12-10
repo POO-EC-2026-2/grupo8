@@ -32,7 +32,7 @@ public class LoginGarcomController {
 
     private AutenticacaoService autenticacaoService;
 
-    public void setAutenticacaoService(AutenticacaoService autenticacaoService) {
+    public void definirAutenticacaoService(AutenticacaoService autenticacaoService) {
         this.autenticacaoService = autenticacaoService;
     }
 
@@ -67,27 +67,28 @@ public class LoginGarcomController {
 
     private void abrirTelaDoFuncionario(Funcionario funcionario) throws Exception {
         switch (funcionario.obterNivel()) {
-            case NIVEL_1 -> abrirCozinha();
+            case NIVEL_1 -> abrirCozinha(funcionario);
             case NIVEL_2 -> abrirInterface(
                     "/com/ufg/atlas/views/Interface_Principal.fxml",
                     "Atlas — Garçom",
                     controller -> ((GarcomController) controller)
-                            .definirFuncionario(new Garcom(funcionario.obterNome())));
+                            .definirFuncionario(new Garcom(funcionario.obterId(), funcionario.obterNome())));
             case NIVEL_3 -> abrirInterface(
-                    "/com/ufg/atlas/views/Interface_Principal_Gerente.fxml",
+                    "/com/ufg/atlas/views/Interface_Intermediaria_Gerente.fxml",
                     "Atlas — Gerente",
-                    controller -> ((GerenteController) controller)
-                            .definirFuncionario(new Gerente(funcionario.obterNome())));
+                    controller -> ((IntermediariaGerenteController) controller)
+                            .definirFuncionario(new Gerente(funcionario.obterId(), funcionario.obterNome())));
             case NIVEL_0 -> mensagemErro.setText("Este funcionário ainda não tem acesso ao sistema.");
         }
     }
 
-    private void abrirCozinha() throws Exception {
+    private void abrirCozinha(Funcionario funcionario) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                "/com/ufg/atlas/views/Interface_Cozinha.fxml"));
+                "/com/ufg/atlas/views/Interface_Inicial_Cozinha.fxml"));
         Parent tela = loader.load();
         CozinhaController controller = loader.getController();
-        controller.setPedidoService(new PedidoService(
+        controller.definirFuncionario(funcionario);
+        controller.definirPedidoService(new PedidoService(
                 new ComandaDao(ConexaoBanco.getConexao()),
                 new ItemSolicitadoDao(ConexaoBanco.getConexao())));
 

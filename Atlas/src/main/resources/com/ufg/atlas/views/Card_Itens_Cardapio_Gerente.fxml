@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="cartao" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#clicarCard" prefHeight="86.0" prefWidth="184.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10; -fx-cursor: hand;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardItemCardapioController">
+   <children>
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="nomeItem" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="(Nome do item)" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="valorItem" style="-fx-text-fill: #BDBDBD; -fx-font-weight: bold; -fx-font-size: 20px;" text="(Valor)" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="320.0" style="-fx-background-radius: 10; -fx-background-color: #171717; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardPedidoMobileController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="320.0" style="-fx-background-radius: 10; -fx-background-color: #171717; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardPedidoMobileController">
    <children>
       <HBox alignment="CENTER" prefHeight="28.0" prefWidth="310.0" spacing="10.0" style="-fx-background-color: #292929; -fx-border-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;">
          <children>

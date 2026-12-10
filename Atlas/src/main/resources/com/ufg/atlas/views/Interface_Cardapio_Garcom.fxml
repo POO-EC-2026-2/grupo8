@@ -33,6 +33,7 @@
 -->
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -41,7 +42,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardapioGarcomController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CardapioGarcomController">
    <top>
       <VBox alignment="CENTER" prefHeight="48.0" prefWidth="335.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;" BorderPane.alignment="CENTER">
          <children>
@@ -81,6 +82,22 @@
          </children>
       </HBox>
    </center>
+   <bottom>
+      <VBox alignment="CENTER" spacing="5.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="resumoEscolhidos" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Nenhum item escolhido" />
+            <HBox alignment="CENTER" spacing="20.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#voltarMesa" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Voltar" />
+                  <Button mnemonicParsing="false" onAction="#confirmarPedido" style="-fx-background-color: #9E2638; -fx-background-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold;" text="Confirmar" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets top="5.0" />
+         </padding>
+      </VBox>
+   </bottom>
    <padding>
       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
    </padding>

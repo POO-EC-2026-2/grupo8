@@ -6,6 +6,8 @@ package com.ufg.atlas.services;
 
 import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.ItemSolicitadoDao;
+import com.ufg.atlas.modelos.Alimento;
+import com.ufg.atlas.modelos.Bebida;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.PedidoCozinha;
@@ -36,36 +38,49 @@ public class PedidoService{
         this.itemSolicitadoDao = itemSolicitadoDao;
     }
 
-    public synchronized List<PedidoCozinha> buscarPedidosRecentes() throws SQLException{
+    public List<PedidoCozinha> buscarPedidosRecentes() throws SQLException{
         List<PedidoCozinha> pedidos = new ArrayList<>();
 
         List<Comanda> comandasEnviadas = new ArrayList<>();
-        for (Comanda comanda : comandaDao.listAll()) {
+        for (Comanda comanda : comandaDao.ListarTodos()) {
             if (comanda.obterEnviadaCozinhaEm() <= 0) {
+                continue;
+            }
+            if (comanda.obterStatusCozinha() == StatusPedidoCozinha.CANCELADO) {
                 continue;
             }
             comandasEnviadas.add(comanda);
         }
         comandasEnviadas.sort((a, b) -> Integer.compare(b.obterId(), a.obterId()));
 
-        int limite = Math.min(QUANTIDADE_PEDIDOS_TELA, comandasEnviadas.size());
-        for (Comanda comanda : comandasEnviadas.subList(0, limite)) {
-            List<ItemSolicitado> itens = itemSolicitadoDao.listByComanda(comanda.obterId());
-            pedidos.add(new PedidoCozinha(comanda, itens));
+        for (Comanda comanda : comandasEnviadas) {
+            if (pedidos.size() == QUANTIDADE_PEDIDOS_TELA) {
+                break;
+            }
+            List<ItemSolicitado> alimentos = new ArrayList<>();
+            for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
+                if (item.obterProduto() instanceof Alimento || item.obterProduto() instanceof Bebida) {
+                    alimentos.add(item);
+                }
+            }
+            if (alimentos.isEmpty()) {
+                continue;
+            }
+            pedidos.add(new PedidoCozinha(comanda, alimentos));
             ultimoIdVisto = Math.max(ultimoIdVisto, comanda.obterId());
         }
         return pedidos;
     }
 
-    public synchronized void enviarParaCozinha(int idComanda) throws SQLException{
+    public void enviarParaCozinha(int idComanda) throws SQLException{
         Comanda comanda = exigirComanda(idComanda);
 
         comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
         comanda.definirStatusCozinha(StatusPedidoCozinha.PEDIDO);
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
-    public synchronized StatusPedidoCozinha avancarStatus(int idComanda) throws SQLException{
+    public StatusPedidoCozinha avancarStatus(int idComanda) throws SQLException{
         Comanda comanda = exigirComanda(idComanda);
         StatusPedidoCozinha atual = obterStatusValido(comanda);
 
@@ -80,11 +95,11 @@ public class PedidoService{
         }
 
         comanda.definirStatusCozinha(proximo);
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
         return proximo;
     }
 
-    public synchronized void definirStatus(int idComanda, StatusPedidoCozinha novoStatus)
+    public void definirStatus(int idComanda, StatusPedidoCozinha novoStatus)
             throws SQLException {
         if (novoStatus == null){
             throw new IllegalArgumentException("O status não pode ser nulo.");
@@ -97,10 +112,10 @@ public class PedidoService{
             comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
         }
 
-        comandaDao.update(comanda);
+        comandaDao.atualizar(comanda);
     }
 
-    public synchronized int obterUltimoIdVisto(){
+    public int obterUltimoIdVisto(){
         return ultimoIdVisto;
     }
 
@@ -110,7 +125,7 @@ public class PedidoService{
     }
 
     private Comanda exigirComanda(int idComanda) throws SQLException{
-        for (Comanda comanda : comandaDao.listAll()){
+        for (Comanda comanda : comandaDao.ListarTodos()){
             if (comanda.obterId() == idComanda){
                 return comanda;
             }

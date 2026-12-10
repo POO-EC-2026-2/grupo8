@@ -71,23 +71,15 @@ public class PedidoCozinha {
         return comanda;
     }
 
-    public int getId() {
+    public int obterId() {
         return comanda == null ? 0 : comanda.obterId();
     }
 
-    public int getNumeroMesa() {
+    public int obterNumeroMesa() {
         return comanda == null || comanda.obterMesa() == null ? 0 : comanda.obterMesa().obterNumero();
     }
 
-    public StatusPedidoCozinha getStatus() {
-        return status;
-    }
-
-    public ArrayList<ItemSolicitado> getItens() {
-        return obterItens();
-    }
-
-    public long getEnviadaCozinhaEm() {
+    public long obterEnviadaCozinhaEm() {
         return comanda == null ? 0L : comanda.obterEnviadaCozinhaEm();
     }
 }

@@ -35,6 +35,7 @@
                   <Label fx:id="estadoMesa" text="--" />
                </children>
             </VBox>
+            <Button mnemonicParsing="false" onAction="#voltarLista" text="Voltar às mesas" />
          </children>
       </HBox>
    </top>
@@ -43,23 +44,23 @@
          <children>
             <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0">
                <children>
-                  <Label text="Cozina" />
-                  <TableView prefHeight="200.0" prefWidth="200.0">
+                  <Label text="Cozinha" />
+                  <TableView fx:id="tabelaCozinha" prefHeight="200.0" prefWidth="200.0">
                     <columns>
-                      <TableColumn prefWidth="75.0" text="Produto" />
-                      <TableColumn prefWidth="75.0" text="Quantidade" />
-                        <TableColumn prefWidth="75.0" text="Subtotal" />
+                      <TableColumn fx:id="colunaCozinhaProduto" prefWidth="75.0" text="Produto" />
+                      <TableColumn fx:id="colunaCozinhaQuantidade" prefWidth="75.0" text="Quantidade" />
+                        <TableColumn fx:id="colunaCozinhaSubtotal" prefWidth="75.0" text="Subtotal" />
                     </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
                   <Label text="Bar" />
-                  <TableView prefHeight="200.0" prefWidth="200.0">
+                  <TableView fx:id="tabelaBar" prefHeight="200.0" prefWidth="200.0">
                     <columns>
-                      <TableColumn prefWidth="75.0" text="Produto" />
-                      <TableColumn prefWidth="75.0" text="Quantidade" />
-                        <TableColumn prefWidth="75.0" text="Subtotal" />
+                      <TableColumn fx:id="colunaBarProduto" prefWidth="75.0" text="Produto" />
+                      <TableColumn fx:id="colunaBarQuantidade" prefWidth="75.0" text="Quantidade" />
+                        <TableColumn fx:id="colunaBarSubtotal" prefWidth="75.0" text="Subtotal" />
                     </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -75,11 +76,12 @@
                   <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label text="Valor total" />
-                        <Label text="--" />
+                        <Label fx:id="valorTotal" text="--" />
                      </children>
                   </VBox>
                   <Button mnemonicParsing="false" onAction="#abrirCardapio" text="Adicionar pedido" />
-                  <Button mnemonicParsing="false" text="Solicitar Pré-conta" />
+                  <Button mnemonicParsing="false" onAction="#solicitarPreConta" text="Solicitar Pré-conta" />
+                  <Button fx:id="botaoFecharComanda" mnemonicParsing="false" onAction="#fecharComanda" text="Fechar comanda" />
                </children>
             </HBox>
          </children>
