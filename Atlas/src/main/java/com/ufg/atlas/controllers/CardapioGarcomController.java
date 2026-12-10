@@ -9,6 +9,7 @@ import com.ufg.atlas.database.ConexaoBanco;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.Garcom;
+import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.modelos.StatusComanda;
@@ -149,10 +150,17 @@ public class CardapioGarcomController {
                 comanda = comandaService.abrirComanda((Garcom) funcionario, mesa);
             }
 
+            List<ItemSolicitado> itensDoPedido = new ArrayList<>();
             for (Produto produto : itensEscolhidos) {
-                comandaService.adicionarItem(funcionario, comanda, produto, 1);
+                itensDoPedido.add(comandaService.adicionarItem(funcionario, comanda, produto, 1));
             }
             new PedidoService(comandaDao, itemSolicitadoDao).enviarParaCozinha(comanda.obterId());
+            try {
+                new ImpressoraController(itemSolicitadoDao).imprimirPedidoCozinha(comanda, itensDoPedido);
+            } catch (Exception erroImpressao) {
+                mostrarAviso("O pedido foi registrado, mas não foi possível imprimir a comanda da cozinha: "
+                        + erroImpressao.getMessage());
+            }
             itensEscolhidos.clear();
             atualizarResumo();
         } catch (Exception erro) {

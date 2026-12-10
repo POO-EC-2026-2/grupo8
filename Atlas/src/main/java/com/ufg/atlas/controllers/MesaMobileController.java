@@ -137,6 +137,12 @@ public class MesaMobileController {
                 return;
             }
             comandaService.solicitarPreConta(funcionario, comanda);
+            try {
+                new ImpressoraController(itemSolicitadoDao).imprimirConta(comanda);
+            } catch (Exception erroImpressao) {
+                mostrarAviso("A pré-conta foi solicitada, mas não foi possível imprimir a conta: "
+                        + erroImpressao.getMessage());
+            }
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;
