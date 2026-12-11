@@ -30,6 +30,8 @@ Na etapa final, o foco foi trocar as telas provisórias pelas interfaces novas d
 - **Cozinha e bar por localização:** criei o `CardCozinhaBarController`, que exibe os itens de cada pedido e permite marcar o pedido como "em preparo" ou "pronto". O card certo é escolhido pela localização da mesa.
 - **Desconto na comanda:** o gerente pode aplicar um desconto percentual na comanda aberta, por uma janela modal. O desconto é validado (de 0 a 100, só para comanda aberta e só para o nível de gerente), salvo no banco e descontado do total.
 - **Quadro de funcionários e controle de sessão:** criei o quadro de funcionários do gerente, com busca por nome ou código, filtros por cargo e situação e contagem de funcionários logados e ausentes. Para a situação funcionar, passei a registrar no banco quando o funcionário entra e sai do sistema.
+- **Sessão dos funcionários:** corrigi a inicialização do sistema, que marcava todos os funcionários como ausentes sempre que uma nova janela era aberta. Agora a situação só muda no logout, e a saída também é registrada quando a janela é fechada pelo X.
+- **Atualização automática das mesas:** as telas de mesas do gerente e do garçom passaram a recarregar as comandas abertas a cada 10 segundos, sem precisar sair e entrar de novo na tela. A atualização para quando o funcionário sai ou fecha a janela.
 
 ### Os 3 commits mais relevantes
 
@@ -37,7 +39,7 @@ Na etapa final, o foco foi trocar as telas provisórias pelas interfaces novas d
 - [f2ee420 — Adiciona desconto na comanda pelo gerente](https://github.com/POO-EC-2026-2/grupo8/commit/f2ee4207a0c8c64c34ac309514b9fc0d443749de): criei o `DescontoController` e conectei a tela de desconto. Acrescentei o campo `desconto` em `Comanda`, o método `aplicarDesconto` em `ComandaService` e a coluna correspondente no banco, e ajustei o `calcularTotal` para descontar o percentual. É o exemplo mais completo de um fluxo que passa por todas as camadas (veja o diagrama de sequência abaixo).
 - [1057fc4 — Termina o que faltou](https://github.com/POO-EC-2026-2/grupo8/commit/1057fc493c59486628e9806fb0329b2088969ee0): criei o `QuadroFuncionariosController` e o `FuncionarioService`, que só aceita operações feitas pelo gerente (nível 3). Acrescentei o estado `logado` em `Funcionario`, que o `AutenticacaoService` atualiza no login e na saída, e passei o funcionário logado para a tela da cozinha.
 
-Outros commits importantes: [fa39abd](https://github.com/POO-EC-2026-2/grupo8/commit/fa39abd8dd4d661d3f7df11c54416d48ed474d16) (correção do `CozinhaController` e atualização periódica dos pedidos), [5cceb82](https://github.com/POO-EC-2026-2/grupo8/commit/5cceb8272204193218b8c69d5e584cbcd9a9842c) (total e fechamento da comanda), [382aaea](https://github.com/POO-EC-2026-2/grupo8/commit/382aaea0f6aa679942e383f5d610b19584439b07) (cards de cozinha e bar por localização) e [50668fc](https://github.com/POO-EC-2026-2/grupo8/commit/50668fce5b0862c9f6dbb2ebe3af0d2e99e0ac28) (mesas do gerente em ícones).
+Outros commits importantes: [fa39abd](https://github.com/POO-EC-2026-2/grupo8/commit/fa39abd8dd4d661d3f7df11c54416d48ed474d16) (correção do `CozinhaController` e atualização periódica dos pedidos), [5cceb82](https://github.com/POO-EC-2026-2/grupo8/commit/5cceb8272204193218b8c69d5e584cbcd9a9842c) (total e fechamento da comanda), [382aaea](https://github.com/POO-EC-2026-2/grupo8/commit/382aaea0f6aa679942e383f5d610b19584439b07) (cards de cozinha e bar por localização) [50668fc](https://github.com/POO-EC-2026-2/grupo8/commit/50668fce5b0862c9f6dbb2ebe3af0d2e99e0ac28) (mesas do gerente em ícones), [c58f75a](https://github.com/POO-EC-2026-2/grupo8/commit/c58f75a716a48824a5911a176fc94a968a4351fe) (situação dos funcionários ao abrir e fechar o sistema) e [eb0de1f](https://github.com/POO-EC-2026-2/grupo8/commit/eb0de1fca51c308263745c6764bce81d5723fa69) (atualização automática das comandas abertas).
 
 ### Documentos mais relevantes
 
@@ -163,16 +165,20 @@ Também tive contato mais direto com a parte de integração: trabalhar com bran
 
 ### Conclusões
 
-Minha principal contribuição foi transformar as interfaces e partes desenvolvidas separadamente em funcionalidades conectadas por controllers. Na etapa final, além de trocar as telas provisórias pelas definitivas, completei as funções do gerente (mesas em ícones, desconto e quadro de funcionários) e a separação da cozinha e do bar por localização. Quando a integração dependia de outras camadas, fiz os ajustes em DAOs, services e banco para que os fluxos funcionassem de ponta a ponta.
+Minha principal contribuição foi transformar as interfaces e partes desenvolvidas separadamente em funcionalidades conectadas por controllers. Na etapa final, além de trocar as telas provisórias pelas definitivas, completei as funções do gerente (mesas em ícones, desconto, quadro de funcionários e atualização automática das mesas) e a separação da cozinha e do bar por localização. Quando a integração dependia de outras camadas, fiz os ajustes em DAOs, services e banco para que os fluxos funcionassem de ponta a ponta.
 
 ## Registro completo dos commits
 
-Abaixo estão os 67 commits que fiz no projeto até 10/12/2026, desenvolvidos na branch controllers-pither e integrados à main: 46 da primeira etapa e 21 da etapa final. [Ver a lista completa dos meus commits no GitHub](https://github.com/POO-EC-2026-2/grupo8/commits/main/?author=pitherduarte).
+Abaixo estão os 71 commits que fiz no projeto até 10/12/2026, desenvolvidos na branch controllers-pither e integrados à main: 46 da primeira etapa e 25 da etapa final. [Ver a lista completa dos meus commits no GitHub](https://github.com/POO-EC-2026-2/grupo8/commits/main/?author=pitherduarte).
 
 ### Etapa final
 
 | Data | Commit | Tipo | O que fiz |
 |---|---|---|---|
+| 10/12 | [0b0cc70](https://github.com/POO-EC-2026-2/grupo8/commit/0b0cc70c943707e565dc04f7bdc0933c58367727) | Merge | Sincronizei a branch local controllers-pither com a versão remota. |
+| 10/12 | [eb0de1f](https://github.com/POO-EC-2026-2/grupo8/commit/eb0de1fca51c308263745c6764bce81d5723fa69) | Código | Fiz as telas de mesas do gerente e do garçom recarregarem as comandas abertas a cada 10 segundos, parando a atualização ao sair ou fechar a janela. |
+| 10/12 | [c58f75a](https://github.com/POO-EC-2026-2/grupo8/commit/c58f75a716a48824a5911a176fc94a968a4351fe) | Correção | Deixei de marcar todos os funcionários como ausentes ao abrir o sistema e passei a registrar a saída também quando a janela é fechada. |
+| 10/12 | [187849d](https://github.com/POO-EC-2026-2/grupo8/commit/187849d745668c508c056deeb2e049b83b6cab6b) | Documentação | Atualizei meu relatório individual para a etapa final. |
 | 08/12 | [6918a81](https://github.com/POO-EC-2026-2/grupo8/commit/6918a811ab045c6788adfbcb1cfe0cab3b55d1b7) | Documentação | Atualizei o README, removendo informações antigas e acrescentando a introdução, os integrantes e os diagramas. |
 | 08/12 | [091431e](https://github.com/POO-EC-2026-2/grupo8/commit/091431e968e5d68ecd98be25dbe3293d873b3337) | Documentação | Troquei o banner do README. |
 | 08/12 | [a99b91e](https://github.com/POO-EC-2026-2/grupo8/commit/a99b91e6ff8bc178466a32e0d8563904d52b987d) | Documentação | Troquei a imagem da estrutura de pastas e ajustei o README. |
