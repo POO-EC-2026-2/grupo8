@@ -54,7 +54,6 @@ import java.sql.SQLException;
                 if (!temLogado) {
                     consulta.executeUpdate("ALTER TABLE funcionarios ADD COLUMN logado BOOLEAN NOT NULL DEFAULT 0");
                 }
-                consulta.executeUpdate("UPDATE funcionarios SET logado = 0");
             }
         }
 

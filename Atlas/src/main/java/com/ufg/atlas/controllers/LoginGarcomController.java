@@ -66,6 +66,7 @@ public class LoginGarcomController {
     }
 
     private void abrirTelaDoFuncionario(Funcionario funcionario) throws Exception {
+        Stage stage = (Stage) campoEmail.getScene().getWindow();
         switch (funcionario.obterNivel()) {
             case NIVEL_1 -> abrirCozinha(funcionario);
             case NIVEL_2 -> abrirInterface(
@@ -80,6 +81,20 @@ public class LoginGarcomController {
                             .definirFuncionario(new Gerente(funcionario.obterId(), funcionario.obterNome())));
             case NIVEL_0 -> mensagemErro.setText("Este funcionário ainda não tem acesso ao sistema.");
         }
+        registrarFechamento(stage, funcionario);
+    }
+
+    private void registrarFechamento(Stage stage, Funcionario funcionario) {
+        stage.setOnCloseRequest(evento -> {
+            if (stage.getScene() != null && stage.getScene().lookup("#campoEmail") != null) {
+                return;
+            }
+            try {
+                autenticacaoService.sair(funcionario);
+            } catch (Exception erro) {
+                mostrarErro("Não foi possível registrar a saída do funcionário.", erro);
+            }
+        });
     }
 
     private void abrirCozinha(Funcionario funcionario) throws Exception {
