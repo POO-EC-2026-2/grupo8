@@ -6,5 +6,6 @@ public enum CategoriaAlimento {
     PIZZA,
     PETISCO,
     FRIOS,
-    PRATOS
+    PRATOS,
+    SOBREMESAS
 }
