@@ -109,10 +109,54 @@ public class Main extends Application {
 
         BebidaDao bebidaDao = new BebidaDao(ConexaoBanco.getConexao());
         if (bebidaDao.ListarTodos().isEmpty()) {
-            bebidaDao.criar(new Bebida("Refrigerante lata", "350 ml", 7.00, CategoriaBebida.REFRIGERANTE));
-            bebidaDao.criar(new Bebida("Água mineral", "500 ml", 5.00, CategoriaBebida.AGUA));
+            bebidaDao.criar(new Bebida("Coca Cola lata", "350 ml", 9.00, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Coca Cola Zero lata", "350 ml", 9.00, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Guarana lata", "350 ml", 8.50, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Guarana Zero lata", "350 ml", 8.50, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Fanta Laranja lata", "350 ml", 7.50, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Fanta Uva lata", "350 ml", 7.50, CategoriaBebida.REFRIGERANTE));
+            
+            bebidaDao.criar(new Bebida("Água sem gás", "500 ml", 7.00, CategoriaBebida.AGUA));
+            bebidaDao.criar(new Bebida("Água com gás", "500 ml", 7.00, CategoriaBebida.AGUA));
+            bebidaDao.criar(new Bebida("H2O", "350 ml", 8.00, CategoriaBebida.AGUA));
+            bebidaDao.criar(new Bebida("H2O Zero", "350 ml", 8.00, CategoriaBebida.AGUA));
+            
             bebidaDao.criar(new Bebida("Suco de laranja", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
-            bebidaDao.criar(new Bebida("Cerveja long neck", "355 ml", 12.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Suco de Uva", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Morango", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Limão", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Frutas Vermelhas", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Tomate", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Acerola", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Abacaxi", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Abacaxi com Hortelã", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Maracujá", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Caju", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            bebidaDao.criar(new Bebida("Suco de Melancia", "Natural, 400 ml", 10.00, CategoriaBebida.SUCO_NATURAL));
+            
+            bebidaDao.criar(new Bebida("Heineken", "600 ml", 19.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Amstel", "600 ml", 18.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Heineken long neck", "350 ml", 14.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Sol long neck", "350 ml", 12.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Amstel long neck", "350 ml", 13.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Heineken Zero", "350 ml", 14.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Amstel Zero", "350 ml", 13.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Chopp Amstel", "400 ml", 14.00, CategoriaBebida.ALCOOLICA));
+            bebidaDao.criar(new Bebida("Chopp Heineken", "400 ml", 15.00, CategoriaBebida.ALCOOLICA));
+            
+            bebidaDao.criar(new Bebida("Aperol Splitz", "Espumante, Aperol e Água com gás", 23.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Piña Colada", "Creme de Leite, Suco de Abacaxi, Rum, Leite de Coco e Coco Ralado", 25.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Mojito", "Rum, Limão, Hortelã e Água gaseificada", 22.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Dry Martini", "Martini Seco, Gin e Azeitona", 19.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Negroni", "Campari, Gin, Laranja e Vermuth Rasso", 25.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Caipirinha", "Limonada e Vodka", 20.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Moscow Mule", "Vodka, Limão, Xarope e Espuma de Gengibre e Simple Syrup", 25.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Amora Mule", "Vodka, Amora, Xarope e Espuma de Gengibre e Simple Syrup", 25.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Maracujá Mule", "Vodka, Maracujá, Xarope e Espuma de Gengibre e Simple Syrup", 25.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Gin Tônica", "Gin e Água Tônica", 35.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Gin Tropical", "Gin, Água Tônica, Polpa de Maracujá e Cítricos", 35.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Fitzgerald", "Gin Tanqueray, Limão Siciliano e Bitter Angostura", 37.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Tanqueray Rose", "Gin Tanqueray, Morango, Laranja, Alecrim e Tônica Rose", 36.00, CategoriaBebida.DRINK));
         }
     }
 
