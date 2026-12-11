@@ -30,27 +30,19 @@ public class Alimento extends Produto {
         this.quantidadePessoasAtendidas = quantidadePessoasAtendidas;
     }
 
-    public CategoriaAlimento getCategoria() {
-        return categoria;
-    }
-
     public CategoriaAlimento obterCategoria() {
         return categoria;
     }
 
-    public void setCategoria(CategoriaAlimento categoria) {
+    public void definirCategoria(CategoriaAlimento categoria) {
         this.categoria = categoria;
-    }
-
-    public int getQuantidadePessoasAtendidas() {
-        return quantidadePessoasAtendidas;
     }
 
     public int obterQuantidadePessoasAtendidas() {
         return quantidadePessoasAtendidas;
     }
 
-    public void setQuantidadePessoasAtendidas(int quantidadePessoasAtendidas) {
+    public void definirQuantidadePessoasAtendidas(int quantidadePessoasAtendidas) {
         this.quantidadePessoasAtendidas = quantidadePessoasAtendidas;
     }
 }

@@ -18,12 +18,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -71,6 +74,9 @@ public class MesaController {
     @FXML
     private Button botaoFecharComanda;
 
+    @FXML
+    private Button botaoDesconto;
+
     private Funcionario funcionario;
     private MesaService mesaService;
     private ComandaService comandaService;
@@ -88,7 +94,7 @@ public class MesaController {
     private void configurarColunas(TableColumn<ItemSolicitado, String> colunaProduto,
                                    TableColumn<ItemSolicitado, String> colunaQuantidade,
                                    TableColumn<ItemSolicitado, String> colunaSubtotal) {
-        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().getNome()));
+        colunaProduto.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterProduto().obterNome()));
         colunaQuantidade.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterQuantidade())));
         colunaSubtotal.setCellValueFactory(celula -> new SimpleStringProperty(formatarValor(celula.getValue().calcularTotal())));
     }
@@ -98,6 +104,8 @@ public class MesaController {
         this.funcionario = funcionario;
         botaoFecharComanda.setVisible(funcionario instanceof Gerente);
         botaoFecharComanda.setManaged(funcionario instanceof Gerente);
+        botaoDesconto.setVisible(funcionario instanceof Gerente);
+        botaoDesconto.setManaged(funcionario instanceof Gerente);
         try {
             MesaDao mesaDao = new MesaDao(ConexaoBanco.getConexao());
             itemSolicitadoDao = new ItemSolicitadoDao(ConexaoBanco.getConexao());
@@ -148,7 +156,7 @@ public class MesaController {
             valorTotal.setText(formatarValor(0));
             return;
         }
-        for (ItemSolicitado item : itemSolicitadoDao.listByComanda(comanda.obterId())) {
+        for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
             if (item.obterProduto() instanceof Alimento) {
                 tabelaCozinha.getItems().add(item);
             } else {
@@ -156,6 +164,9 @@ public class MesaController {
             }
         }
         valorTotal.setText(formatarValor(comandaService.calcularTotal(funcionario, comanda)));
+        if (comanda.obterDesconto() > 0) {
+            valorTotal.setText(valorTotal.getText() + " (desconto de " + comanda.obterDesconto() + "%)");
+        }
     }
 
 
@@ -172,6 +183,12 @@ public class MesaController {
                 return;
             }
             comandaService.solicitarPreConta(funcionario, comanda);
+            try {
+                new ImpressoraController(itemSolicitadoDao).imprimirConta(comanda);
+            } catch (Exception erroImpressao) {
+                mostrarAviso("A pré-conta foi solicitada, mas não foi possível imprimir a conta: "
+                        + erroImpressao.getMessage());
+            }
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;
@@ -202,6 +219,35 @@ public class MesaController {
                 return;
             }
             comandaService.fecharComanda(funcionario, comanda);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        carregarMesa(numeroMesa);
+    }
+
+
+    @FXML
+    private void aplicarDesconto() {
+        if (!(funcionario instanceof Gerente)) {
+            mostrarAviso("Somente o gerente pode aplicar desconto.");
+            return;
+        }
+        try {
+            Comanda comanda = comandaService.buscarComandaAbertaPorMesa(funcionario, numeroMesa);
+            if (comanda == null) {
+                mostrarAviso("A mesa não tem comanda aberta.");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Desconto_Gerente.fxml"));
+            Parent tela = loader.load();
+            DescontoController descontoController = loader.getController();
+            descontoController.definirComanda(funcionario, comanda);
+            Stage janela = new Stage();
+            janela.setTitle("Atlas — Desconto");
+            janela.initModality(Modality.APPLICATION_MODAL);
+            janela.setScene(new Scene(tela));
+            janela.showAndWait();
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;
@@ -244,11 +290,12 @@ public class MesaController {
             return;
         }
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio_Gerente.fxml"));
             Parent tela = loader.load();
             CardapioController cardapioController = loader.getController();
             cardapioController.definirFuncionario(funcionario);
             cardapioController.definirMesa(numeroMesa);
+            cardapioController.ConfigurarModo(false);
             nMesa.getScene().setRoot(tela);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());

@@ -9,6 +9,7 @@ import com.ufg.atlas.database.ConexaoBanco;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.Garcom;
+import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.modelos.StatusComanda;
@@ -59,9 +60,9 @@ public class CardapioGarcomController {
 
     @FXML
     public void initialize() {
-        colunaComidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
+        colunaComidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaComidaPreco.setCellValueFactory(celula -> new SimpleStringProperty(formatarPreco(celula.getValue())));
-        colunaBebidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().getNome()));
+        colunaBebidaItem.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaBebidaPreco.setCellValueFactory(celula -> new SimpleStringProperty(formatarPreco(celula.getValue())));
 
         tabelaComidas.setOnMouseClicked(evento -> {
@@ -113,7 +114,7 @@ public class CardapioGarcomController {
         }
         double total = 0;
         for (Produto produto : itensEscolhidos) {
-            total += produto.getPreco();
+            total += produto.obterPreco();
         }
         resumoEscolhidos.setText(itensEscolhidos.size() + " item(ns) escolhido(s) — R$ " + String.format("%.2f", total));
     }
@@ -149,10 +150,17 @@ public class CardapioGarcomController {
                 comanda = comandaService.abrirComanda((Garcom) funcionario, mesa);
             }
 
+            List<ItemSolicitado> itensDoPedido = new ArrayList<>();
             for (Produto produto : itensEscolhidos) {
-                comandaService.adicionarItem(funcionario, comanda, produto, 1);
+                itensDoPedido.add(comandaService.adicionarItem(funcionario, comanda, produto, 1));
             }
             new PedidoService(comandaDao, itemSolicitadoDao).enviarParaCozinha(comanda.obterId());
+            try {
+                new ImpressoraController(itemSolicitadoDao).imprimirPedidoCozinha(comanda, itensDoPedido);
+            } catch (Exception erroImpressao) {
+                mostrarAviso("O pedido foi registrado, mas não foi possível imprimir a comanda da cozinha: "
+                        + erroImpressao.getMessage());
+            }
             itensEscolhidos.clear();
             atualizarResumo();
         } catch (Exception erro) {
@@ -179,7 +187,7 @@ public class CardapioGarcomController {
 
 
     private String formatarPreco(Produto produto) {
-        return "R$ " + String.format("%.2f", produto.getPreco());
+        return "R$ " + String.format("%.2f", produto.obterPreco());
     }
 
 

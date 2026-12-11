@@ -1,0 +1,104 @@
+@startuml DataBase_UML
+set namespaceSeparator none
+top to bottom direction
+
+hide circle
+hide empty members
+
+skinparam dpi 150
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1E293B
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 50
+skinparam ranksep 50
+skinparam padding 4
+
+skinparam title {
+    FontSize 18
+    FontColor #0F172A
+    FontStyle bold
+}
+
+skinparam header {
+    FontSize 11
+    FontColor #64748B
+}
+
+skinparam footer {
+    FontSize 10
+    FontColor #94A3B8
+}
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #CBD5E1
+    BorderThickness 1.5
+    FontColor #1E293B
+    FontStyle bold
+    FontSize 13
+}
+
+skinparam class {
+    BackgroundColor #F2FDFF
+    HeaderBackgroundColor #CFFAFE
+    BorderColor #0891B2
+    BorderThickness 1.5
+    FontColor #0F172A
+    FontStyle bold
+    FontSize 13
+    AttributeFontColor #1E293B
+    AttributeFontSize 11
+    StereotypeFontColor #0E7490
+    StereotypeFontSize 10
+}
+
+skinparam note {
+    BackgroundColor #FEFCE8
+    BorderColor #EAB308
+    BorderThickness 1
+    FontColor #422006
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #475569
+    Thickness 1.3
+    FontColor #334155
+    FontSize 11
+}
+
+header Atlas — Arquitetura de Persistência
+title Camada de Banco de Dados (Database)
+
+package "com.ufg.atlas.database" {
+
+    class ConexaoBanco <<banco>> {
+        .. Configuração & Estado ..
+        - {static} URL: String = "jdbc:sqlite:database/atlas.db" {readOnly}
+        - {static} conexao: ConnectionSource
+        -- Ciclo de Vida da Conexão --
+        + {static} conectar(): void
+        + {static} getConexao(): ConnectionSource
+        + {static} fechar(): void
+        -- Manutenção & Migração de Tabelas --
+        + {static} atualizarTabelaFuncionario(): void
+        + {static} atualizarTabelaComanda(): void
+        + {static} atualizarTabelaMesa(): void
+        + {static} atualizarTabelaItemSolicitado(): void
+    }
+
+    note bottom of ConexaoBanco
+        <b>Gerenciador Central SQLite + ORMLite</b>
+        Mantém uma instância única de ""ConnectionSource""
+        e sincroniza a estrutura das tabelas na inicialização.
+    end note
+}
+
+footer Atlas
+@enduml

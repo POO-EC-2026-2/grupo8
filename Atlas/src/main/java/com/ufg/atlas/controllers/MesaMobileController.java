@@ -12,6 +12,7 @@ import com.ufg.atlas.modelos.PedidoCozinha;
 import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.MesaService;
+import com.ufg.atlas.modelos.NivelAcesso;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -95,7 +96,7 @@ public class MesaMobileController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Card_Mobile_Pedidos.fxml"));
         Parent card = loader.load();
         CardPedidoMobileController cardController = loader.getController();
-        cardController.exibirPedido(new PedidoCozinha(comanda, itemSolicitadoDao.listByComanda(comanda.obterId())));
+        cardController.exibirPedido(new PedidoCozinha(comanda, itemSolicitadoDao.ListarPorComanda(comanda.obterId())));
         cardsPedidos.getChildren().add(card);
     }
 
@@ -136,6 +137,12 @@ public class MesaMobileController {
                 return;
             }
             comandaService.solicitarPreConta(funcionario, comanda);
+            try {
+                new ImpressoraController(itemSolicitadoDao).imprimirConta(comanda);
+            } catch (Exception erroImpressao) {
+                mostrarAviso("A pré-conta foi solicitada, mas não foi possível imprimir a conta: "
+                        + erroImpressao.getMessage());
+            }
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;
@@ -164,13 +171,18 @@ public class MesaMobileController {
             mostrarErro("Nenhuma mesa foi carregada.");
             return;
         }
-        if (!(funcionario instanceof Garcom)) {
-            mostrarAviso("Apenas garçons podem abrir a mesa.");
+        if (funcionario == null || funcionario.obterNivel() == null
+                || funcionario.obterNivel().ordinal() < NivelAcesso.NIVEL_2.ordinal()) {
+            mostrarErro("O funcionário não possui o nível de acesso necessário (NIVEL_2 ou superior) para abrir a mesa.");
             return;
         }
         try {
             Mesa mesa = mesaService.buscarPorNumero(funcionario, numeroMesa);
-            comandaService.abrirComanda((Garcom) funcionario, mesa);
+            if (mesa == null) {
+                mostrarErro("Mesa " + numeroMesa + " não encontrada.");
+                return;
+            }
+            comandaService.abrirComanda(funcionario, mesa);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
             return;

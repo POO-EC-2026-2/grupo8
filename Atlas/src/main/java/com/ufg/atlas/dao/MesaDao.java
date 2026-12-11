@@ -15,25 +15,25 @@ public class MesaDao {
     public MesaDao(ConnectionSource conexao) throws SQLException {
         dao = DaoManager.createDao(conexao, Mesa.class);
     }
-    public void create(Mesa mesa) throws SQLException {
+    public void criar(Mesa mesa) throws SQLException {
         dao.create(mesa);
     }
     
-    public List<Mesa> listAll() throws SQLException {
+    public List<Mesa> ListarTodos() throws SQLException {
         return dao.queryForAll();
     }
     
-    public List<Mesa> findByName(String nome) throws SQLException {
+    public List<Mesa> acharPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .query();
     }
-    public void update(Mesa mesa) throws SQLException {
+    public void atualizar(Mesa mesa) throws SQLException {
         dao.update(mesa);
     }
     
-    public void delete(int id) throws SQLException {
+    public void deletar(int id) throws SQLException {
         dao.deleteById(id);
     }
 }

@@ -1,6 +1,5 @@
-# ATLAS
+<p align="center"><img src="Imagens/banner_readme.png" alt="ATLAS" width="100%"></p>
 
-Sistema de Gerenciamento de Pedidos para Restaurantes
 
 ## Participantes:
 
@@ -10,7 +9,7 @@ Sistema de Gerenciamento de Pedidos para Restaurantes
 
 [João Gabriel Borges Uchoa](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio%20individual%20-%20Joao%20Gabriel%20Uchoa.md) - backend, services
 
-[Lucas Póvoa Santiago](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio_individual_Lucas.md) - frontend
+[Lucas Póvoa Santiago](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio_individual_Lucas.md) - frontend/QA
 
 [Gabriel Gonçalves de Oliveira](https://github.com/POO-EC-2026-2/grupo8/blob/main/docs/Relat%C3%B3rios/Relat%C3%B3rio%20Individual%20-%20Gabriel%20Gonalves.md) - backend, services
 

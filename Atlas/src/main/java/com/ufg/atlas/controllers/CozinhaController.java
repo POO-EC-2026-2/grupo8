@@ -4,6 +4,8 @@ package com.ufg.atlas.controllers;
 
 import com.ufg.atlas.dao.FuncionarioDao;
 import com.ufg.atlas.database.ConexaoBanco;
+import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.PedidoCozinha;
 import com.ufg.atlas.services.AutenticacaoService;
 import com.ufg.atlas.services.PedidoService;
@@ -15,6 +17,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -27,26 +30,40 @@ import java.util.TimerTask;
 public class CozinhaController {
 
     @FXML
-    private FlowPane painelPedidos;
+    private TilePane painelPedidos;
 
     @FXML
     private Label lblUltimoPedido;
 
+    @FXML
+    private Label lblPedidosProntos;
+
+    @FXML
+    private Label lblPedidosNaFila;
+
+    @FXML
+    private Label lblPedidosEmPreparo;
+
     private PedidoService pedidoService;
+    private Funcionario funcionario;
     private Timer timer;
     private boolean atualizacaoIniciada = false;
     private int ultimoIdMostrado = 0;
     
     private ArrayList<Integer> idsCards = new ArrayList<>();
     private ArrayList<Node> nosCards = new ArrayList<>();
-    private ArrayList<CardPedidoController> controllersCards = new ArrayList<>();
+    private ArrayList<CardCozinhaBarController> controllersCards = new ArrayList<>();
 
-    public void setPedidoService(PedidoService pedidoService){
+    public void definirPedidoService(PedidoService pedidoService){
         if (pedidoService == null) {
             throw new IllegalArgumentException("PedidoService nao pode ser nulo.");
         }
         this.pedidoService = pedidoService;
         iniciarAtualizacao();
+    }
+
+    public void definirFuncionario(Funcionario funcionario){
+        this.funcionario = funcionario;
     }
 
     public void iniciarAtualizacao(){
@@ -107,6 +124,7 @@ public class CozinhaController {
         if (pedidos == null){
             pedidos = new ArrayList<>();
         }
+        atualizarResumo(pedidos);
 
         ArrayList<Node> cardsParaMostrar = new ArrayList<>();
 
@@ -116,7 +134,7 @@ public class CozinhaController {
                 continue;
             }
 
-            int id = pedido.getId();
+            int id = pedido.obterId();
             if (id > ultimoIdMostrado){
                 ultimoIdMostrado = id;
             }
@@ -129,15 +147,15 @@ public class CozinhaController {
                 }
             }
 
-            CardPedidoController cardController = null;
+            CardCozinhaBarController cardController = null;
             Node noCard = null;
 
             if (posicaoExistente == -1){
                 try{
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/CardPedido.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/" + escolherCard(pedido)));
                     noCard = loader.load();
                     cardController = loader.getController();
-                    cardController.setAcaoClique(idPedido -> tratarCliqueNoCard(idPedido));
+                    cardController.definirPedidoService(pedidoService);
                     idsCards.add(id);
                     nosCards.add(noCard);
                     controllersCards.add(cardController);
@@ -162,17 +180,13 @@ public class CozinhaController {
 
             for (int j = 0; j < pedidos.size(); j++){
                 PedidoCozinha p = pedidos.get(j);
-                if (p != null && p.getId() == idSalvo){
+                if (p != null && p.obterId() == idSalvo){
                     aindaExiste = true;
                     break;
                 }
             }
 
             if (!aindaExiste){
-                CardPedidoController removido = controllersCards.get(i);
-                if (removido != null){
-                    removido.pararRelogio();
-                }
                 idsCards.remove(i);
                 nosCards.remove(i);
                 controllersCards.remove(i);
@@ -184,33 +198,38 @@ public class CozinhaController {
         atualizarRotulo(pedidos.size());
     }
 
-    private void tratarCliqueNoCard(int idPedido){
-        if (!atualizacaoIniciada){
-            return;
-        }
-
-        Thread threadClique = new Thread(() -> {
-            try{
-                pedidoService.avancarStatus(idPedido);
-                consultarPedidos();
-            }catch (SQLException e){
-                e.printStackTrace();
-                Platform.runLater(() -> {
-                    if (lblUltimoPedido != null){
-                        lblUltimoPedido.setText("Não foi possível atualizar o status do pedido #" + idPedido);
-                    }
-                });
-            }catch (Exception e){
-                e.printStackTrace();
-                Platform.runLater(() -> {
-                    if (lblUltimoPedido != null){
-                        lblUltimoPedido.setText("Não foi possível atualizar o status do pedido #" + idPedido);
-                    }
-                });
+    private void atualizarResumo(List<PedidoCozinha> pedidos) {
+        int prontos = 0;
+        int naFila = 0;
+        int emPreparo = 0;
+        for (PedidoCozinha pedido : pedidos) {
+            if (pedido == null || pedido.obterStatus() == null) {
+                continue;
             }
-        });
-        threadClique.setDaemon(true);
-        threadClique.start();
+            switch (pedido.obterStatus()) {
+                case PRONTO -> prontos++;
+                case PEDIDO, AGUARDANDO -> naFila++;
+                case EM_PREPARO, EM_PRODUCAO -> emPreparo++;
+                case CANCELADO -> { }
+            }
+        }
+        lblPedidosProntos.setText(String.valueOf(prontos));
+        lblPedidosNaFila.setText(String.valueOf(naFila));
+        lblPedidosEmPreparo.setText(String.valueOf(emPreparo));
+    }
+
+    private String escolherCard(PedidoCozinha pedido){
+        LocalizacaoMesa localizacao = null;
+        if (pedido.obterComanda() != null && pedido.obterComanda().obterMesa() != null){
+            localizacao = pedido.obterComanda().obterMesa().obterLocalizacao();
+        }
+        if (localizacao == LocalizacaoMesa.EXTERNA){
+            return "Interface_Card_CB_Externo.fxml";
+        }
+        if (localizacao == LocalizacaoMesa.EMPORIO){
+            return "Interface_Card_CB_Emporio.fxml";
+        }
+        return "Interface_Card_CB_Interno.fxml";
     }
 
     private void atualizarRotulo(int quantidadeExibida){
@@ -229,18 +248,6 @@ public class CozinhaController {
         if (timer != null){
             timer.cancel();
         }
-
-        if (Platform.isFxApplicationThread()){
-            for (int i = 0; i < controllersCards.size(); i++){
-                controllersCards.get(i).pararRelogio();
-            }
-        } else {
-            Platform.runLater(() -> {
-                for (int i = 0; i < controllersCards.size(); i++){
-                    controllersCards.get(i).pararRelogio();
-                }
-            });
-        }
     }
 
     public int getUltimoIdMostrado(){
@@ -254,9 +261,12 @@ public class CozinhaController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
             Parent tela = loader.load();
             LoginGarcomController loginController = loader.getController();
-            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
-            ((Stage) lblUltimoPedido.getScene().getWindow()).setTitle("Atlas — Login");
-            lblUltimoPedido.getScene().setRoot(tela);
+            AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
+            autenticacaoService.sair(funcionario);
+            loginController.definirAutenticacaoService(autenticacaoService);
+            Stage stage = (Stage) painelPedidos.getScene().getWindow();
+            stage.setTitle("Atlas — Login");
+            painelPedidos.getScene().setRoot(tela);
         }catch (Exception erro){
             mostrarErro(erro.getMessage());
         }

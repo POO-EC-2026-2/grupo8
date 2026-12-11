@@ -1,0 +1,81 @@
+package com.ufg.atlas.services;
+
+import com.ufg.atlas.dao.FuncionarioDao;
+import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.NivelAcesso;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class FuncionarioService {
+
+    private final FuncionarioDao funcionarioDao;
+
+
+    public FuncionarioService(FuncionarioDao funcionarioDao) {
+        if (funcionarioDao == null) {
+            throw new IllegalArgumentException("FuncionarioDao não pode ser nulo.");
+        }
+        this.funcionarioDao = funcionarioDao;
+    }
+
+
+    private void validarGerente(Funcionario operador) {
+        if (operador == null) {
+            throw new IllegalArgumentException("O funcionário não pode ser nulo.");
+        }
+        if (operador.obterNivel() != NivelAcesso.NIVEL_3) {
+            throw new SecurityException("Apenas o gerente pode ver o quadro de funcionários.");
+        }
+    }
+
+
+    public List<Funcionario> listarTodos(Funcionario operador) throws SQLException {
+        validarGerente(operador);
+        return funcionarioDao.ListarTodos();
+    }
+
+
+    public List<Funcionario> buscar(Funcionario operador, String termo) throws SQLException {
+        validarGerente(operador);
+        List<Funcionario> todos = funcionarioDao.ListarTodos();
+        if (termo == null || termo.trim().isEmpty()) {
+            return todos;
+        }
+        String texto = termo.trim().toLowerCase();
+        List<Funcionario> encontrados = new ArrayList<>();
+        for (Funcionario funcionario : todos) {
+            String nome = funcionario.obterNome() == null ? "" : funcionario.obterNome().toLowerCase();
+            String codigo = String.valueOf(funcionario.obterId());
+            if (nome.contains(texto) || codigo.equals(texto)) {
+                encontrados.add(funcionario);
+            }
+        }
+        return encontrados;
+    }
+
+
+    public int contarLogados(Funcionario operador) throws SQLException {
+        validarGerente(operador);
+        int quantidade = 0;
+        for (Funcionario funcionario : funcionarioDao.ListarTodos()) {
+            if (funcionario.estaLogado()) {
+                quantidade++;
+            }
+        }
+        return quantidade;
+    }
+
+
+    public int contarAusentes(Funcionario operador) throws SQLException {
+        validarGerente(operador);
+        int quantidade = 0;
+        for (Funcionario funcionario : funcionarioDao.ListarTodos()) {
+            if (!funcionario.estaLogado()) {
+                quantidade++;
+            }
+        }
+        return quantidade;
+    }
+}

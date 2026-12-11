@@ -45,12 +45,43 @@ public class IntermediariaGerenteController {
 
 
     @FXML
+    private void abrirQuadroFuncionarios() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_QuadroF.fxml"));
+            Parent tela = loader.load();
+            QuadroFuncionariosController quadroController = loader.getController();
+            quadroController.definirFuncionario(funcionario);
+            nomeGerente.getScene().setRoot(tela);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+    @FXML
+    private void abrirCardapio(){
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio_Gerente.fxml"));
+            Parent tela = loader.load();
+            CardapioController cardapioController = loader.getController();
+            cardapioController.definirFuncionario(funcionario);
+            cardapioController.ConfigurarModo(true);
+            nomeGerente.getScene().setRoot(tela);
+        }
+        catch(Exception erro){
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+
+    @FXML
     private void sair() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
             Parent tela = loader.load();
             LoginGarcomController loginController = loader.getController();
-            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
+            AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
+            autenticacaoService.sair(funcionario);
+            loginController.definirAutenticacaoService(autenticacaoService);
             ((Stage) nomeGerente.getScene().getWindow()).setTitle("Atlas — Login");
             nomeGerente.getScene().setRoot(tela);
         } catch (Exception erro) {

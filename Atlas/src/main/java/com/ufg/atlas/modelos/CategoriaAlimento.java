@@ -1,5 +1,11 @@
 package com.ufg.atlas.modelos;
 
 public enum CategoriaAlimento {
-    HAMBURGUER
+    HAMBURGUER,
+    PASTAS,
+    PIZZA,
+    PETISCO,
+    FRIOS,
+    PRATOS,
+    SOBREMESAS
 }
