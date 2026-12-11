@@ -14,6 +14,9 @@ import com.ufg.atlas.services.AutenticacaoService;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.MesaService;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +29,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,6 +76,7 @@ public class GarcomController {
     private MesaService mesaService;
     private ComandaService comandaService;
     private List<Comanda> comandasAbertas = new ArrayList<>();
+    private Timeline atualizacao;
 
 
     @FXML
@@ -118,6 +123,39 @@ public class GarcomController {
         }
         carregarTabela();
         atualizarContadores();
+        iniciarAtualizacao();
+    }
+
+
+    private void iniciarAtualizacao() {
+        atualizacao = new Timeline(new KeyFrame(Duration.seconds(10), evento -> Platform.runLater(() -> recarregarComandas())));
+        atualizacao.setCycleCount(Timeline.INDEFINITE);
+        atualizacao.play();
+    }
+
+
+    private void recarregarComandas() {
+        if (tabelaMesas.getScene() == null || tabelaMesas.getScene().getWindow() == null
+                || !tabelaMesas.getScene().getWindow().isShowing()) {
+            pararAtualizacao();
+            return;
+        }
+        try {
+            comandasAbertas = comandaService.listarAbertas(funcionario);
+        } catch (Exception erro) {
+            pararAtualizacao();
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        carregarTabela();
+        atualizarContadores();
+    }
+
+
+    public void pararAtualizacao() {
+        if (atualizacao != null) {
+            atualizacao.stop();
+        }
     }
 
 
@@ -247,6 +285,7 @@ public class GarcomController {
 
     @FXML
     private void sair() {
+        pararAtualizacao();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
             Parent tela = loader.load();

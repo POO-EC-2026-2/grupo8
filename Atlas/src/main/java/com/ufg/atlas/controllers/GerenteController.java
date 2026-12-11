@@ -13,6 +13,9 @@ import com.ufg.atlas.modelos.StatusMesa;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.MesaService;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -25,6 +28,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.FlowPane;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +64,7 @@ public class GerenteController {
     private MesaService mesaService;
     private ComandaService comandaService;
     private List<Comanda> comandasAbertas = new ArrayList<>();
+    private Timeline atualizacao;
 
 
     @FXML
@@ -94,6 +99,38 @@ public class GerenteController {
             return;
         }
         carregarMesas();
+        iniciarAtualizacao();
+    }
+
+
+    private void iniciarAtualizacao() {
+        atualizacao = new Timeline(new KeyFrame(Duration.seconds(10), evento -> Platform.runLater(() -> recarregarComandas())));
+        atualizacao.setCycleCount(Timeline.INDEFINITE);
+        atualizacao.play();
+    }
+
+
+    private void recarregarComandas() {
+        if (painelMesas.getScene() == null || painelMesas.getScene().getWindow() == null
+                || !painelMesas.getScene().getWindow().isShowing()) {
+            pararAtualizacao();
+            return;
+        }
+        try {
+            comandasAbertas = comandaService.listarAbertas(funcionario);
+        } catch (Exception erro) {
+            pararAtualizacao();
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        carregarMesas();
+    }
+
+
+    public void pararAtualizacao() {
+        if (atualizacao != null) {
+            atualizacao.stop();
+        }
     }
 
 
@@ -326,6 +363,7 @@ public class GerenteController {
 
     @FXML
     private void voltarInicio() {
+        pararAtualizacao();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Intermediaria_Gerente.fxml"));
             Parent tela = loader.load();
