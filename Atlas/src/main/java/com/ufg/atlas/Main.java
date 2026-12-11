@@ -109,10 +109,10 @@ public class Main extends Application {
             alimentoDao.criar(new Alimento("Peixe na Telha", "Peixe assado e servido na telha", 230.00, CategoriaAlimento.PRATOS, 1));
             alimentoDao.criar(new Alimento("Moqueca Robalo e Camarão", "Moqueca de robalo com camarões", 299.00, CategoriaAlimento.PRATOS, 1));
             alimentoDao.criar(new Alimento("Rigatoni a la Vodka", "Massa rigatoni com molho à base de vodka", 120.00, CategoriaAlimento.PASTAS, 1));
-            alimentoDao.criar(new Alimento("Raviolle de Mussarela de Búfala", "Ravioli recheado com mussarela de búfala", 89.00, CategoriaAlimento.PASTAS, 1));
+            alimentoDao.criar(new Alimento("Ravioli de Mussarela de Búfala", "Ravioli recheado com mussarela de búfala", 89.00, CategoriaAlimento.PASTAS, 1));
             alimentoDao.criar(new Alimento("Farfalle ao Grana Padano", "Massa farfalle com queijo Grana Padano", 115.00, CategoriaAlimento.PASTAS, 1));
             alimentoDao.criar(new Alimento("Filetto ao Brie", "Filé servido com queijo brie", 115.00, CategoriaAlimento.PRATOS, 1));
-            alimentoDao.criar(new Alimento("Fetuccine ao Vinho", "Fettuccine preparado com molho ao vinho", 125.00, CategoriaAlimento.PASTAS, 1));
+            alimentoDao.criar(new Alimento("Fettuccine ao Vinho", "Fettuccine preparado com molho ao vinho", 125.00, CategoriaAlimento.PASTAS, 1));
             alimentoDao.criar(new Alimento("Risotto do Cerrado", "Risoto inspirado em ingredientes do cerrado", 210.00, CategoriaAlimento.PRATOS, 1));
             alimentoDao.criar(new Alimento("Risotto de Camarão", "Risoto com camarões", 310.00, CategoriaAlimento.PRATOS, 1));
             
@@ -167,14 +167,19 @@ public class Main extends Application {
             alimentoDao.criar(new Alimento("Filé da Maria", "Sanduíche de filé da Maria", 55.00, CategoriaAlimento.HAMBURGUER, 1));
             alimentoDao.criar(new Alimento("Filé ao Catupiry", "Sanduíche de filé com Catupiry", 55.00, CategoriaAlimento.HAMBURGUER, 1));
             alimentoDao.criar(new Alimento("Filé ao Trio de Cogumelos", "Sanduíche de filé com trio de cogumelos", 58.00, CategoriaAlimento.HAMBURGUER, 1));
+            
+            alimentoDao.criar(new Alimento("Petit Gateau", "Sobremesa com sorvete, chocolate e maracujá", 30.00, CategoriaAlimento.SOBREMESAS, 1));
+            alimentoDao.criar(new Alimento("Petit Havana", "Sobremesa com sorvete, doce de leite e frutas vermelhas", 28.00, CategoriaAlimento.SOBREMESAS, 1));
+            alimentoDao.criar(new Alimento("Creme Brûlée", "Sobremesa", 26.00, CategoriaAlimento.SOBREMESAS, 1));
+            alimentoDao.criar(new Alimento("Creme de Mamão Papaya", "Sobremesa", 25.00, CategoriaAlimento.SOBREMESAS, 1));
         }
 
         BebidaDao bebidaDao = new BebidaDao(ConexaoBanco.getConexao());
         if (bebidaDao.ListarTodos().isEmpty()) {
-            bebidaDao.criar(new Bebida("Coca Cola lata", "350 ml", 9.00, CategoriaBebida.REFRIGERANTE));
-            bebidaDao.criar(new Bebida("Coca Cola Zero lata", "350 ml", 9.00, CategoriaBebida.REFRIGERANTE));
-            bebidaDao.criar(new Bebida("Guarana lata", "350 ml", 8.50, CategoriaBebida.REFRIGERANTE));
-            bebidaDao.criar(new Bebida("Guarana Zero lata", "350 ml", 8.50, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Coca-Cola lata", "350 ml", 9.00, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Coca-Cola Zero lata", "350 ml", 9.00, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Guaraná lata", "350 ml", 8.50, CategoriaBebida.REFRIGERANTE));
+            bebidaDao.criar(new Bebida("Guaraná Zero lata", "350 ml", 8.50, CategoriaBebida.REFRIGERANTE));
             bebidaDao.criar(new Bebida("Fanta Laranja lata", "350 ml", 7.50, CategoriaBebida.REFRIGERANTE));
             bebidaDao.criar(new Bebida("Fanta Uva lata", "350 ml", 7.50, CategoriaBebida.REFRIGERANTE));
             
@@ -206,12 +211,12 @@ public class Main extends Application {
             bebidaDao.criar(new Bebida("Chopp Amstel", "400 ml", 14.00, CategoriaBebida.ALCOOLICA));
             bebidaDao.criar(new Bebida("Chopp Heineken", "400 ml", 15.00, CategoriaBebida.ALCOOLICA));
             
-            bebidaDao.criar(new Bebida("Aperol Splitz", "Espumante, Aperol e Água com gás", 23.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Aperol Spritz", "Espumante, Aperol e Água com gás", 23.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Piña Colada", "Creme de Leite, Suco de Abacaxi, Rum, Leite de Coco e Coco Ralado", 25.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Mojito", "Rum, Limão, Hortelã e Água gaseificada", 22.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Dry Martini", "Martini Seco, Gin e Azeitona", 19.00, CategoriaBebida.DRINK));
-            bebidaDao.criar(new Bebida("Negroni", "Campari, Gin, Laranja e Vermuth Rasso", 25.00, CategoriaBebida.DRINK));
-            bebidaDao.criar(new Bebida("Caipirinha", "Limonada e Vodka", 20.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Negroni", "Campari, Gin, Laranja e Vermute Rosso", 25.00, CategoriaBebida.DRINK));
+            bebidaDao.criar(new Bebida("Caipirinha", "Cachaça, Limão e Açúcar", 20.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Moscow Mule", "Vodka, Limão, Xarope e Espuma de Gengibre e Simple Syrup", 25.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Amora Mule", "Vodka, Amora, Xarope e Espuma de Gengibre e Simple Syrup", 25.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Maracujá Mule", "Vodka, Maracujá, Xarope e Espuma de Gengibre e Simple Syrup", 25.00, CategoriaBebida.DRINK));
@@ -225,7 +230,7 @@ public class Main extends Application {
             bebidaDao.criar(new Bebida("JIJIJI CHENIN BLANC", "Argentino, Safra: 2022", 200.00, CategoriaBebida.VINHO_BRANCO));
             
             bebidaDao.criar(new Bebida("Crua Chan Malbec", "Argentino, Safra: 2020", 365.00, CategoriaBebida.VINHO_TINTO));
-            bebidaDao.criar(new Bebida("Vistalba Corte A", "Argentino, Safra 2018", 588.00, CategoriaBebida.VINHO_TINTO));
+            bebidaDao.criar(new Bebida("Vistalba Corte A", "Argentino, Safra: 2018", 588.00, CategoriaBebida.VINHO_TINTO));
             bebidaDao.criar(new Bebida("La Consulta Malbec", "Argentino, Safra: 2024", 126.00, CategoriaBebida.VINHO_TINTO));
         }
     }
