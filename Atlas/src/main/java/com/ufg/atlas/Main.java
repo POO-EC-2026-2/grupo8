@@ -157,6 +157,14 @@ public class Main extends Application {
             bebidaDao.criar(new Bebida("Gin Tropical", "Gin, Água Tônica, Polpa de Maracujá e Cítricos", 35.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Fitzgerald", "Gin Tanqueray, Limão Siciliano e Bitter Angostura", 37.00, CategoriaBebida.DRINK));
             bebidaDao.criar(new Bebida("Tanqueray Rose", "Gin Tanqueray, Morango, Laranja, Alecrim e Tônica Rose", 36.00, CategoriaBebida.DRINK));
+
+            bebidaDao.criar(new Bebida("Temporada Chardonnay", "Argentino, Safra: 2024", 117.00, CategoriaBebida.VINHO_BRANCO));
+            bebidaDao.criar(new Bebida("Otra Piel Gen Del Alma Chardonnay", "Argentino, Safra: 2023", 464.00, CategoriaBebida.VINHO_BRANCO));
+            bebidaDao.criar(new Bebida("JIJIJI CHENIN BLANC", "Argentino, Safra: 2022", 200.00, CategoriaBebida.VINHO_BRANCO));
+            
+            bebidaDao.criar(new Bebida("Crua Chan Malbec", "Argentino, Safra: 2020", 365.00, CategoriaBebida.VINHO_TINTO));
+            bebidaDao.criar(new Bebida("Vistalba Corte A", "Argentino, Safra 2018", 588.00, CategoriaBebida.VINHO_TINTO));
+            bebidaDao.criar(new Bebida("La Consulta Malbec", "Argentino, Safra: 2024", 126.00, CategoriaBebida.VINHO_TINTO));
         }
     }
 
