@@ -80,7 +80,7 @@ public class GarcomController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         colunaNumero.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterNumero())));
         colunaLocalizacao.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterLocalizacao())));
         colunaEstado.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterStatus())));

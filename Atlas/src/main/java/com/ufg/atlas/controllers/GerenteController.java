@@ -68,7 +68,7 @@ public class GerenteController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         comboEstados.getItems().addAll(StatusMesa.values());
         comboLocalizacao.getItems().addAll(LocalizacaoMesa.values());
     }

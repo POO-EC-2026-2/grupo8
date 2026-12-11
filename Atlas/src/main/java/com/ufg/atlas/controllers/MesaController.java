@@ -85,7 +85,7 @@ public class MesaController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         configurarColunas(colunaCozinhaProduto, colunaCozinhaQuantidade, colunaCozinhaSubtotal);
         configurarColunas(colunaBarProduto, colunaBarQuantidade, colunaBarSubtotal);
     }

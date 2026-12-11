@@ -57,7 +57,7 @@ public class GarcomMobileController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         exemploInterna.setVisible(false);
         exemploExterna.setVisible(false);
         exemploEmporio.setVisible(false);

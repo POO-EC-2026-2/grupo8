@@ -44,7 +44,7 @@ public class MesaMobileController {
 
 
     @FXML
-    public void inicializar() {
+    public void initialize() {
         exemploPedido.setVisible(false);
     }
 
