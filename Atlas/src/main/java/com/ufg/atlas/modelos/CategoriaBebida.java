@@ -5,5 +5,7 @@ public enum CategoriaBebida {
     DRINK,
     REFRIGERANTE,
     AGUA,
-    SUCO_NATURAL
+    SUCO_NATURAL,
+    VINHO_BRANCO,
+    VINHO_TINTO
 }
