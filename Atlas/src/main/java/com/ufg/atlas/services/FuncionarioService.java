@@ -98,6 +98,9 @@ public class FuncionarioService {
         if (email == null || email.trim().isEmpty()) {
             throw new IllegalArgumentException("O e-mail do funcionário não pode ser vazio.");
         }
+        if (!emailValido(email.trim())) {
+            throw new IllegalArgumentException("Informe um e-mail válido.");
+        }
         if (senha == null || senha.length() < 8) {
             throw new IllegalArgumentException("A senha precisa ter pelo menos 8 caracteres.");
         }
@@ -120,13 +123,20 @@ public class FuncionarioService {
         if (alvo.obterId() == operador.obterId()) {
             throw new IllegalArgumentException("O gerente não pode excluir o próprio cadastro.");
         }
-        if (alvo.estaLogado()) {
-            throw new IllegalArgumentException("Não é possível excluir um funcionário que está logado.");
-        }
         if (temComandaAberta(alvo)) {
             throw new IllegalStateException("O funcionário tem comanda aberta. Feche a comanda antes de excluir o cadastro.");
         }
         funcionarioDao.deletar(alvo.obterId());
+    }
+
+
+    private boolean emailValido(String email) {
+        int arroba = email.indexOf('@');
+        if (arroba <= 0 || arroba != email.lastIndexOf('@') || email.contains(" ")) {
+            return false;
+        }
+        String dominio = email.substring(arroba + 1);
+        return dominio.indexOf('.') > 0 && !dominio.endsWith(".");
     }
 
 
