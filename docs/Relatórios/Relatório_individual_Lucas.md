@@ -23,10 +23,15 @@ Todo o desenvolvimento foi realizado em Java, utilizando ferramentas e tecnologi
 Assim, dentre todas as minhas realizações durante o projeto, as principais consistem em:
 
 ![Commit 1](Imagens/Commits1.png)
+--
 ![Commit 2](Imagens/Commits2.png)
+--
 ![Commit 3](Imagens/Commits3.png)
+--
 ![Commit 4](Imagens/Commits4.png)
+--
 ![Commit 5](Imagens/Commits5.png)
+--
 ![Commit 6](Imagens/Commits6.png)
 
 
