@@ -57,6 +57,9 @@ public class QuadroFuncionariosController {
     @FXML
     private TableColumn<Funcionario, String> colunaLocalizacao;
 
+    @FXML
+    private TableColumn<Funcionario, String> colunaSituacao;
+
     private Funcionario funcionario;
     private FuncionarioService funcionarioService;
 
@@ -68,6 +71,7 @@ public class QuadroFuncionariosController {
         colunaNome.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().obterNome()));
         colunaCodigo.setCellValueFactory(celula -> new SimpleStringProperty(String.valueOf(celula.getValue().obterId())));
         colunaLocalizacao.setCellValueFactory(celula -> new SimpleStringProperty(nomeCargo(celula.getValue().obterNivel())));
+        colunaSituacao.setCellValueFactory(celula -> new SimpleStringProperty(celula.getValue().estaLogado() ? "Logado" : "Ausente"));
     }
 
 
@@ -182,7 +186,11 @@ public class QuadroFuncionariosController {
         Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacao.setTitle("Excluir funcionário");
         confirmacao.setHeaderText(null);
-        confirmacao.setContentText("Excluir o cadastro de " + selecionado.obterNome() + "?");
+        if (selecionado.estaLogado()) {
+            confirmacao.setContentText(selecionado.obterNome() + " aparece como logado no sistema. Excluir o cadastro mesmo assim?");
+        } else {
+            confirmacao.setContentText("Excluir o cadastro de " + selecionado.obterNome() + "?");
+        }
         Optional<ButtonType> resposta = confirmacao.showAndWait();
         if (!resposta.isPresent() || resposta.get() != ButtonType.OK) {
             return;

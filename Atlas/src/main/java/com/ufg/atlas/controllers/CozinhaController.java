@@ -95,14 +95,12 @@ public class CozinhaController {
             List<PedidoCozinha> pedidos = pedidoService.buscarPedidosRecentes();
             Platform.runLater(() -> mostrarPedidos(pedidos));
         }catch (SQLException e){
-            e.printStackTrace();
             Platform.runLater(() -> {
                 if (lblUltimoPedido != null){
                     lblUltimoPedido.setText("Não foi possível atualizar os pedidos. Tentando novamente");
                 }
             });
         } catch (Exception e){
-            e.printStackTrace();
             Platform.runLater(() -> {
                 if (lblUltimoPedido != null){
                     lblUltimoPedido.setText("Não foi possivel atualizar os pedidos. Tentando novamente");
@@ -160,10 +158,8 @@ public class CozinhaController {
                     nosCards.add(noCard);
                     controllersCards.add(cardController);
                 } catch (IOException e){
-                    e.printStackTrace();
                     continue;
                 } catch (Exception e){
-                    e.printStackTrace();
                     continue;
                 }
             }else{

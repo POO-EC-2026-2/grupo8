@@ -63,8 +63,8 @@ public class IntermediariaGerenteController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cardapio_Gerente.fxml"));
             Parent tela = loader.load();
             CardapioController cardapioController = loader.getController();
+            cardapioController.configurarModo(true);
             cardapioController.definirFuncionario(funcionario);
-            cardapioController.ConfigurarModo(true);
             nomeGerente.getScene().setRoot(tela);
         }
         catch(Exception erro){

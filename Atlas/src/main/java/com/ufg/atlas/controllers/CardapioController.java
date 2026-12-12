@@ -158,17 +158,16 @@ public class CardapioController {
         }
     }
 
-    public void ConfigurarModo(boolean gerenciamento){
+    public void configurarModo(boolean gerenciamento){
         this.modoGerenciamento = gerenciamento;
-        identificacaoMesa.setText("Gerenciamento do catálogo");
 
-        botaoAdicionarProduto.setDisable(gerenciamento == false);
-        botaoRemoverProduto.setDisable(gerenciamento == false);
-        botaoRemoverItem.setDisable(gerenciamento == true);
-        botaoConfirmarPedido.setDisable(gerenciamento == true);
-        tabelaEscolhidos.setDisable(gerenciamento == true);
+        botaoAdicionarProduto.setDisable(!gerenciamento);
+        botaoRemoverProduto.setDisable(!gerenciamento);
+        botaoRemoverItem.setDisable(gerenciamento);
+        botaoConfirmarPedido.setDisable(gerenciamento);
+        tabelaEscolhidos.setDisable(gerenciamento);
 
-        if (gerenciamento == true){
+        if (gerenciamento){
             identificacaoMesa.setText("Gerenciamento do catálogo");
         }
     }
@@ -231,7 +230,7 @@ public class CardapioController {
     @FXML
     private void voltarMesa() {
         try {
-            if (modoGerenciamento == true){
+            if (modoGerenciamento){
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Intermediaria_Gerente.fxml"));
                 Parent tela = loader.load();
                 IntermediariaGerenteController controller = loader.getController();
@@ -258,7 +257,7 @@ public class CardapioController {
         Node card = loader.load();
         CardItemCardapioController cardController = loader.getController();
         cardController.exibirProduto(produto);
-        if (modoGerenciamento == false){
+        if (!modoGerenciamento){
         cardController.definirAcaoClique(produtoClicado -> adicionarProduto(produtoClicado));
         }
         return card;

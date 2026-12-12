@@ -65,6 +65,7 @@ public class GerenteController {
     private ComandaService comandaService;
     private List<Comanda> comandasAbertas = new ArrayList<>();
     private Timeline atualizacao;
+    private Integer mesaBuscada;
 
 
     @FXML
@@ -118,12 +119,27 @@ public class GerenteController {
         }
         try {
             comandasAbertas = comandaService.listarAbertas(funcionario);
+            mostrarIcones(listarMesasDaTela());
         } catch (Exception erro) {
             pararAtualizacao();
             mostrarErro(erro.getMessage());
-            return;
         }
-        carregarMesas();
+    }
+
+
+    private List<Mesa> listarMesasDaTela() throws Exception {
+        if (mesaBuscada != null) {
+            List<Mesa> encontrada = new ArrayList<>();
+            Mesa mesa = mesaService.buscarPorNumero(funcionario, mesaBuscada);
+            if (mesa != null) {
+                encontrada.add(mesa);
+            }
+            return encontrada;
+        }
+        if (comboEstados.getValue() != null || comboLocalizacao.getValue() != null) {
+            return mesaService.listarComFiltros(funcionario, comboEstados.getValue(), comboLocalizacao.getValue());
+        }
+        return mesaService.listarTodas(funcionario);
     }
 
 
@@ -164,7 +180,7 @@ public class GerenteController {
                 return;
             }
         }
-        atualizarContadores(mesas);
+        atualizarContadores();
     }
 
 
@@ -189,7 +205,14 @@ public class GerenteController {
     }
 
 
-    private void atualizarContadores(List<Mesa> mesas) {
+    private void atualizarContadores() {
+        List<Mesa> mesas;
+        try {
+            mesas = mesaService.listarTodas(funcionario);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+            return;
+        }
         int livres = 0;
         int ocupadas = 0;
         int preConta = 0;
@@ -229,6 +252,8 @@ public class GerenteController {
             mostrarErro("A tela ainda não recebeu o funcionário.");
             return;
         }
+        mesaBuscada = null;
+        campoNumeroMesa.clear();
         try {
             List<Mesa> mesas = mesaService.listarComFiltros(funcionario, comboEstados.getValue(), comboLocalizacao.getValue());
             mostrarIcones(mesas);
@@ -257,6 +282,7 @@ public class GerenteController {
                 mostrarAviso("Mesa " + numero + " não encontrada.");
                 return;
             }
+            mesaBuscada = numero;
             List<Mesa> encontrada = new ArrayList<>();
             encontrada.add(mesa);
             mostrarIcones(encontrada);
@@ -268,6 +294,7 @@ public class GerenteController {
 
     @FXML
     private void limparFiltros() {
+        mesaBuscada = null;
         comboEstados.setValue(null);
         comboLocalizacao.setValue(null);
         campoNumeroMesa.clear();
