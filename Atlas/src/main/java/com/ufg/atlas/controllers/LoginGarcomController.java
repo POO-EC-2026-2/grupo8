@@ -79,7 +79,11 @@ public class LoginGarcomController {
                     "Atlas — Gerente",
                     controller -> ((IntermediariaGerenteController) controller)
                             .definirFuncionario(new Gerente(funcionario.obterId(), funcionario.obterNome())));
-            case NIVEL_0 -> mensagemErro.setText("Este funcionário ainda não tem acesso ao sistema.");
+            case NIVEL_0 -> {
+                autenticacaoService.sair(funcionario);
+                mensagemErro.setText("Este funcionário ainda não tem acesso ao sistema.");
+                return;
+            }
         }
         registrarFechamento(stage, funcionario);
     }

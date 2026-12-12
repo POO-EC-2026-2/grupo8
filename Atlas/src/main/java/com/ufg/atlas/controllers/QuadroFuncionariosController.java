@@ -1,5 +1,6 @@
 package com.ufg.atlas.controllers;
 
+import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.FuncionarioDao;
 import com.ufg.atlas.database.ConexaoBanco;
 import com.ufg.atlas.modelos.Funcionario;
@@ -73,7 +74,8 @@ public class QuadroFuncionariosController {
     public void definirFuncionario(Funcionario funcionario) {
         this.funcionario = funcionario;
         try {
-            funcionarioService = new FuncionarioService(new FuncionarioDao(ConexaoBanco.getConexao()));
+            funcionarioService = new FuncionarioService(new FuncionarioDao(ConexaoBanco.getConexao()),
+                    new ComandaDao(ConexaoBanco.getConexao()));
             lblTotal.setText(String.valueOf(funcionarioService.listarTodos(funcionario).size()));
             lblLogados.setText(String.valueOf(funcionarioService.contarLogados(funcionario)));
             lblAusentes.setText(String.valueOf(funcionarioService.contarAusentes(funcionario)));

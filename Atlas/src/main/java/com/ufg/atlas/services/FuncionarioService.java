@@ -1,8 +1,11 @@
 package com.ufg.atlas.services;
 
+import com.ufg.atlas.dao.ComandaDao;
 import com.ufg.atlas.dao.FuncionarioDao;
+import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.NivelAcesso;
+import com.ufg.atlas.modelos.StatusComanda;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -11,13 +14,20 @@ import java.util.List;
 public class FuncionarioService {
 
     private final FuncionarioDao funcionarioDao;
+    private final ComandaDao comandaDao;
 
 
     public FuncionarioService(FuncionarioDao funcionarioDao) {
+        this(funcionarioDao, null);
+    }
+
+
+    public FuncionarioService(FuncionarioDao funcionarioDao, ComandaDao comandaDao) {
         if (funcionarioDao == null) {
             throw new IllegalArgumentException("FuncionarioDao não pode ser nulo.");
         }
         this.funcionarioDao = funcionarioDao;
+        this.comandaDao = comandaDao;
     }
 
 
@@ -88,8 +98,8 @@ public class FuncionarioService {
         if (email == null || email.trim().isEmpty()) {
             throw new IllegalArgumentException("O e-mail do funcionário não pode ser vazio.");
         }
-        if (senha == null || senha.trim().isEmpty()) {
-            throw new IllegalArgumentException("A senha do funcionário não pode ser vazia.");
+        if (senha == null || senha.length() < 8) {
+            throw new IllegalArgumentException("A senha precisa ter pelo menos 8 caracteres.");
         }
         if (nivel == null) {
             throw new IllegalArgumentException("Escolha o cargo do funcionário.");
@@ -113,6 +123,25 @@ public class FuncionarioService {
         if (alvo.estaLogado()) {
             throw new IllegalArgumentException("Não é possível excluir um funcionário que está logado.");
         }
+        if (temComandaAberta(alvo)) {
+            throw new IllegalStateException("O funcionário tem comanda aberta. Feche a comanda antes de excluir o cadastro.");
+        }
         funcionarioDao.deletar(alvo.obterId());
+    }
+
+
+    private boolean temComandaAberta(Funcionario funcionario) throws SQLException {
+        if (comandaDao == null) {
+            return false;
+        }
+        for (Comanda comanda : comandaDao.ListarTodos()) {
+            boolean aberta = comanda.obterStatus() == StatusComanda.ABERTA
+                    || comanda.obterStatus() == StatusComanda.PAGAMENTO_PENDENTE;
+            if (aberta && comanda.obterFuncionario() != null
+                    && comanda.obterFuncionario().obterId() == funcionario.obterId()) {
+                return true;
+            }
+        }
+        return false;
     }
 }
