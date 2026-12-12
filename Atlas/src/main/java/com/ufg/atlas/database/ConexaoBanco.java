@@ -103,6 +103,7 @@ import java.sql.SQLException;
         public static void atualizarTabelaItemSolicitado() throws SQLException {
             boolean temAlimento = false;
             boolean temBebida = false;
+            boolean temEnviadoCozinhaEm = false;
             try (var jdbc = DriverManager.getConnection(URL);
                  var consulta = jdbc.createStatement()) {
                 try (ResultSet colunas = consulta.executeQuery("PRAGMA table_info(itens_solicitados_comanda)")) {
@@ -110,6 +111,7 @@ import java.sql.SQLException;
                         String nome = colunas.getString("name");
                         temAlimento |= "alimento_id".equalsIgnoreCase(nome);
                         temBebida |= "bebida_id".equalsIgnoreCase(nome);
+                        temEnviadoCozinhaEm |= "enviadoCozinhaEm".equalsIgnoreCase(nome);
                     }
                 }
                 if (!temAlimento) {
@@ -117,6 +119,9 @@ import java.sql.SQLException;
                 }
                 if (!temBebida) {
                     consulta.executeUpdate("ALTER TABLE itens_solicitados_comanda ADD COLUMN bebida_id INTEGER");
+                }
+                if (!temEnviadoCozinhaEm) {
+                    consulta.executeUpdate("ALTER TABLE itens_solicitados_comanda ADD COLUMN enviadoCozinhaEm BIGINT NOT NULL DEFAULT 0");
                 }
             }
         }

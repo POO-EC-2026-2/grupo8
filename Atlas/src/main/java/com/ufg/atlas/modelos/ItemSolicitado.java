@@ -25,6 +25,9 @@ public class ItemSolicitado {
     @DatabaseField(canBeNull = false, dataType = DataType.INTEGER)
     private int quantidade;
 
+    @DatabaseField(canBeNull = false, defaultValue = "0")
+    private long enviadoCozinhaEm;
+
     public ItemSolicitado() {
     }
 
@@ -92,6 +95,17 @@ public class ItemSolicitado {
             throw new IllegalArgumentException("A quantidade solicitada deve ser maior que zero.");
         }
         this.quantidade = quantidade;
+    }
+
+    public long obterEnviadoCozinhaEm() {
+        return enviadoCozinhaEm;
+    }
+
+    public void definirEnviadoCozinhaEm(long enviadoCozinhaEm) {
+        if (enviadoCozinhaEm < 0) {
+            throw new IllegalArgumentException("O horário de envio para a cozinha não pode ser negativo.");
+        }
+        this.enviadoCozinhaEm = enviadoCozinhaEm;
     }
 
     public double calcularTotal() {

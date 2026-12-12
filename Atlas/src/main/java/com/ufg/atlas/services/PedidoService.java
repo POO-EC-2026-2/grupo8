@@ -11,6 +11,7 @@ import com.ufg.atlas.modelos.Bebida;
 import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.PedidoCozinha;
+import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.modelos.StatusPedidoCozinha;
 
 import java.sql.SQLException;
@@ -46,6 +47,11 @@ public class PedidoService{
             if (comanda.obterEnviadaCozinhaEm() <= 0) {
                 continue;
             }
+            boolean aberta = comanda.obterStatus() == StatusComanda.ABERTA
+                    || comanda.obterStatus() == StatusComanda.PAGAMENTO_PENDENTE;
+            if (!aberta || comanda.obterStatusCozinha() == StatusPedidoCozinha.CANCELADO) {
+                continue;
+            }
             comandasEnviadas.add(comanda);
         }
         comandasEnviadas.sort((a, b) -> Integer.compare(b.obterId(), a.obterId()));
@@ -54,11 +60,19 @@ public class PedidoService{
             if (pedidos.size() == QUANTIDADE_PEDIDOS_TELA) {
                 break;
             }
+            List<ItemSolicitado> todos = new ArrayList<>();
             List<ItemSolicitado> alimentos = new ArrayList<>();
             for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
-                if (item.obterProduto() instanceof Alimento || item.obterProduto() instanceof Bebida) {
+                if (!(item.obterProduto() instanceof Alimento) && !(item.obterProduto() instanceof Bebida)) {
+                    continue;
+                }
+                todos.add(item);
+                if (item.obterEnviadoCozinhaEm() == comanda.obterEnviadaCozinhaEm()) {
                     alimentos.add(item);
                 }
+            }
+            if (alimentos.isEmpty()) {
+                alimentos = todos;
             }
             if (alimentos.isEmpty()) {
                 continue;
@@ -71,8 +85,15 @@ public class PedidoService{
 
     public void enviarParaCozinha(int idComanda) throws SQLException{
         Comanda comanda = exigirComanda(idComanda);
+        long agora = System.currentTimeMillis();
 
-        comanda.definirEnviadaCozinhaEm(System.currentTimeMillis());
+        for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(idComanda)) {
+            if (item.obterEnviadoCozinhaEm() == 0) {
+                item.definirEnviadoCozinhaEm(agora);
+                itemSolicitadoDao.atualizar(item);
+            }
+        }
+        comanda.definirEnviadaCozinhaEm(agora);
         comanda.definirStatusCozinha(StatusPedidoCozinha.PEDIDO);
         comandaDao.atualizar(comanda);
     }

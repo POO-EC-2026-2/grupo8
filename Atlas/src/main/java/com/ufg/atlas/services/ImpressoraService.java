@@ -16,6 +16,7 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -54,6 +55,9 @@ public class ImpressoraService {
         if (itens == null || itens.isEmpty()) {
             throw new IllegalArgumentException("O pedido precisa ter pelo menos um item.");
         }
+        if (!impressoraConectada(IMPRESSORA_COZINHA)) {
+            return;
+        }
         try (FileOutputStream fluxo = new FileOutputStream(IMPRESSORA_COZINHA);
              EscPos impressora = new EscPos(fluxo)) {
             imprimirCabecalho(impressora);
@@ -69,6 +73,9 @@ public class ImpressoraService {
 
     public void imprimirConta(Comanda comanda) throws IOException, SQLException {
         validarComanda(comanda);
+        if (!impressoraConectada(IMPRESSORA_CONTAS)) {
+            return;
+        }
         List<ItemSolicitado> itens = itemSolicitadoDao.ListarPorComanda(comanda.obterId());
         try (FileOutputStream fluxo = new FileOutputStream(IMPRESSORA_CONTAS);
              EscPos impressora = new EscPos(fluxo)) {
@@ -93,6 +100,10 @@ public class ImpressoraService {
             imprimirValor(impressora, "Total + gorjeta", total + gorjeta);
             imprimirRodape(impressora);
         }
+    }
+
+    private boolean impressoraConectada(String caminho) {
+        return new File(caminho).exists();
     }
 
     private void imprimirCabecalho(EscPos impressora) throws IOException {

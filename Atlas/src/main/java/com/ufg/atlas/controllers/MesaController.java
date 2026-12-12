@@ -12,6 +12,7 @@ import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.Mesa;
 import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.services.ComandaService;
+import com.ufg.atlas.services.ImpressoraService;
 import com.ufg.atlas.services.MesaService;
 
 import javafx.beans.property.SimpleStringProperty;
@@ -184,7 +185,7 @@ public class MesaController {
             }
             comandaService.solicitarPreConta(funcionario, comanda);
             try {
-                new ImpressoraController(itemSolicitadoDao).imprimirConta(comanda);
+                new ImpressoraService(itemSolicitadoDao).imprimirConta(comanda);
             } catch (Exception erroImpressao) {
                 mostrarAviso("A pré-conta foi solicitada, mas não foi possível imprimir a conta: "
                         + erroImpressao.getMessage());

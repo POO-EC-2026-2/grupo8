@@ -15,6 +15,7 @@ import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.modelos.StatusComanda;
 import com.ufg.atlas.services.CardapioService;
 import com.ufg.atlas.services.ComandaService;
+import com.ufg.atlas.services.ImpressoraService;
 import com.ufg.atlas.services.PedidoService;
 import com.ufg.atlas.modelos.NivelAcesso;
 
@@ -321,7 +322,7 @@ public class CardapioController {
             }
             pedidoService.enviarParaCozinha(comanda.obterId());
             try {
-                new ImpressoraController(new ItemSolicitadoDao(ConexaoBanco.getConexao()))
+                new ImpressoraService(new ItemSolicitadoDao(ConexaoBanco.getConexao()))
                         .imprimirPedidoCozinha(comanda, itensDoPedido);
             } catch (Exception erroImpressao) {
                 mostrarAviso("O pedido foi registrado, mas não foi possível imprimir a comanda da cozinha: "
