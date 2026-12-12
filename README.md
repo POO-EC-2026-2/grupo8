@@ -1,4 +1,4 @@
-<p align="center"><img src="Imagens/banner_readme.png" alt="ATLAS" width="100%"></p>
+<p align="center"><img src="docs/Relat%C3%B3rios/Imagens/atlas-banner-readme.png" alt="ATLAS" width="100%"></p>
 
 
 ## Participantes:
@@ -877,3 +877,5 @@ Mais detalhes sobre o conteúdo da pasta da aplicação estão no [README da pas
 | João Gabriel Borges Uchoa | Backend, services | [Relatório do João Gabriel](docs/Relat%C3%B3rios/Relat%C3%B3rio%20individual%20-%20Joao%20Gabriel%20Uchoa.md) |
 | Lucas Póvoa Santiago | Frontend, QA | [Relatório do Lucas](docs/Relat%C3%B3rios/Relat%C3%B3rio_Final_Individual_Lucas.md) |
 | Pither Mikael Gonçalves Duarte | Integração, controllers | [Relatório do Pither](docs/Relat%C3%B3rios/Relat%C3%B3rio%20individual%20-%20Pither%20Duarte.md) |
+
+<p align="center"><img src="docs/Relat%C3%B3rios/Imagens/atlas-footer.png" alt="ATLAS — Tenha tudo sob controle." width="100%"></p>
