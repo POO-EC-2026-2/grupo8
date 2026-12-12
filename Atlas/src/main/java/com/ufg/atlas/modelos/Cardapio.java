@@ -30,14 +30,4 @@ public class Cardapio {
     public ArrayList<Produto> obterProdutos() {
         return produtos;
     }
-
-    public void exibirProdutos() {
-        for (Produto produto : produtos) {
-            System.out.println(
-                    produto.obterId() + " - " +
-                            produto.obterNome() + " - R$ " +
-                            produto.obterPreco()
-            );
-        }
-    }
 }

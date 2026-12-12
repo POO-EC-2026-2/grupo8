@@ -16,7 +16,6 @@ import com.ufg.atlas.modelos.Funcionario;
 import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.LocalizacaoMesa;
 import com.ufg.atlas.modelos.Mesa;
-import com.ufg.atlas.modelos.Produto;
 import com.ufg.atlas.modelos.NivelAcesso;
 import com.ufg.atlas.services.AutenticacaoService;
 import javafx.application.Application;
@@ -238,7 +237,6 @@ public class Main extends Application {
     private void criarTabelas() throws Exception {
         TableUtils.createTableIfNotExists(ConexaoBanco.getConexao(), Mesa.class);
         TableUtils.createTableIfNotExists(ConexaoBanco.getConexao(), Funcionario.class);
-        TableUtils.createTableIfNotExists(ConexaoBanco.getConexao(), Produto.class);
         TableUtils.createTableIfNotExists(ConexaoBanco.getConexao(), Alimento.class);
         TableUtils.createTableIfNotExists(ConexaoBanco.getConexao(), Bebida.class);
         TableUtils.createTableIfNotExists(ConexaoBanco.getConexao(), Comanda.class);

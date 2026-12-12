@@ -22,8 +22,6 @@ import java.sql.SQLException;
             Files.createDirectories(Path.of("database"));
 
             conexao = new JdbcConnectionSource(URL);
-
-            System.out.println("Banco conectado com sucesso!");
         }
 
         public static ConnectionSource getConexao() {

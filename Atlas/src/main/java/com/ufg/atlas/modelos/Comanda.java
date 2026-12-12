@@ -9,7 +9,6 @@ import com.j256.ormlite.table.DatabaseTable;
 @DatabaseTable(tableName = "comandas")
 public class Comanda {
 
-    private static int proximoId = 1;
 
     @DatabaseField(generatedId = true)
     private int id;
@@ -50,7 +49,6 @@ public class Comanda {
             throw new SecurityException("Apenas funcionários de NIVEL_2 ou superior podem abrir/assumir uma comanda.");
         }
 
-        this.id = proximoId++;
         this.mesa = mesa;
         this.funcionario = funcionario;
         this.itens = new ArrayList<>();
