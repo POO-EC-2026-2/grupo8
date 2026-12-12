@@ -78,4 +78,26 @@ public class FuncionarioService {
         }
         return quantidade;
     }
+
+
+    public void cadastrar(Funcionario operador, String nome, String email, String senha, NivelAcesso nivel) throws SQLException {
+        validarGerente(operador);
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do funcionário não pode ser vazio.");
+        }
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("O e-mail do funcionário não pode ser vazio.");
+        }
+        if (senha == null || senha.trim().isEmpty()) {
+            throw new IllegalArgumentException("A senha do funcionário não pode ser vazia.");
+        }
+        if (nivel == null) {
+            throw new IllegalArgumentException("Escolha o cargo do funcionário.");
+        }
+        String emailNormalizado = AutenticacaoService.normalizarEmail(email);
+        if (funcionarioDao.acharPeloEmail(emailNormalizado) != null) {
+            throw new IllegalArgumentException("Já existe um funcionário com esse e-mail.");
+        }
+        funcionarioDao.criar(new Funcionario(nome.trim(), emailNormalizado, AutenticacaoService.gerarHash(senha), nivel));
+    }
 }

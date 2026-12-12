@@ -10,12 +10,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.util.List;
 
@@ -137,6 +140,27 @@ public class QuadroFuncionariosController {
         comboCargo.setValue(null);
         comboSituacao.setValue(null);
         buscar();
+    }
+
+
+    @FXML
+    private void abrirCadastroFuncionario() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Cadastro_Funcionario.fxml"));
+            Parent tela = loader.load();
+            CadastroFuncionarioController cadastroController = loader.getController();
+            cadastroController.definirFuncionario(funcionario);
+            Stage janela = new Stage();
+            janela.setTitle("Atlas — Cadastrar funcionário");
+            janela.initOwner(tabelaFuncionarios.getScene().getWindow());
+            janela.initModality(Modality.WINDOW_MODAL);
+            janela.setScene(new Scene(tela));
+            janela.showAndWait();
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        definirFuncionario(funcionario);
     }
 
 

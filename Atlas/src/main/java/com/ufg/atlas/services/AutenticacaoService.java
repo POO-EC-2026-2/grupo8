@@ -69,11 +69,11 @@ public class AutenticacaoService {
         funcionarioDao.criar(new Funcionario(nome.trim(), emailNormalizado, gerarHash(senha), nivel));
     }
 
-    private static String normalizarEmail(String email) {
+    public static String normalizarEmail(String email) {
         return Normalizer.normalize(email.trim(), Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
     }
 
-    private static String gerarHash(String senha) {
+    public static String gerarHash(String senha) {
         byte[] salt = new byte[TAMANHO_SALT];
         ALEATORIO.nextBytes(salt);
         byte[] hash = derivar(senha.toCharArray(), salt, ITERACOES);
