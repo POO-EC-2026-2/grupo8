@@ -100,4 +100,19 @@ public class FuncionarioService {
         }
         funcionarioDao.criar(new Funcionario(nome.trim(), emailNormalizado, AutenticacaoService.gerarHash(senha), nivel));
     }
+
+
+    public void excluir(Funcionario operador, Funcionario alvo) throws SQLException {
+        validarGerente(operador);
+        if (alvo == null) {
+            throw new IllegalArgumentException("Escolha o funcionário que será excluído.");
+        }
+        if (alvo.obterId() == operador.obterId()) {
+            throw new IllegalArgumentException("O gerente não pode excluir o próprio cadastro.");
+        }
+        if (alvo.estaLogado()) {
+            throw new IllegalArgumentException("Não é possível excluir um funcionário que está logado.");
+        }
+        funcionarioDao.deletar(alvo.obterId());
+    }
 }

@@ -12,6 +12,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -21,6 +22,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.util.List;
+import java.util.Optional;
 
 public class QuadroFuncionariosController {
 
@@ -165,6 +167,35 @@ public class QuadroFuncionariosController {
 
 
     @FXML
+    private void excluirFuncionario() {
+        if (funcionarioService == null) {
+            mostrarErro("A tela ainda não recebeu o funcionário.");
+            return;
+        }
+        Funcionario selecionado = tabelaFuncionarios.getSelectionModel().getSelectedItem();
+        if (selecionado == null) {
+            mostrarAviso("Selecione um funcionário na tabela.");
+            return;
+        }
+        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacao.setTitle("Excluir funcionário");
+        confirmacao.setHeaderText(null);
+        confirmacao.setContentText("Excluir o cadastro de " + selecionado.obterNome() + "?");
+        Optional<ButtonType> resposta = confirmacao.showAndWait();
+        if (!resposta.isPresent() || resposta.get() != ButtonType.OK) {
+            return;
+        }
+        try {
+            funcionarioService.excluir(funcionario, selecionado);
+        } catch (Exception erro) {
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        definirFuncionario(funcionario);
+    }
+
+
+    @FXML
     private void voltar() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Intermediaria_Gerente.fxml"));
@@ -181,6 +212,15 @@ public class QuadroFuncionariosController {
     private void mostrarErro(String mensagem) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setTitle("Erro");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensagem);
+        alerta.showAndWait();
+    }
+
+
+    private void mostrarAviso(String mensagem) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING);
+        alerta.setTitle("Aviso");
         alerta.setHeaderText(null);
         alerta.setContentText(mensagem);
         alerta.showAndWait();
