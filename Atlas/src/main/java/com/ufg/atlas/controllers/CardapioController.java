@@ -149,7 +149,7 @@ public class CardapioController {
             confirmacao.setTitle("Confirmar remoção");
             confirmacao.setHeaderText(null);
             if (confirmacao.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-                cardapioService.removerProduto(funcionario, produtoSelecionado.obterId());
+                cardapioService.removerProduto(funcionario, produtoSelecionado);
                 definirFuncionario(funcionario);
             }
         } catch (Exception erro) {
@@ -181,7 +181,7 @@ public class CardapioController {
             ComandaDao comandaDao = new ComandaDao(ConexaoBanco.getConexao());
             ItemSolicitadoDao itemSolicitadoDao = new ItemSolicitadoDao(ConexaoBanco.getConexao());
             MesaDao mesaDao = new MesaDao(ConexaoBanco.getConexao());
-            cardapioService = new CardapioService(alimentoDao, bebidaDao);
+            cardapioService = new CardapioService(alimentoDao, bebidaDao, comandaDao, itemSolicitadoDao);
             comandaService = new ComandaService(comandaDao, mesaDao, itemSolicitadoDao);
             pedidoService = new PedidoService(comandaDao, itemSolicitadoDao);
 
