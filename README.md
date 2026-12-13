@@ -746,9 +746,9 @@ grupo8/
 │   ├── DAO_UML                                              DAOs
 │   ├── Service_UML                                          services
 │   └── Controller_UML                                       controllers
-├── Imagens/                                                 banner e imagens dos relatórios
 ├── docs/
 │   └── Relatórios/                                          relatórios individuais dos integrantes
+│       └── Imagens/                                         banner, rodapé e imagens dos relatórios
 └── Atlas/                                                   aplicação Java
     ├── README.md                                            guia da pasta Atlas
     ├── pom.xml                                              dependências e configuração do Maven
