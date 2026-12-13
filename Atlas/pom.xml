@@ -46,6 +46,13 @@
             <version>3.54.1.0</version>
         </dependency>
 
+        <!-- Impressão ESC/POS em impressoras térmicas -->
+        <dependency>
+            <groupId>com.github.anastaciocintra</groupId>
+            <artifactId>escpos-coffee</artifactId>
+            <version>4.1.0</version>
+        </dependency>
+
     </dependencies>
 
     <build>

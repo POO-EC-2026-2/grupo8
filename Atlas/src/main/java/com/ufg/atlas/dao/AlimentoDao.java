@@ -15,32 +15,32 @@ public class AlimentoDao {
     public AlimentoDao(ConnectionSource conexao) throws SQLException {
         dao = DaoManager.createDao(conexao, Alimento.class);
     }
-    public void create(Alimento alimento) throws SQLException {
+    public void criar(Alimento alimento) throws SQLException {
         dao.create(alimento);
     }
 
-    public List<Alimento> listAll() throws SQLException {
+    public List<Alimento> ListarTodos() throws SQLException {
         return dao.queryForAll();
     }
 
-    public Alimento findOneByName(String nome) throws SQLException {
+    public Alimento acharUmPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .queryForFirst();
     }
 
-    public List<Alimento> findByName(String nome) throws SQLException {
+    public List<Alimento> acharPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .query();
     }
-    public void update(Alimento alimento) throws SQLException {
+    public void atualizar(Alimento alimento) throws SQLException {
         dao.update(alimento);
     }
 
-    public void delete(int id) throws SQLException {
+    public void deletar(int id) throws SQLException {
         dao.deleteById(id);
     }
 }

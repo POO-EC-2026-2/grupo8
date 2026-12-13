@@ -15,29 +15,29 @@ public class ComandaDao {
     public ComandaDao(ConnectionSource conexao) throws SQLException {
         dao = DaoManager.createDao(conexao, Comanda.class);
     }
-    public void create(Comanda comanda) throws SQLException {
+    public void criar(Comanda comanda) throws SQLException {
         dao.create(comanda);
     }
     
-    public List<Comanda> listAll() throws SQLException {
+    public List<Comanda> ListarTodos() throws SQLException {
         return dao.queryForAll();
     }
     
-    public List<Comanda> findByName(String nome) throws SQLException {
+    public List<Comanda> acharPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .query();
     }
 
-    public Comanda findOneByName(String nome) throws SQLException {
+    public Comanda acharUmPeloNome(String nome) throws SQLException {
     return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .queryForFirst();
     }
 
-    public List<Comanda> listLatest(int limite) throws SQLException {
+    public List<Comanda> ListarUltimo(int limite) throws SQLException {
     return dao.queryBuilder()
             .orderBy("id", false)
             .limit((long) limite)
@@ -46,11 +46,11 @@ public class ComandaDao {
     //usado para o display da cozinha
 
     
-    public void update(Comanda comanda) throws SQLException {
+    public void atualizar(Comanda comanda) throws SQLException {
         dao.update(comanda);
     }
     
-    public void delete(int id) throws SQLException {
+    public void deletar(int id) throws SQLException {
         dao.deleteById(id);
     }
 }

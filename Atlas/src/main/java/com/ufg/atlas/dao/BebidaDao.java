@@ -16,26 +16,26 @@ public class BebidaDao {
         dao = DaoManager.createDao(conexao, Bebida.class);
     }
 
-    public void create(Bebida bebida) throws SQLException{
+    public void criar(Bebida bebida) throws SQLException{
           dao.create(bebida);
     }
 
-    public List<Bebida> listAll() throws SQLException {
+    public List<Bebida> ListarTodos() throws SQLException {
         return dao.queryForAll();
     }
 
-    public List<Bebida> findByName(String nome) throws SQLException {
+    public List<Bebida> acharPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .query();
     }
 
-    public void update(Bebida bebida) throws SQLException {
+    public void atualizar(Bebida bebida) throws SQLException {
         dao.update(bebida);
     }
 
-    public void delete(int id) throws SQLException {
+    public void deletar(int id) throws SQLException {
         dao.deleteById(id);
     }
 }

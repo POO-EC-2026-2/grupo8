@@ -22,6 +22,9 @@ public class Funcionario {
     @DatabaseField(dataType = DataType.STRING)
     protected String senhaHash;
 
+    @DatabaseField(canBeNull = false, defaultValue = "false")
+    protected boolean logado;
+
     public Funcionario() {
     }
 
@@ -107,5 +110,13 @@ public class Funcionario {
             throw new IllegalArgumentException("O hash da senha não pode ser vazio.");
         }
         this.senhaHash = senhaHash;
+    }
+
+    public boolean estaLogado() {
+        return logado;
+    }
+
+    public void definirLogado(boolean logado) {
+        this.logado = logado;
     }
 }

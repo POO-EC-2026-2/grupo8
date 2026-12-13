@@ -15,15 +15,15 @@ public class FuncionarioDao {
     public FuncionarioDao(ConnectionSource conexao) throws SQLException {
         dao = DaoManager.createDao(conexao, Funcionario.class);
     }
-    public void create(Funcionario funcionario) throws SQLException {
+    public void criar(Funcionario funcionario) throws SQLException {
         dao.create(funcionario);
     }
 
-    public List<Funcionario> listAll() throws SQLException {
+    public List<Funcionario> ListarTodos() throws SQLException {
         return dao.queryForAll();
     }
 
-    public Funcionario findByEmail(String email) throws SQLException {
+    public Funcionario acharPeloEmail(String email) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .eq("email", email)
@@ -31,24 +31,24 @@ public class FuncionarioDao {
     }
 
 
-    public Funcionario findOneByName(String nome) throws SQLException {
+    public Funcionario acharUmPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .queryForFirst();
     }
 
-    public List<Funcionario> findByName(String nome) throws SQLException {
+    public List<Funcionario> acharPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .query();
     }
-    public void update(Funcionario funcionario) throws SQLException {
+    public void atualizar(Funcionario funcionario) throws SQLException {
         dao.update(funcionario);
     }
 
-    public void delete(int id) throws SQLException {
+    public void deletar(int id) throws SQLException {
         dao.deleteById(id);
     }
 }

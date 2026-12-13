@@ -1,0 +1,225 @@
+@startuml Service_UML
+set namespaceSeparator none
+top to bottom direction
+
+hide circle
+hide empty members
+hide <<group>> stereotype
+
+skinparam dpi 150
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1E293B
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 45
+skinparam padding 3
+
+skinparam title {
+    FontSize 18
+    FontColor #0F172A
+    FontStyle bold
+}
+
+skinparam header {
+    FontSize 11
+    FontColor #64748B
+}
+
+skinparam footer {
+    FontSize 10
+    FontColor #94A3B8
+}
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #CBD5E1
+    BorderThickness 1.5
+    FontColor #1E293B
+    FontStyle bold
+    FontSize 13
+    BackgroundColor<<group>> #FFFFFF
+    BorderColor<<group>> #E2E8F0
+    FontColor<<group>> #475569
+    FontSize<<group>> 12
+}
+
+skinparam class {
+    BackgroundColor #F4FDF9
+    HeaderBackgroundColor #D1FAE5
+    BorderColor #059669
+    BorderThickness 1.5
+    FontColor #0F172A
+    FontStyle bold
+    FontSize 13
+    AttributeFontColor #1E293B
+    AttributeFontSize 11
+    StereotypeFontColor #047857
+    StereotypeFontSize 10
+}
+
+skinparam note {
+    BackgroundColor #FEFCE8
+    BorderColor #EAB308
+    BorderThickness 1
+    FontColor #422006
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #475569
+    Thickness 1.3
+    FontColor #334155
+    FontSize 11
+}
+
+header Atlas — Regras de Negócio
+title Camada de Serviços (Services)
+
+package "com.ufg.atlas.services" {
+
+    package "Gestão de Salão, Catálogo & Segurança" <<group>> {
+        class MesaService <<servico>> {
+            .. Dependências ..
+            - mesaDao: MesaDao {readOnly}
+            -- Construtores & Validação --
+            + MesaService(mesaDao: MesaDao)
+            + obterValorNivel(nivel: NivelAcesso): int
+            + validarNivelMinimo(funcionario: Funcionario, nivelMinimo: int, acao: String): void
+            + exigirMesaExistente(numero: int): Mesa
+            -- Consultas --
+            + buscarPorNumero(funcionario: Funcionario, numero: int): Mesa
+            + buscarPorNumeroInterno(numero: int): Mesa
+            + listarTodas(funcionario: Funcionario): List<Mesa>
+            + listarPorStatus(funcionario: Funcionario, status: StatusMesa): List<Mesa>
+            + listarComFiltros(funcionario: Funcionario, status: StatusMesa, localizacao: LocalizacaoMesa): List<Mesa>
+            + listarMesasLivres(funcionario: Funcionario): List<Mesa>
+            + listarMesasOcupadas(funcionario: Funcionario): List<Mesa>
+            -- Operações de Estado --
+            + cadastrarMesa(funcionario: Funcionario, numero: int, localizacao: LocalizacaoMesa): Mesa
+            + cadastrarMesa(funcionario: Funcionario, mesa: Mesa): void
+            + ocuparMesa(funcionario: Funcionario, numero: int): void
+            + liberarMesa(funcionario: Funcionario, numero: int): void
+            + indisponibilizarMesa(funcionario: Funcionario, numero: int): void
+            + excluirMesa(funcionario: Funcionario, numero: int): void
+        }
+
+        class CardapioService <<servico>> {
+            .. Dependências ..
+            - alimentoDao: AlimentoDao {readOnly}
+            - bebidaDao: BebidaDao {readOnly}
+            -- Construtores & Validação --
+            + CardapioService(alimentoDao: AlimentoDao, bebidaDao: BebidaDao)
+            + obterValorNivel(nivel: NivelAcesso): int
+            + validarNivelMinimo(funcionario: Funcionario, nivelMinimo: int, acao: String): void
+            -- Carregamento de Cardápio --
+            + carregarCardapioComida(): Cardapio
+            + carregarCardapioBebida(): Cardapio
+            + carregarCardapioInterno(): Cardapio
+            + carregarCardapioComida(funcionario: Funcionario): Cardapio
+            + carregarCardapioBebida(funcionario: Funcionario): Cardapio
+            + carregarCardapioInterno(funcionario: Funcionario): Cardapio
+            -- Consultas & Manutenção --
+            + listarTodasComidas(funcionario: Funcionario): List<Produto>
+            + listarTodasBebidas(funcionario: Funcionario): List<Produto>
+            + listarTodosProdutos(funcionario: Funcionario): List<Produto>
+            + buscarProdutoPorId(funcionario: Funcionario, id: int): Produto
+            + buscarProdutoPorNome(funcionario: Funcionario, termo: String): List<Produto>
+            + cadastrarProduto(funcionario: Funcionario, produto: Produto): void
+            + removerProduto(funcionario: Funcionario, id: int): void
+        }
+
+        class AutenticacaoService <<servico>> {
+            .. Constantes Criptográficas ..
+            - {static} ITERACOES: int = 120_000 {readOnly}
+            - {static} TAMANHO_SALT: int = 16 {readOnly}
+            - {static} TAMANHO_HASH_BITS: int = 256 {readOnly}
+            - {static} ALEATORIO: SecureRandom = new SecureRandom() {readOnly}
+            .. Dependências ..
+            - funcionarioDao: FuncionarioDao {readOnly}
+            -- Autenticação & Hash --
+            + AutenticacaoService(funcionarioDao: FuncionarioDao)
+            + autenticar(email: String, senha: String): Funcionario
+            + cadastrarFuncionario(nome: String, email: String, senha: String, nivel: NivelAcesso): void
+            + {static} normalizarEmail(email: String): String
+            + {static} gerarHash(senha: String): String
+            + {static} verificarSenha(senha: String, valorArmazenado: String): boolean
+            + {static} derivar(senha: char[], salt: byte[], iteracoes: int): byte[]
+        }
+
+        MesaService -[hidden]down- CardapioService
+        CardapioService -[hidden]down- AutenticacaoService
+    }
+
+    package "Fluxo de Comandas & Pedidos da Cozinha" <<group>> {
+        class ComandaService <<servico>> {
+            .. Dependências ..
+            - comandaDao: ComandaDao {readOnly}
+            - mesaDao: MesaDao {readOnly}
+            - itemSolicitadoDao: ItemSolicitadoDao {readOnly}
+            -- Construtores & Validação --
+            + ComandaService(comandaDao: ComandaDao)
+            + ComandaService(comandaDao: ComandaDao, mesaDao: MesaDao, itemSolicitadoDao: ItemSolicitadoDao)
+            + obterValorNivel(nivel: NivelAcesso): int
+            + validarNivelMinimo(funcionario: Funcionario, nivelMinimo: int, acao: String): void
+            + exigirComandaExistente(idComanda: int): Comanda
+            + validarComandaAberta(comanda: Comanda): void
+            + estaEmAberto(comanda: Comanda): boolean
+            -- Operações de Comanda --
+            + abrirComanda(funcionario: Funcionario, mesa: Mesa): Comanda
+            + adicionarItem(funcionario: Funcionario, comanda: Comanda, produto: Produto, quantidade: int): ItemSolicitado
+            + adicionarItem(funcionario: Funcionario, idComanda: int, produto: Produto, quantidade: int): ItemSolicitado
+            + solicitarPreConta(funcionario: Funcionario, comanda: Comanda): void
+            + fecharConta(funcionario: Funcionario, comanda: Comanda): void
+            + fecharComanda(funcionario: Funcionario, idComanda: int): void
+            + excluirComanda(funcionario: Funcionario, idComanda: int): void
+            + calcularTotal(funcionario: Funcionario, comanda: Comanda): double
+            + somarItens(comanda: Comanda): double
+            -- Consultas --
+            + buscarPorIdInterno(idComanda: int): Comanda
+            + buscarPorId(funcionario: Funcionario, idComanda: int): Comanda
+            + buscarComandaAbertaPorMesa(numeroMesa: int): Comanda
+            + buscarComandaAbertaPorMesa(funcionario: Funcionario, numeroMesa: int): Comanda
+            + listarTodas(funcionario: Funcionario): List<Comanda>
+            + listarAbertas(funcionario: Funcionario): List<Comanda>
+        }
+
+        class PedidoService <<servico>> {
+            .. Constantes & Estado ..
+            - {static} QUANTIDADE_PEDIDOS_TELA: int = 18 {readOnly}
+            - ultimoIdVisto: int
+            .. Dependências ..
+            - comandaDao: ComandaDao {readOnly}
+            - itemSolicitadoDao: ItemSolicitadoDao {readOnly}
+            -- Operações de Cozinha --
+            + PedidoService(comandaDao: ComandaDao, itemSolicitadoDao: ItemSolicitadoDao)
+            + buscarPedidosRecentes(): List<Comanda>
+            + enviarParaCozinha(idComanda: int): void
+            + avancarStatus(idComanda: int): StatusPedidoCozinha
+            + definirStatus(idComanda: int, novoStatus: StatusPedidoCozinha): void
+            + obterUltimoIdVisto(): int
+            + obterStatusValido(comanda: Comanda): StatusPedidoCozinha
+            + exigirComandaExistente(idComanda: int): Comanda
+        }
+
+        note as NotaServicos
+            <b>Camada de Regras de Negócio</b>
+            • Valida permissões por ""NivelAcesso"" antes de operações sensíveis.
+            • Coordena múltiplos DAOs para manter consistência entre
+              ""Mesa"", ""Comanda"", ""ItemSolicitado"" e fila da cozinha.
+        end note
+
+        ComandaService -[hidden]down- PedidoService
+        PedidoService -[hidden]down- NotaServicos
+    }
+
+    MesaService -[hidden]right- ComandaService
+}
+
+footer Atlas
+@enduml

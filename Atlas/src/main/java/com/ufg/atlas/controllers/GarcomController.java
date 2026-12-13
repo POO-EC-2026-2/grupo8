@@ -14,6 +14,9 @@ import com.ufg.atlas.services.AutenticacaoService;
 import com.ufg.atlas.services.ComandaService;
 import com.ufg.atlas.services.MesaService;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +29,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.stage.Window;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,6 +77,8 @@ public class GarcomController {
     private MesaService mesaService;
     private ComandaService comandaService;
     private List<Comanda> comandasAbertas = new ArrayList<>();
+    private Timeline atualizacao;
+    private Integer mesaBuscada;
 
 
     @FXML
@@ -94,7 +101,7 @@ public class GarcomController {
 
     private void abrirMesa(int numero) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mesas.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Mesas_Gerente.fxml"));
             Parent tela = loader.load();
             MesaController mesaController = loader.getController();
             mesaController.definirFuncionario(funcionario);
@@ -118,6 +125,55 @@ public class GarcomController {
         }
         carregarTabela();
         atualizarContadores();
+        iniciarAtualizacao();
+    }
+
+
+    private void iniciarAtualizacao() {
+        atualizacao = new Timeline(new KeyFrame(Duration.seconds(10), evento -> Platform.runLater(() -> recarregarComandas())));
+        atualizacao.setCycleCount(Timeline.INDEFINITE);
+        atualizacao.play();
+    }
+
+
+    private void recarregarComandas() {
+        if (tabelaMesas.getScene() == null || tabelaMesas.getScene().getWindow() == null
+                || !tabelaMesas.getScene().getWindow().isShowing()) {
+            pararAtualizacao();
+            return;
+        }
+        try {
+            comandasAbertas = comandaService.listarAbertas(funcionario);
+            tabelaMesas.getItems().setAll(listarMesasDaTela());
+        } catch (Exception erro) {
+            pararAtualizacao();
+            mostrarErro(erro.getMessage());
+            return;
+        }
+        atualizarContadores();
+    }
+
+
+    private List<Mesa> listarMesasDaTela() throws Exception {
+        if (mesaBuscada != null) {
+            List<Mesa> encontrada = new ArrayList<>();
+            Mesa mesa = mesaService.buscarPorNumero(funcionario, mesaBuscada);
+            if (mesa != null) {
+                encontrada.add(mesa);
+            }
+            return encontrada;
+        }
+        if (comboEstados.getValue() != null || comboLocalizacao.getValue() != null) {
+            return mesaService.listarComFiltros(funcionario, comboEstados.getValue(), comboLocalizacao.getValue());
+        }
+        return mesaService.listarTodas(funcionario);
+    }
+
+
+    public void pararAtualizacao() {
+        if (atualizacao != null) {
+            atualizacao.stop();
+        }
     }
 
 
@@ -176,6 +232,8 @@ public class GarcomController {
             mostrarErro("A tela ainda não recebeu o funcionário.");
             return;
         }
+        mesaBuscada = null;
+        campoNumeroMesa.clear();
         try {
             List<Mesa> mesas = mesaService.listarComFiltros(funcionario, comboEstados.getValue(), comboLocalizacao.getValue());
             tabelaMesas.getItems().setAll(mesas);
@@ -204,6 +262,7 @@ public class GarcomController {
                 mostrarAviso("Mesa " + numero + " não encontrada.");
                 return;
             }
+            mesaBuscada = numero;
             tabelaMesas.getItems().setAll(mesa);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
@@ -213,6 +272,7 @@ public class GarcomController {
 
     @FXML
     private void limparFiltros() {
+        mesaBuscada = null;
         comboEstados.setValue(null);
         comboLocalizacao.setValue(null);
         campoNumeroMesa.clear();
@@ -247,15 +307,29 @@ public class GarcomController {
 
     @FXML
     private void sair() {
+        pararAtualizacao();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ufg/atlas/views/Interface_Login.fxml"));
             Parent tela = loader.load();
             LoginGarcomController loginController = loader.getController();
-            loginController.setAutenticacaoService(new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao())));
+            AutenticacaoService autenticacaoService = new AutenticacaoService(new FuncionarioDao(ConexaoBanco.getConexao()));
+            autenticacaoService.sair(funcionario);
+            loginController.definirAutenticacaoService(autenticacaoService);
+            fecharJanelasDoCelular();
             ((Stage) tabelaMesas.getScene().getWindow()).setTitle("Atlas — Login");
             tabelaMesas.getScene().setRoot(tela);
         } catch (Exception erro) {
             mostrarErro(erro.getMessage());
+        }
+    }
+
+
+    private void fecharJanelasDoCelular() {
+        Window janelaPrincipal = tabelaMesas.getScene().getWindow();
+        for (Window janela : new ArrayList<>(Window.getWindows())) {
+            if (janela != janelaPrincipal && janela instanceof Stage) {
+                ((Stage) janela).close();
+            }
         }
     }
 

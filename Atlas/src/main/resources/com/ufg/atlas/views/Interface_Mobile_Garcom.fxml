@@ -36,6 +36,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -43,17 +45,20 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.GarcomMobileController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.GarcomMobileController">
    <top>
       <VBox BorderPane.alignment="CENTER">
          <children>
             <HBox prefHeight="29.0" prefWidth="350.0" spacing="10.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #454545; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
                <children>
-                  <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 20px;" text="ATLAS" HBox.hgrow="ALWAYS">
-                     <padding>
+                  <ImageView fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@/com/ufg/atlas/imagens/logo_garcom.png" />
+                     </image>
+                     <HBox.margin>
                         <Insets left="5.0" right="5.0" />
-                     </padding>
-                  </Label>
+                     </HBox.margin>
+                  </ImageView>
                   <Region prefHeight="27.0" prefWidth="180.0" HBox.hgrow="ALWAYS" />
                   <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-border-color: #BDBDBD; -fx-background-color: #454545; -fx-background-radius: 10; -fx-border-radius: 10;" text="Garçom" HBox.hgrow="ALWAYS">
                      <padding>

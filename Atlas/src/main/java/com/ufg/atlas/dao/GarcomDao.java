@@ -15,32 +15,32 @@ public class GarcomDao {
     public GarcomDao(ConnectionSource conexao) throws SQLException {
         dao = DaoManager.createDao(conexao, Garcom.class);
     }
-    public void create(Garcom garcom) throws SQLException {
+    public void criar(Garcom garcom) throws SQLException {
         dao.create(garcom);
     }
     
-    public List<Garcom> listAll() throws SQLException {
+    public List<Garcom> ListarTodos() throws SQLException {
         return dao.queryForAll();
     }
 
-    public Garcom findOneByName(String nome) throws SQLException {
+    public Garcom acharUmPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .queryForFirst();
     }
 
-    public List<Garcom> findByName(String nome) throws SQLException {
+    public List<Garcom> acharPeloNome(String nome) throws SQLException {
         return dao.queryBuilder()
                 .where()
                 .like("nome", "%" + nome + "%")
                 .query();
     }
-    public void update(Garcom garcom) throws SQLException {
+    public void atualizar(Garcom garcom) throws SQLException {
         dao.update(garcom);
     }
     
-    public void delete(int id) throws SQLException {
+    public void deletar(int id) throws SQLException {
         dao.deleteById(id);
     }
 }

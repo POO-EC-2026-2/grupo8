@@ -25,6 +25,9 @@ public class ItemSolicitado {
     @DatabaseField(canBeNull = false, dataType = DataType.INTEGER)
     private int quantidade;
 
+    @DatabaseField(canBeNull = false, defaultValue = "0")
+    private long enviadoCozinhaEm;
+
     public ItemSolicitado() {
     }
 
@@ -72,7 +75,7 @@ public class ItemSolicitado {
         } else {
             throw new IllegalArgumentException("O produto solicitado deve ser uma comida ou uma bebida.");
         }
-        this.idProduto = produto.getId();
+        this.idProduto = produto.obterId();
     }
 
     public Comanda obterComanda() {
@@ -94,11 +97,22 @@ public class ItemSolicitado {
         this.quantidade = quantidade;
     }
 
+    public long obterEnviadoCozinhaEm() {
+        return enviadoCozinhaEm;
+    }
+
+    public void definirEnviadoCozinhaEm(long enviadoCozinhaEm) {
+        if (enviadoCozinhaEm < 0) {
+            throw new IllegalArgumentException("O horário de envio para a cozinha não pode ser negativo.");
+        }
+        this.enviadoCozinhaEm = enviadoCozinhaEm;
+    }
+
     public double calcularTotal() {
         Produto produto = obterProduto();
         if (produto == null) {
             return 0.0;
         }
-        return produto.getPreco() * quantidade;
+        return produto.obterPreco() * quantidade;
     }
 }

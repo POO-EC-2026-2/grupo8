@@ -20,7 +20,7 @@ public class Cardapio {
 
     public Produto buscarProduto(int id) {
         for (Produto produto : produtos) {
-            if (produto.getId() == id) {
+            if (produto.obterId() == id) {
                 return produto;
             }
         }
@@ -29,15 +29,5 @@ public class Cardapio {
 
     public ArrayList<Produto> obterProdutos() {
         return produtos;
-    }
-
-    public void exibirProdutos() {
-        for (Produto produto : produtos) {
-            System.out.println(
-                    produto.getId() + " - " +
-                            produto.getNome() + " - R$ " +
-                            produto.getPreco()
-            );
-        }
     }
 }

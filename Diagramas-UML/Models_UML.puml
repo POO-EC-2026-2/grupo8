@@ -1,0 +1,414 @@
+@startuml Models_UML
+set namespaceSeparator none
+top to bottom direction
+
+hide circle
+hide empty members
+hide <<group>> stereotype
+
+skinparam dpi 150
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1E293B
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam padding 3
+
+skinparam title {
+    FontSize 18
+    FontColor #0F172A
+    FontStyle bold
+}
+
+skinparam header {
+    FontSize 11
+    FontColor #64748B
+}
+
+skinparam footer {
+    FontSize 10
+    FontColor #94A3B8
+}
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #CBD5E1
+    BorderThickness 1.5
+    FontColor #1E293B
+    FontStyle bold
+    FontSize 13
+    BackgroundColor<<group>> #FFFFFF
+    BorderColor<<group>> #E2E8F0
+    FontColor<<group>> #475569
+    FontSize<<group>> 12
+}
+
+skinparam class {
+    BackgroundColor #F8FBFF
+    HeaderBackgroundColor #DBEAFE
+    BorderColor #2563EB
+    BorderThickness 1.5
+    FontColor #0F172A
+    FontStyle bold
+    FontSize 13
+    AttributeFontColor #1E293B
+    AttributeFontSize 11
+    StereotypeFontColor #1D4ED8
+    StereotypeFontSize 10
+
+    BackgroundColor<<agregado>> #F5F7FF
+    HeaderBackgroundColor<<agregado>> #E0E7FF
+    BorderColor<<agregado>> #4F46E5
+    StereotypeFontColor<<agregado>> #4338CA
+
+    BackgroundColor<<entidade>> #F8FBFF
+    HeaderBackgroundColor<<entidade>> #DBEAFE
+    BorderColor<<entidade>> #2563EB
+    StereotypeFontColor<<entidade>> #1D4ED8
+
+    BackgroundColor<<enum>> #FFFDF5
+    HeaderBackgroundColor<<enum>> #FEF3C7
+    BorderColor<<enum>> #D97706
+    StereotypeFontColor<<enum>> #B45309
+}
+
+skinparam note {
+    BackgroundColor #FEFCE8
+    BorderColor #EAB308
+    BorderThickness 1
+    FontColor #422006
+    FontSize 10
+}
+
+skinparam arrow {
+    Color #475569
+    Thickness 1.3
+    FontColor #334155
+    FontSize 11
+}
+
+header Atlas — Modelo de Domínio
+title Camada de Modelos (Entidades & Enumerações)
+
+package "com.ufg.atlas.modelos" {
+
+    class Restaurante <<agregado>> {
+        - mesas: ArrayList<Mesa>
+        - funcionarios: ArrayList<Funcionario>
+        - comandas: ArrayList<Comanda>
+        - cardapio: Cardapio
+        - cozinha: Cozinha
+        --
+        + Restaurante()
+        + getCardapio(): Cardapio
+        + getCozinha(): Cozinha
+        + getMesas(): ArrayList<Mesa>
+        + getFuncionarios(): ArrayList<Funcionario>
+        + getComandas(): ArrayList<Comanda>
+    }
+
+    note right of Restaurante
+        <b>Inicialização padrão:</b>
+        Instancia listas vazias (""mesas"", ""funcionarios"",
+        ""comandas"") e novos objetos ""Cardapio"" e ""Cozinha"".
+    end note
+
+    package "Equipe & Acesso" <<group>> {
+        class Funcionario <<entidade>> {
+            - id: int
+            - nivel: NivelAcesso
+            - nome: String
+            - email: String
+            - senhaHash: String
+            --
+            # Funcionario()
+            + Funcionario(nome: String)
+            + Funcionario(nome: String, nivel: NivelAcesso)
+            + Funcionario(id: int, nome: String, nivel: NivelAcesso)
+            + Funcionario(nome: String, email: String, senhaHash: String, nivel: NivelAcesso)
+            + getId(): int
+            + getNivelAcesso(): NivelAcesso
+            + getNome(): String
+            + getEmail(): String
+            + getSenhaHash(): String
+        }
+
+        class Gerente <<entidade>> {
+            --
+            # Gerente()
+            + Gerente(nome: String)
+            + Gerente(id: int, nome: String)
+        }
+
+        class Garcom <<entidade>> {
+            --
+            # Garcom()
+            + Garcom(nome: String)
+            + Garcom(id: int, nome: String)
+        }
+
+        enum NivelAcesso <<enum>> {
+            NIVEL_0
+            NIVEL_1
+            NIVEL_2
+            NIVEL_3
+        }
+
+        note bottom of NivelAcesso
+            <b>Níveis padrão por cargo:</b>
+            • ""Gerente"" → ""NIVEL_3""
+            • ""Garcom"" → ""NIVEL_2""
+        end note
+
+        Funcionario <|-- Gerente
+        Funcionario <|-- Garcom
+        Funcionario --> NivelAcesso : possui >
+    }
+
+    package "Salão & Comandas" <<group>> {
+        class Mesa <<entidade>> {
+            - numero: int
+            - status: StatusMesa
+            - localizacao: LocalizacaoMesa
+            --
+            # Mesa()
+            + Mesa(numero: int)
+            + Mesa(numero: int, localizacao: LocalizacaoMesa)
+            + getId(): int
+            + getNumero(): int
+            + getStatus(): StatusMesa
+            + getLocalizacao(): LocalizacaoMesa
+            + setNumero(numero: int): void
+            + setStatus(status: StatusMesa): void
+            + setLocalizacao(localizacao: LocalizacaoMesa): void
+        }
+
+        note right of Mesa
+            Localização padrão:
+            ""LocalizacaoMesa.INTERNA""
+        end note
+
+        enum StatusMesa <<enum>> {
+            OCUPADA
+            LIVRE
+            INDISPONIVEL
+        }
+
+        enum LocalizacaoMesa <<enum>> {
+            INTERNA
+            EXTERNA
+            EMPORIO
+        }
+
+        class Comanda <<agregado>> {
+            - {static} proximoId: int
+            - id: int
+            - mesa: Mesa
+            - funcionario: Funcionario
+            - status: StatusComanda
+            - enviadaCozinhaEm: long
+            - statusCozinha: StatusPedidoCozinha
+            - itens: ArrayList<ItemSolicitado>
+            --
+            + Comanda()
+            + Comanda(mesa: Mesa, funcionario: Funcionario)
+            + adicionarItem(item: ItemSolicitado): void
+            + removerItem(item: ItemSolicitado): boolean
+            + getItens(): ArrayList<ItemSolicitado>
+            + calcularTotal(): double
+            + statusComanda(): StatusComanda
+            + fechar(): void
+            + getId(): int
+            + getMesa(): Mesa
+            + getFuncionario(): Funcionario
+            + getEnviadaCozinhaEm(): long
+            + getStatusCozinha(): StatusPedidoCozinha
+            + setStatus(status: StatusComanda): void
+            + setEnviadaCozinhaEm(enviadaCozinhaEm: long): void
+            + setStatusCozinha(statusCozinha: StatusPedidoCozinha): void
+        }
+
+        enum StatusComanda <<enum>> {
+            ABERTA
+            FINALIZADA
+            CANCELADA
+            FECHADA
+            PAGAMENTO_PENDENTE
+        }
+
+        class ItemSolicitado <<entidade>> {
+            - id: int
+            - produto: Produto
+            - bebida: Bebida
+            - idProduto: int
+            - comanda: Comanda
+            - quantidade: int
+            --
+            # ItemSolicitado()
+            + ItemSolicitado(produto: Produto, quantidade: int)
+            + ItemSolicitado(comanda: Comanda, produto: Produto, quantidade: int)
+            + ItemSolicitado(comanda: Comanda, produto: Produto, quantidade: int, o: Object)
+            + getId(): int
+            + getProduto(): Produto
+            + getComanda(): Comanda
+            + getQuantidade(): int
+            + setProduto(produto: Produto): void
+            + setComanda(comanda: Comanda): void
+            + setQuantidade(quantidade: int): void
+            + calcularTotal(): double
+        }
+
+        Mesa --> StatusMesa
+        Mesa --> LocalizacaoMesa
+        Comanda "0..*" --> "1" Mesa : mesa >
+        Comanda --> StatusComanda
+        Comanda "1" *-- "0..*" ItemSolicitado : itens >
+    }
+
+    package "Cardápio & Produtos" <<group>> {
+        class Cardapio <<entidade>> {
+            - produtos: ArrayList<Produto>
+            --
+            + Cardapio()
+            + adicionarProduto(produto: Produto): void
+            + removerProduto(produto: Produto): void
+            + getProdutos(): ArrayList<Produto>
+            + buscarProdutoPorNome(id: int): Produto
+            + exibirProdutos(): void
+        }
+
+        class Produto <<entidade>> {
+            - id: int
+            - nome: String
+            - descricao: String
+            - preco: double
+            --
+            # Produto()
+            + Produto(nome: String, descricao: String, preco: double)
+            + Produto(id: int, nome: String, descricao: String, preco: double)
+            + getId(): int
+            + getNome(): String
+            + getDescricao(): String
+            + getPreco(): double
+            + setId(id: int): void
+            + setNome(nome: String): void
+            + setDescricao(descricao: String): void
+            + setPreco(preco: double): void
+        }
+
+        class Alimento <<entidade>> {
+            - categoria: CategoriaAlimento
+            - quantidadePessoasServidas: int
+            --
+            # Alimento()
+            + Alimento(nome: String, descricao: String, preco: double, categoria: CategoriaAlimento, quantidadePessoasServidas: int)
+            + Alimento(id: int, nome: String, descricao: String, preco: double, categoria: CategoriaAlimento, quantidadePessoasServidas: int)
+            + getCategoria(): CategoriaAlimento
+            + getQuantidadePessoasServidas(): int
+            + setCategoria(categoria: CategoriaAlimento): void
+            + setQuantidadePessoasServidas(quantidadePessoasServidas: int): void
+        }
+
+        class Bebida <<entidade>> {
+            - categoria: CategoriaBebida
+            --
+            # Bebida()
+            + Bebida(nome: String, descricao: String, preco: double, categoria: CategoriaBebida)
+            + Bebida(id: int, nome: String, descricao: String, preco: double, categoria: CategoriaBebida)
+            + getCategoria(): CategoriaBebida
+            + setCategoria(categoria: CategoriaBebida): void
+        }
+
+        enum CategoriaAlimento <<enum>> {
+            HAMBURGUER
+        }
+
+        enum CategoriaBebida <<enum>> {
+            ALCOOLICA
+            REFRIGERANTE
+            AGUA
+            SUCO_INDUSTRIALIZADO
+            SUCO_NATURAL
+        }
+
+        Cardapio "1" o-- "0..*" Produto : lista >
+        Produto <|-- Alimento
+        Produto <|-- Bebida
+        Alimento --> CategoriaAlimento
+        Bebida --> CategoriaBebida
+    }
+
+    package "Cozinha & Produção" <<group>> {
+        class Cozinha <<entidade>> {
+            - pedidos: ArrayList<PedidoCozinha>
+            - statusPedidoCozinha: StatusPedidoCozinha
+            --
+            + Cozinha()
+            + adicionarPedido(pedido: PedidoCozinha): void
+            + removerPedido(pedido: PedidoCozinha): void
+            + getPedidos(): ArrayList<PedidoCozinha>
+            + getStatusPedidoCozinha(): StatusPedidoCozinha
+            + setStatusPedidoCozinha(status: StatusPedidoCozinha): void
+        }
+
+        class PedidoCozinha <<entidade>> {
+            - comanda: Comanda
+            - itens: ArrayList<ItemSolicitado>
+            - status: StatusPedidoCozinha
+            --
+            # PedidoCozinha()
+            + PedidoCozinha(comanda: Comanda)
+            + PedidoCozinha(comanda: Comanda, itens: ArrayList<ItemSolicitado>)
+            + adicionarItem(item: ItemSolicitado): void
+            + removerItem(item: ItemSolicitado): void
+            + getId(): int
+            + getComanda(): Comanda
+            + getItens(): ArrayList<ItemSolicitado>
+            + getStatus(): StatusPedidoCozinha
+            + getNumeroMesa(): int
+            + getEnviadaCozinhaEm(): long
+            + setStatus(status: StatusPedidoCozinha): void
+        }
+
+        enum StatusPedidoCozinha <<enum>> {
+            PEDIDO
+            EM_PREPARO
+            EM_PRODUCAO
+            PRONTO
+            CANCELADO
+            AGUARDANDO
+        }
+
+        note bottom of StatusPedidoCozinha
+            Status inicial padrão em ""Cozinha"" e
+            ""PedidoCozinha"": ""AGUARDANDO"".
+        end note
+
+        Cozinha "1" o-- "0..*" PedidoCozinha : fila >
+        Cozinha --> StatusPedidoCozinha
+        PedidoCozinha --> StatusPedidoCozinha
+    }
+
+    ' Composição principal do Restaurante (raiz do domínio)
+    Restaurante "1" *-- "0..*" Funcionario
+    Restaurante "1" *-- "0..*" Mesa
+    Restaurante "1" *-- "0..*" Comanda
+    Restaurante "1" *-- "1" Cardapio
+    Restaurante "1" *-- "1" Cozinha
+
+    ' Associações entre subdomínios adjacentes
+    Funcionario "1" <-- "0..*" Comanda : atendida por
+    ItemSolicitado "0..*" -right-> "1" Produto : produto
+    ItemSolicitado .right.> Bebida
+    ItemSolicitado <-- "0..*" PedidoCozinha : itens preparados
+    Comanda "1" <-- "0..*" PedidoCozinha : comanda
+}
+
+footer Atlas
+@enduml

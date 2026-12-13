@@ -44,7 +44,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.MesaMobileController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="360.0" style="-fx-background-color: #171717; -fx-background-radius: 10; -fx-border-color: #9E2638;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.MesaMobileController">
    <top>
       <HBox alignment="CENTER" prefHeight="47.0" prefWidth="360.0" style="-fx-border-color: #454545; -fx-background-color: #292929; -fx-border-radius: 10;" BorderPane.alignment="CENTER">
          <children>

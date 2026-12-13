@@ -25,15 +25,11 @@ public class Bebida extends Produto {
         this.categoria = categoria;
     }
 
-    public CategoriaBebida getCategoria() {
-        return categoria;
-    }
-
     public CategoriaBebida obterCategoria() {
         return categoria;
     }
 
-    public void setCategoria(CategoriaBebida categoria) {
+    public void definirCategoria(CategoriaBebida categoria) {
         this.categoria = categoria;
     }
 }

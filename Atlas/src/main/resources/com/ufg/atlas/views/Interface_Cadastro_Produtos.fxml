@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="411.0" prefWidth="596.0" spacing="10.0" style="-fx-background-color: #171717;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ufg.atlas.controllers.CadastroProdutoController">
+   <children>
+      <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-color: #454545; -fx-border-color: #BDBDBD; -fx-background-radius: 10; -fx-border-radius: 10;" text="Cadastro de produtos" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets left="5.0" right="5.0" />
+         </padding>
+      </Label>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+         <children>
+            <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Nome" VBox.vgrow="ALWAYS" />
+            <TextField fx:id="campoNome" VBox.vgrow="ALWAYS" />
+            <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Descrição" VBox.vgrow="ALWAYS" />
+            <TextField fx:id="campoDescricao" prefHeight="25.0" prefWidth="574.0" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets left="5.0" right="5.0" />
+               </padding>
+            </TextField>
+         </children>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+      <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Preço" VBox.vgrow="ALWAYS" />
+                  <TextField fx:id="campoPreco" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Tipo" VBox.vgrow="ALWAYS" />
+                  <ComboBox fx:id="comboTipo" prefWidth="150.0" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </HBox>
+      <VBox prefHeight="133.0" prefWidth="553.0" spacing="5.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+         <children>
+            <Label style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Categoria" VBox.vgrow="ALWAYS" />
+            <ComboBox fx:id="comboCategoria" prefWidth="150.0" VBox.vgrow="ALWAYS" />
+            <Label fx:id="labelPessoasAtendidas" style="-fx-text-fill: #F2F2F2; -fx-font-weight: bold;" text="Pessoas atendidas" VBox.vgrow="ALWAYS" />
+            <TextField fx:id="campoPessoasAtendidas" VBox.vgrow="ALWAYS" />
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: #292929; -fx-background-radius: 10; -fx-border-color: #BDBDBD; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="botaoCadastrar" mnemonicParsing="false" onAction="#cadastrarProduto" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Cadastrar" HBox.hgrow="ALWAYS" />
+            <Button fx:id="botaoCancelar" mnemonicParsing="false" onAction="#cancelarCadastro" style="-fx-background-color: #9E2638; -fx-text-fill: #F2F2F2; -fx-font-weight: bold; -fx-font-size: 15px;" text="Cancelar" HBox.hgrow="ALWAYS" />
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+   </padding>
+</VBox>

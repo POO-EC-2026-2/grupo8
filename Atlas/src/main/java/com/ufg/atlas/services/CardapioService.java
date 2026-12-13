@@ -2,12 +2,17 @@ package com.ufg.atlas.services;
 
 import com.ufg.atlas.dao.AlimentoDao;
 import com.ufg.atlas.dao.BebidaDao;
+import com.ufg.atlas.dao.ComandaDao;
+import com.ufg.atlas.dao.ItemSolicitadoDao;
 import com.ufg.atlas.modelos.Alimento;
 import com.ufg.atlas.modelos.Bebida;
 import com.ufg.atlas.modelos.Cardapio;
+import com.ufg.atlas.modelos.Comanda;
 import com.ufg.atlas.modelos.Funcionario;
+import com.ufg.atlas.modelos.ItemSolicitado;
 import com.ufg.atlas.modelos.NivelAcesso;
 import com.ufg.atlas.modelos.Produto;
+import com.ufg.atlas.modelos.StatusComanda;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -17,14 +22,23 @@ public class CardapioService {
 
     private final AlimentoDao alimentoDao;
     private final BebidaDao bebidaDao;
+    private final ComandaDao comandaDao;
+    private final ItemSolicitadoDao itemSolicitadoDao;
 
     //Inicializa o serviço de cardápio conectando ao banco de dados de bebidas e comidas
     public CardapioService(AlimentoDao alimentoDao, BebidaDao bebidaDao) {
+        this(alimentoDao, bebidaDao, null, null);
+    }
+
+    public CardapioService(AlimentoDao alimentoDao, BebidaDao bebidaDao, ComandaDao comandaDao,
+                           ItemSolicitadoDao itemSolicitadoDao) {
         if (alimentoDao == null || bebidaDao == null) {
             throw new IllegalArgumentException("AlimentoDao e BebidaDao não podem ser nulos.");
         }
         this.alimentoDao = alimentoDao;
         this.bebidaDao = bebidaDao;
+        this.comandaDao = comandaDao;
+        this.itemSolicitadoDao = itemSolicitadoDao;
     }
     
     //Traduz o nível do funcionário para um inteiro
@@ -64,7 +78,7 @@ public class CardapioService {
     //Costrói instâncias de cardápio com os registros do banco
     private Cardapio carregarCardapioComida() throws SQLException {
         Cardapio cardapioComida = new Cardapio();
-        for (Alimento alimento : alimentoDao.listAll()) {
+        for (Alimento alimento : alimentoDao.ListarTodos()) {
             cardapioComida.adicionarProduto(alimento);
         }
         return cardapioComida;
@@ -72,7 +86,7 @@ public class CardapioService {
     
     private Cardapio carregarCardapioBebida() throws SQLException {
         Cardapio cardapioBebida = new Cardapio();
-        for (Bebida bebida : bebidaDao.listAll()) {
+        for (Bebida bebida : bebidaDao.ListarTodos()) {
             cardapioBebida.adicionarProduto(bebida);
         }
         return cardapioBebida;
@@ -80,10 +94,10 @@ public class CardapioService {
     
     private Cardapio carregarCardapioInterno() throws SQLException {
         Cardapio cardapio = new Cardapio();
-        for (Alimento alimento : alimentoDao.listAll()) {
+        for (Alimento alimento : alimentoDao.ListarTodos()) {
             cardapio.adicionarProduto(alimento);
         }
-        for (Bebida bebida : bebidaDao.listAll()) {
+        for (Bebida bebida : bebidaDao.ListarTodos()) {
             cardapio.adicionarProduto(bebida);
         }
         return cardapio;
@@ -148,8 +162,8 @@ public class CardapioService {
 
         String busca = termo.trim();
         List<Produto> encontrados = new ArrayList<>();
-        encontrados.addAll(alimentoDao.findByName(busca));
-        encontrados.addAll(bebidaDao.findByName(busca));
+        encontrados.addAll(alimentoDao.acharPeloNome(busca));
+        encontrados.addAll(bebidaDao.acharPeloNome(busca));
         return encontrados;
     }
 
@@ -161,17 +175,17 @@ public class CardapioService {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
-        if (produto.getNome() == null || produto.getNome().trim().isEmpty()) {
+        if (produto.obterNome() == null || produto.obterNome().trim().isEmpty()) {
             throw new IllegalArgumentException("O nome do produto é obrigatório.");
         }
-        if (produto.getPreco() <= 0) {
+        if (produto.obterPreco() <= 0) {
             throw new IllegalArgumentException("O preço do produto deve ser maior que zero.");
         }
 
         if (produto instanceof Alimento) {
-            alimentoDao.create((Alimento) produto);
+            alimentoDao.criar((Alimento) produto);
         } else if (produto instanceof Bebida) {
-            bebidaDao.create((Bebida) produto);
+            bebidaDao.criar((Bebida) produto);
         } else {
             throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.getClass().getSimpleName());
         }
@@ -180,18 +194,43 @@ public class CardapioService {
     
     //Verifica se o funcionário pode remover produto do cardápio
     //Remover produto do cardápio
-    public void removerProduto(Funcionario operador, int id) throws SQLException {
+    public void removerProduto(Funcionario operador, Produto produto) throws SQLException {
         validarNivelMinimo(operador, 3, "remover produtos do cardápio");
-        Produto produto = carregarCardapioInterno().buscarProduto(id);
         if (produto == null) {
-            throw new IllegalArgumentException("Produto com ID " + id + " não encontrado no cardápio.");
+            throw new IllegalArgumentException("Escolha o produto que será removido.");
         }
-
+        if (estaEmComandaAberta(produto)) {
+            throw new IllegalStateException("O produto " + produto.obterNome()
+                    + " está em uma comanda aberta e não pode ser removido agora.");
+        }
         if (produto instanceof Alimento) {
-            alimentoDao.delete(id);
+            alimentoDao.deletar(produto.obterId());
         } else if (produto instanceof Bebida) {
-            bebidaDao.delete(id);
+            bebidaDao.deletar(produto.obterId());
+        } else {
+            throw new IllegalArgumentException("Tipo de produto não suportado: " + produto.getClass().getSimpleName());
         }
+    }
+
+
+    private boolean estaEmComandaAberta(Produto produto) throws SQLException {
+        if (comandaDao == null || itemSolicitadoDao == null) {
+            return false;
+        }
+        for (Comanda comanda : comandaDao.ListarTodos()) {
+            if (comanda.obterStatus() != StatusComanda.ABERTA
+                    && comanda.obterStatus() != StatusComanda.PAGAMENTO_PENDENTE) {
+                continue;
+            }
+            for (ItemSolicitado item : itemSolicitadoDao.ListarPorComanda(comanda.obterId())) {
+                Produto usado = item.obterProduto();
+                if (usado != null && usado.getClass() == produto.getClass()
+                        && usado.obterId() == produto.obterId()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
     
     

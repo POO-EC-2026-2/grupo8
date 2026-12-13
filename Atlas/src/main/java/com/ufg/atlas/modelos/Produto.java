@@ -32,35 +32,35 @@ public class Produto {
         this.id = id;
     }
 
-    public int getId() {
+    public int obterId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void definirId(int id) {
         this.id = id;
     }
 
-    public String getNome() {
+    public String obterNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void definirNome(String nome) {
         this.nome = nome;
     }
 
-    public String getDescricao() {
+    public String obterDescricao() {
         return descricao;
     }
 
-    public void setDescricao(String descricao) {
+    public void definirDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    public double getPreco() {
+    public double obterPreco() {
         return preco;
     }
 
-    public void setPreco(double preco) {
+    public void definirPreco(double preco) {
         this.preco = preco;
     }
 }

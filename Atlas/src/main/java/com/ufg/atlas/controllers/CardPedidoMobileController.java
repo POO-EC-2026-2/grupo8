@@ -27,13 +27,13 @@ public class CardPedidoMobileController {
     @FXML
     public void initialize() {
         colunaItens.setCellValueFactory(celula -> new SimpleStringProperty(
-                celula.getValue().obterQuantidade() + "x " + celula.getValue().obterProduto().getNome()));
+                celula.getValue().obterQuantidade() + "x " + celula.getValue().obterProduto().obterNome()));
     }
 
 
     public void exibirPedido(PedidoCozinha pedido) {
-        lblNumeroPedido.setText("Pedido #" + pedido.getId());
-        lblStatus.setText(String.valueOf(pedido.getStatus()));
-        tabelaItens.getItems().setAll(pedido.getItens());
+        lblNumeroPedido.setText("Pedido #" + pedido.obterId());
+        lblStatus.setText(String.valueOf(pedido.obterStatus()));
+        tabelaItens.getItems().setAll(pedido.obterItens());
     }
 }
