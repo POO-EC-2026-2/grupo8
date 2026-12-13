@@ -1,6 +1,6 @@
-# Relatório Individual de Produção — Etapa 1
+# Relatório Individual — Projeto Final Programação Orientada á Objetos
 
-Durante esta fase inicial do projeto, atuei no desenvolvimento, modelagem UML e documentação de frentes essenciais do sistema utilizando **Java (JavaFX)**, **Git/GitHub**, **VS Code** e **Scene Builder**. Dentro da divisão de tarefas (*issues*) do grupo, fiquei responsável pela **interface da cozinha**, pelo **sistema de autenticação** e pelos **testes iniciais de comunicação com a impressora térmica**.
+Durante o projeto, atuei no desenvolvimento de interfaces, modelagem UML e documentação de frentes essenciais do sistema utilizando **Java (JavaFX)**, **Git/GitHub**, **VS Code** e **Scene Builder**. Dentro da divisão de tarefas do grupo, fiquei responsável pela **interface da cozinha**, pelo **sistema de autenticação** e pelos **testes de comunicação e integração da impressora térmica**.
 
 ## A interface da cozinha
 
@@ -27,7 +27,7 @@ Durante esta fase inicial do projeto, atuei no desenvolvimento, modelagem UML e 
 - Com os dados recebidos do banco, o `CozinhaController` chama `mostrarPedidos`. Para cada pedido, ele verifica se já existe um cartão correspondente. Se for um pedido novo, carrega o `CardPedido.fxml` e cria o objeto `CardPedidoController` daquele cartão. Se o cartão já existir, reutiliza os objetos já criados e atualiza seus dados. Depois, organiza os cartões no `FlowPane` e atualiza o texto que informa a quantidade de pedidos.
 - Enquanto a tela espera a próxima consulta, o funcionário pode clicar em um cartão. O clique chega ao método `tratarCliqueNoCard`, que chama `avancarStatus`, do `PedidoService`. Depois de atualizar o status, o controlador consulta os pedidos novamente para refletir a mudança na tela. O serviço também atualiza a comanda pelo `ComandaDao`. Assim, o clique do usuário altera os dados e a atualização seguinte mostra o novo estado do pedido.
 
-### Modelagem UML e commits (Cozinha)
+### Modelagem UML
 
 ![UML da Cozinha](Imagens/UMLcozinha1.png)
 
@@ -42,11 +42,30 @@ Durante esta fase inicial do projeto, atuei no desenvolvimento, modelagem UML e 
 - A separação das responsabilidades também aparece nesse fluxo. O arquivo FXML define a tela; o `LoginGarcomController` recebe os dados e controla a resposta visual; o `AutenticacaoService` concentra as regras de cadastro, hash e validação; o `FuncionarioDao` consulta e grava os dados; e o modelo `Funcionario` representa o cadastro do funcionário, incluindo seu e-mail, nível de acesso e hash da senha.
 - Assim, no cadastro, o DAO cria o registro com o hash; no login, ele busca o funcionário pelo e-mail e o serviço valida a senha. O `FuncionarioDao` também possui métodos para atualizar e excluir registros, embora essas operações não façam parte do fluxo de login descrito aqui. Na inicialização, a classe `Main` prepara as tabelas e cria contas de demonstração pelo mesmo serviço de autenticação, para que as senhas também passem pelo processo de geração do hash.
 
-### Modelagem UML e commits (Autenticação)
+### Modelagem UML
 
 ![UML de Login](Imagens/LoginUML1.png)
+
+## Funcionalidade de impressão térmica
+
+- Além dos testes iniciais de comunicação com a impressora, participei da integração da impressão ao Atlas. A funcionalidade atende dois momentos: o envio dos pedidos para preparo na cozinha e a solicitação da pré-conta de uma mesa. Os pedidos são direcionados à impressora da cozinha e as contas à impressora de contas.
+- Quando o garçom confirma os itens, o sistema os registra na comanda, envia o pedido para a cozinha e solicita a impressão da guia de preparo. Ela apresenta data e horário, número da comanda e da mesa, nome do atendente e itens com suas quantidades. Quando um funcionário solicita a pré-conta, o sistema atualiza o estado da comanda e imprime os itens e valores, subtotal, eventual desconto, gorjeta de 10% e total com gorjeta.
+- A integração segue a separação MVC usada no projeto: o `ImpressoraController` recebe as solicitações das telas e as encaminha ao `ImpressoraService`, que monta os documentos e concentra a comunicação ESC/POS. Ao imprimir a conta, o serviço consulta o `ItemSolicitadoDao` para obter os itens da comanda. Para o pedido, usa `/dev/impressora_cozinha`; para a conta, `/dev/impressora_contas`. Os fluxos são fechados com `try-with-resources`.
+- No Linux usado nos testes, foram avaliadas a escrita direta no dispositivo USB, as filas do CUPS e a biblioteca `escpos-coffee`. A solução integrada escreve diretamente no dispositivo, usando links simbólicos configurados por regras do `udev` para manter nomes de acesso estáveis. A associação depende das regras e portas USB configuradas na máquina, além das permissões de acesso aos dispositivos.
+- Como o texto ESC/POS enviado como caracteres apresentou problemas de acentuação durante os testes, no Atlas as linhas são desenhadas em imagens monocromáticas e enviadas como imagem raster. O logotipo também é impresso como imagem. Ao final, o serviço avança o papel e envia o comando de corte.
+- A chamada de impressão acontece depois que o pedido ou a solicitação de pré-conta foi registrado. Se a impressora estiver indisponível ou ocorrer outro erro, a tela avisa o funcionário; o registro no sistema permanece salvo. A validação com impressoras físicas descrita no relatório específico foi feita no ambiente Linux utilizado nos testes. Isso documenta os equipamentos e a configuração testados, sem afirmar que a instalação de hardware em outro ambiente foi reproduzida.
+
+### Modelagem UML
+
+- O UML á seguir demosntra o fluxo de trabalho do codigo, além de explicitar o funcionamento dos métodos e a divisão em arquitetura MVC e lógica de try catch.
+![UML de impressão](Imagens/UMLimpressao.png)
+
+### Exemplo do resultado
+- As imagens de uma comanda e uma conta impressas impressas.
+<img src="Imagens/comandaAtlas.jpeg" alt="Comanda Atlas" width="250" />
+<img src="Imagens/contaAtlas.jpeg" alt="Conta Atlas" width="250" />
 
 ## Outras contribuições
 
 - Além disso, realizei outros commits de adequações estruturais e correções de bugs em funcionalidades desenvolvidas por outros colegas do grupo, contribuindo para a integração na branch `main`.
-- Iniciei os testes em Java para a comunicação do sistema com a impressora térmica.
+- Também pesquisei e testei a comunicação em Java com a impressora térmica, e integrei a funcionalidade de impressão aos fluxos de pedidos e pré-conta descritos acima.
